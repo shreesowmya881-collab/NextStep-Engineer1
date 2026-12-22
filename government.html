@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government Exams | NextStep Engineer</title>
+<style>
+:root{--navy:#132447;--blue:#3558b8;--purple:#7656c9;--ink:#18243b;--muted:#66738a;--line:#e5eaf2;--bg:#f4f7fc}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+nav{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;box-shadow:0 3px 12px #101d3825}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:#91b4ff}
+nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:10px 16px;border-radius:9px;font-size:13px}
+main{max-width:1200px;margin:28px auto;padding:0 20px}
+.hero{padding:32px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#243f83,#536fe0 60%,#8564d9);box-shadow:0 12px 30px #354e9c25}
+.hero h1{font-size:30px;margin-bottom:10px}.hero p{max-width:760px;line-height:1.6;color:#eef2ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat,.panel,.exam-card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.stat{padding:17px}.stat strong{display:block;font-size:25px;color:var(--blue);margin-bottom:5px}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 15px}
+.tab{border:1px solid var(--line);background:#fff;padding:11px 17px;border-radius:10px;cursor:pointer;color:#40506b;font-weight:700}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:14px;margin-bottom:18px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce3ef;border-radius:9px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6c82d9;box-shadow:0 0 0 3px #6c82d91c}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 13px;gap:10px}
+.section-head h2{font-size:20px}.muted{color:var(--muted);font-size:13px}
+.exam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.exam-card{padding:17px;transition:.2s;display:flex;flex-direction:column;min-height:220px}
+.exam-card:hover{transform:translateY(-3px);box-shadow:0 9px 24px #20345a12}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:6px 9px;background:#edf1ff;color:#3855a5;margin-bottom:11px}
+.exam-card h3{font-size:17px;margin-bottom:8px}.exam-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.meta{font-size:11px;color:#56647a;margin-top:auto;line-height:1.7}
+.card-actions{display:flex;gap:8px;margin-top:13px}
+.btn{border:0;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:12px}
+.primary{background:var(--blue);color:#fff}.light{background:#edf1fa;color:#24375f}.save{background:#fff0f3;color:#b33459}
+.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ccd5e5;border-radius:14px;grid-column:1/-1}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0b1738a8;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;width:min(850px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:23px;position:relative}
+.close{position:absolute;right:17px;top:15px;border:0;background:#eef1f7;border-radius:8px;padding:8px 11px;cursor:pointer}
+.modal h2{padding-right:45px;margin-bottom:8px}.modal-desc{color:var(--muted);line-height:1.6;font-size:14px;margin:12px 0 17px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.detail{background:#f5f7fc;border-radius:10px;padding:12px;font-size:13px;line-height:1.5}.detail b{display:block;margin-bottom:5px;color:#354d85}
+.resource-heading{font-size:17px;margin:22px 0 11px}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.resource-card{border:1px solid var(--line);border-radius:12px;padding:13px}.resource-card h4{font-size:14px;margin-bottom:6px}.resource-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.resource-link{display:inline-block;text-decoration:none;background:#edf2ff;color:#2e4f9e;padding:9px 11px;border-radius:8px;font-size:12px;font-weight:700}
+.resource-note{background:#fff8e8;border:1px solid #f3dfae;color:#765b20;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:14px}
+.progress-list{display:grid;gap:12px}.progress-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:center}
+.progress-row h3{font-size:15px;margin-bottom:5px}.progress-row p{font-size:12px;color:var(--muted)}
+.progress-row select{padding:9px}
+.pdf-viewer{display:none;margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.pdf-viewer iframe{width:100%;height:440px;border:0}
+footer{text-align:center;color:#8490a4;font-size:11px;padding:30px 10px}
+@media(max-width:900px){.exam-grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){nav{padding:0 4%;height:60px}.brand{font-size:17px}main{padding:0 13px;margin:17px auto}.hero{padding:23px}.hero h1{font-size:24px}.stats{grid-template-columns:repeat(2,1fr)}.exam-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.resource-grid,.detail-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:1fr}.modal{padding:18px}}
+</style>
+</head>
+<body>
+<nav><div class="brand">NextStep <span>Engineer</span></div><a href="dashboard.html">← Back to Dashboard</a></nav>
+<main>
+<section class="hero">
+<h1>Government Exams Preparation</h1>
+<p>Explore government and public-sector opportunities, check eligibility, find exam-wise learning resources, and track your preparation journey in one place.</p>
+</section>
+<section class="stats">
+<div class="stat"><strong id="totalCount">75</strong><span>EXAMS AVAILABLE</span></div>
+<div class="stat"><strong id="savedCount">0</strong><span>SAVED EXAMS</span></div>
+<div class="stat"><strong id="preparingCount">0</strong><span>PREPARING</span></div>
+<div class="stat"><strong id="completedCount">0</strong><span>COMPLETED</span></div>
+</section>
+<div class="tabs">
+<button class="tab active" data-tab="explore" onclick="changeTab('explore')">Explore Exams</button>
+<button class="tab" data-tab="saved" onclick="changeTab('saved')">Saved Exams</button>
+<button class="tab" data-tab="progress" onclick="changeTab('progress')">My Preparation</button>
+</div>
+<section id="filterPanel" class="filters">
+<input id="searchInput" placeholder="Search exam name or organisation..." oninput="renderExams()">
+<select id="categoryFilter" onchange="renderExams()"><option value="">All Categories</option></select>
+<select id="branchFilter" onchange="renderExams()">
+<option value="">All Branches</option><option>CSE</option><option>ISE</option><option>AI &amp; DS</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option><option>Any Branch</option>
+</select>
+<select id="qualificationFilter" onchange="renderExams()">
+<option value="">All Qualifications</option><option>10th Pass</option><option>12th Pass</option><option>Diploma</option><option>B.E/B.Tech</option><option>Any Degree</option>
+</select>
+</section>
+<div class="section-head"><h2 id="sectionTitle">Explore Government Exams</h2><span class="muted" id="resultCount"></span></div>
+<section id="examContainer" class="exam-grid"></section>
+<section id="progressContainer" class="progress-list" style="display:none"></section>
+</main>
+<div class="modal-backdrop" id="modalBackdrop" onclick="outsideClose(event)">
+<div class="modal">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+<footer>NextStep Engineer · Government exam information is for educational guidance. Always verify eligibility, dates and vacancies in the latest official notification.</footer>
+<script>
+/* The records below are a learning/demo directory. Verify each current notification on its official portal. */
+const rawExams = [
+["UPSC Civil Services Examination","Central Government","Any Branch","Any Degree","Union Public Service Commission","Recruitment examination for various civil services of India.","Preliminary Examination, Main Examination and Interview.","https://upsc.gov.in"],
+["UPSC Indian Forest Service","Central Government","CSE|ISE|ECE|EEE|MECH|CIVIL|Any Branch","B.E/B.Tech|Any Degree","UPSC","Recruitment for Indian Forest Service officers. Specific eligible science and engineering subjects apply.","Preliminary Examination, Main Examination and Interview.","https://upsc.gov.in"],
+["UPSC Engineering Services (ESE)","Central Government","CIVIL|MECH|EEE|ECE","B.E/B.Tech","UPSC","Engineering recruitment for selected technical services in Government of India.","Preliminary Examination, Main Examination and Personality Test.","https://upsc.gov.in"],
+["UPSC Combined Defence Services","Defence","Any Branch","Any Degree","UPSC","Entry examination for eligible graduates seeking officer training in defence academies.","Written Examination and SSB Interview.","https://upsc.gov.in"],
+["UPSC NDA and NA","Defence","Any Branch","12th Pass","UPSC","Entry examination for eligible candidates after 10+2. Subject requirements differ by academy.","Written Examination and SSB Interview.","https://upsc.gov.in"],
+["UPSC CAPF Assistant Commandant","Defence","Any Branch","Any Degree","UPSC","Recruitment for Assistant Commandant positions in Central Armed Police Forces.","Written Examination, Physical Tests and Interview.","https://upsc.gov.in"],
+["UPSC Combined Medical Services","Central Government","Any Branch","Any Degree","UPSC","Recruitment examination for eligible medical graduates.","Written Examination and Personality Test.","https://upsc.gov.in"],
+["UPSC Indian Economic Service","Central Government","Any Branch","Any Degree","UPSC","Specialised recruitment examination for eligible economics postgraduate candidates.","Written Examination and Interview.","https://upsc.gov.in"],
+["UPSC Indian Statistical Service","Central Government","Any Branch","Any Degree","UPSC","Specialised examination for candidates with eligible statistics qualifications.","Written Examination and Interview.","https://upsc.gov.in"],
+["UPSC Combined Geo-Scientist","Central Government","Any Branch","Any Degree","UPSC","Recruitment for eligible geoscience and related postgraduate qualifications.","Preliminary Examination, Main Examination and Interview.","https://upsc.gov.in"],
+["SSC CGL","Central Government","Any Branch","Any Degree","Staff Selection Commission","Recruitment for various Group B and Group C central government posts.","Tier I and Tier II examinations, as applicable.","https://ssc.gov.in"],
+["SSC CHSL","Central Government","Any Branch","12th Pass","Staff Selection Commission","Recruitment for eligible 10+2 candidates in various central government posts.","Computer Based Examination and applicable skill or typing tests.","https://ssc.gov.in"],
+["SSC JE","Central Government","CIVIL|MECH|EEE","Diploma|B.E/B.Tech","Staff Selection Commission","Junior Engineer recruitment in eligible Civil, Mechanical and Electrical disciplines.","Paper I, Paper II and document verification.","https://ssc.gov.in"],
+["SSC MTS","Central Government","Any Branch","10th Pass","Staff Selection Commission","Recruitment for various non-technical central government posts.","Computer Based Examination and applicable physical test.","https://ssc.gov.in"],
+["SSC CPO","Defence","Any Branch","Any Degree","Staff Selection Commission","Recruitment for eligible Sub-Inspector posts in specified police organisations.","Paper I, Physical Tests, Paper II and medical examination.","https://ssc.gov.in"],
+["SSC General Duty Constable","Defence","Any Branch","10th Pass","Staff Selection Commission","Recruitment for eligible Constable positions in notified forces.","Computer Based Examination, physical tests and medical examination.","https://ssc.gov.in"],
+["SSC Stenographer Grade C and D","Central Government","Any Branch","12th Pass","Staff Selection Commission","Recruitment for eligible stenographer positions in central government departments.","Computer Based Examination and skill test.","https://ssc.gov.in"],
+["SSC Selection Post","Central Government","Any Branch","10th Pass|12th Pass|Any Degree","Staff Selection Commission","Recruitment for different posts with Matriculation, Higher Secondary and Graduate-level qualifications.","Computer Based Examination and document verification.","https://ssc.gov.in"],
+["RRB NTPC","Railway","Any Branch","12th Pass|Any Degree","Railway Recruitment Boards","Railway recruitment for notified undergraduate and graduate-level non-technical posts.","Computer Based Tests and applicable aptitude or skill tests.","https://www.rrbcdg.gov.in"],
+["RRB Junior Engineer","Railway","CIVIL|MECH|EEE|ECE","Diploma|B.E/B.Tech","Railway Recruitment Boards","Technical recruitment for eligible engineering diploma and degree candidates.","CBT stages, document verification and medical examination.","https://www.rrbcdg.gov.in"],
+["RRB Assistant Loco Pilot","Railway","MECH|EEE|ECE","Diploma","Railway Recruitment Boards","Technical railway recruitment with notified trade and technical qualification requirements.","CBT stages, aptitude test and medical examination.","https://www.rrbcdg.gov.in"],
+["RRB Technician","Railway","MECH|EEE|ECE","10th Pass|Diploma","Railway Recruitment Boards","Recruitment for notified railway technician categories and technical posts.","Computer Based Examination and document verification.","https://www.rrbcdg.gov.in"],
+["RRB Group D","Railway","Any Branch","10th Pass","Railway Recruitment Boards","Recruitment for notified railway Level 1 posts.","Computer Based Examination, physical efficiency test and medical examination.","https://www.rrbcdg.gov.in"],
+["RPF Sub Inspector","Railway","Any Branch","Any Degree","Railway Protection Force","Recruitment for eligible Sub Inspector posts in RPF.","CBT, physical efficiency and measurement tests, document verification and medical examination.","https://rpf.indianrailways.gov.in"],
+["RPF Constable","Railway","Any Branch","10th Pass","Railway Protection Force","Recruitment for notified RPF Constable vacancies.","CBT, physical efficiency and measurement tests, document verification and medical examination.","https://rpf.indianrailways.gov.in"],
+["IBPS Probationary Officer","Banking","Any Branch","Any Degree","Institute of Banking Personnel Selection","Banking recruitment examination for eligible graduate candidates.","Preliminary, Main and Interview.","https://www.ibps.in"],
+["IBPS Customer Service Associate","Banking","Any Branch","Any Degree","Institute of Banking Personnel Selection","Recruitment for clerical and customer service roles in participating banks.","Preliminary and Main examinations.","https://www.ibps.in"],
+["IBPS Specialist Officer","Banking","CSE|ISE|AI & DS|ECE|EEE","B.E/B.Tech|Any Degree","Institute of Banking Personnel Selection","Specialist recruitment for IT and other professional banking roles. Each post has specific degree requirements.","Preliminary, Main and Interview where applicable.","https://www.ibps.in"],
+["IBPS RRB Officer Scale I","Banking","Any Branch","Any Degree","Institute of Banking Personnel Selection","Officer recruitment for participating Regional Rural Banks.","Preliminary, Main and Interview.","https://www.ibps.in"],
+["IBPS RRB Office Assistant","Banking","Any Branch","Any Degree","Institute of Banking Personnel Selection","Office Assistant recruitment for participating Regional Rural Banks.","Preliminary and Main.","https://www.ibps.in"],
+["SBI Probationary Officer","Banking","Any Branch","Any Degree","State Bank of India","Recruitment for eligible graduate candidates as Probationary Officers.","Preliminary, Main and Interview or applicable assessment.","https://sbi.co.in/web/careers"],
+["SBI Junior Associate","Banking","Any Branch","Any Degree","State Bank of India","Recruitment for customer-facing clerical positions in SBI.","Preliminary and Main and applicable local language requirements.","https://sbi.co.in/web/careers"],
+["SBI Specialist Cadre Officer","Banking","CSE|ISE|AI & DS|ECE|EEE","B.E/B.Tech|Any Degree","State Bank of India","Specialist recruitment for notified professional and technical roles.","Shortlisting, interview or other process stated in vacancy.","https://sbi.co.in/web/careers"],
+["AFCAT","Defence","CSE|ISE|AI & DS|ECE|EEE|MECH","B.E/B.Tech|Any Degree","Indian Air Force","Air Force officer recruitment for eligible Flying and Ground Duty branches.","AFCAT, AFSB and medical.","https://afcat.cdac.in"],
+["Indian Air Force Agniveervayu","Defence","Any Branch","12th Pass","Indian Air Force","Recruitment under Agnipath scheme for eligible candidates.","Online exam, physical fitness, adaptability tests and medical as notified.","https://agnipathvayu.cdac.in"],
+["Indian Navy Agniveer SSR","Defence","Any Branch","12th Pass","Indian Navy","Recruitment under Agnipath scheme for eligible SSR candidates.","Written exam, physical fitness and medical.","https://www.joinindiannavy.gov.in"],
+["Indian Navy Agniveer MR","Defence","Any Branch","10th Pass","Indian Navy","Recruitment under Agnipath scheme for eligible MR candidates.","Written exam, physical fitness and medical.","https://www.joinindiannavy.gov.in"],
+["Indian Army Agniveer","Defence","Any Branch","10th Pass|12th Pass","Indian Army","Recruitment under Agnipath scheme for notified Army categories.","Online CEE, recruitment rally and medical.","https://joinindianarmy.nic.in"],
+["Indian Coast Guard Assistant Commandant","Defence","CSE|ISE|AI & DS|ECE|EEE|MECH","B.E/B.Tech|Any Degree","Indian Coast Guard","Officer recruitment for eligible branches and qualifications announced in notification.","Screening, assessment, interview and medical as notified.","https://joinindiancoastguard.cdac.in"],
+["GATE-based PSU Recruitment","PSU","CSE|ISE|AI & DS|ECE|EEE|MECH|CIVIL","B.E/B.Tech","Various PSUs","Some PSUs use GATE scores for engineering recruitment. Participating organisations and accepted papers vary.","GATE score shortlisting and further selection as announced by each PSU.","https://gate2026.iisc.ac.in"],
+["NTPC Engineering Recruitment","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","NTPC","Engineering recruitment for notified disciplines and vacancies.","GATE or organisation-specific process as stated in notification.","https://www.ntpc.co.in"],
+["BHEL Engineer Recruitment","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","BHEL","Engineering and technical recruitment for notified vacancies.","GATE or other selection process stated in recruitment notice.","https://www.bhel.com"],
+["IOCL Engineer Recruitment","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","Indian Oil Corporation","Engineering recruitment for eligible disciplines and notified posts.","Varies by recruitment notice.","https://iocl.com"],
+["ONGC Graduate Trainee","PSU","CSE|ISE|AI & DS|ECE|EEE|MECH|CIVIL","B.E/B.Tech","ONGC","Graduate recruitment for notified engineering and technical disciplines.","GATE or other organisation-specific process as notified.","https://ongcindia.com"],
+["POWERGRID Engineer Trainee","PSU","EEE|ECE|CIVIL","B.E/B.Tech","POWERGRID","Engineer Trainee recruitment for notified technical disciplines.","GATE score and further selection as specified.","https://www.powergrid.in"],
+["HPCL Graduate Engineer Recruitment","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","HPCL","Engineering recruitment for notified graduate engineer roles.","GATE or other process depending on notice.","https://www.hindustanpetroleum.com"],
+["BPCL Engineering Recruitment","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","BPCL","Technical and engineering recruitment when vacancies are announced.","As mentioned in official advertisement.","https://www.bharatpetroleum.in"],
+["NPCIL Executive Trainee","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","NPCIL","Engineering recruitment for eligible technical disciplines.","GATE or organisation-specific process as notified.","https://www.npcil.nic.in"],
+["BEL Probationary Engineer","PSU","CSE|ISE|AI & DS|ECE|EEE|MECH","B.E/B.Tech","BEL","Technical recruitment in electronics, computer science and other notified disciplines.","Written exam and interview or process announced.","https://bel-india.in"],
+["HAL Management Trainee","PSU","CSE|ISE|AI & DS|ECE|EEE|MECH","B.E/B.Tech","HAL","Technical and management trainee recruitment for eligible engineering disciplines.","Written exam and further selection.","https://hal-india.co.in"],
+["ECIL Technical Officer","PSU","CSE|ISE|ECE|EEE|MECH","B.E/B.Tech","ECIL","Technical recruitment for eligible engineering candidates.","Interview or written examination as specified.","https://www.ecil.co.in"],
+["SAIL Management Trainee","PSU","MECH|EEE|ECE|CIVIL","B.E/B.Tech","SAIL","Recruitment for notified technical and management trainee roles.","GATE or organisation-specific exam and interview.","https://www.sail.co.in"],
+["KPSC Gazetted Probationers (KAS)","State Government","Any Branch","Any Degree","Karnataka Public Service Commission","Karnataka state civil services recruitment for eligible graduates.","Preliminary, Main and Interview as notified.","https://kpsc.kar.nic.in"],
+["KPSC First Division Assistant","State Government","Any Branch","Any Degree","Karnataka Public Service Commission","Recruitment for notified FDA posts.","Examination and document verification.","https://kpsc.kar.nic.in"],
+["KPSC Second Division Assistant","State Government","Any Branch","Any Degree","Karnataka Public Service Commission","Recruitment for notified SDA vacancies.","Examination and document verification.","https://kpsc.kar.nic.in"],
+["Karnataka Assistant Engineer","State Government","CIVIL|MECH|EEE","B.E/B.Tech","Karnataka recruitment authorities","Assistant Engineer recruitment in notified state departments and technical organisations.","Written exam and other stages in notification.","https://kpsc.kar.nic.in"],
+["Karnataka Junior Engineer","State Government","CIVIL|MECH|EEE","Diploma|B.E/B.Tech","Karnataka recruitment authorities","Junior Engineer recruitment for notified technical departments.","Written exam and document verification.","https://kpsc.kar.nic.in"],
+["Karnataka Police Sub Inspector","State Government","Any Branch","Any Degree","Karnataka State Police","Recruitment for eligible police SI vacancies.","Written exam, physical tests and medical.","https://ksp.karnataka.gov.in"],
+["Karnataka Police Constable","State Government","Any Branch","12th Pass","Karnataka State Police","Recruitment for notified constable vacancies.","Written exam and physical tests.","https://ksp.karnataka.gov.in"],
+["Karnataka Forest Guard","State Government","Any Branch","12th Pass","Karnataka Forest Department","Recruitment for notified forest guard vacancies.","Written exam, physical tests and other stages.","https://aranya.gov.in"],
+["Karnataka FDA / SDA","State Government","Any Branch","12th Pass|Any Degree","Karnataka recruitment authorities","Administrative recruitment for notified FDA/SDA posts.","Examinations and document verification.","https://kpsc.kar.nic.in"],
+["CTET","Teaching","Any Branch","Any Degree","Central Board of Secondary Education","Eligibility test for candidates seeking specified school teaching positions. Required teacher education qualifications apply.","Paper I and/or Paper II.","https://ctet.nic.in"],
+["KVS Recruitment","Teaching","Any Branch","Any Degree","Kendriya Vidyalaya Sangathan","Recruitment for notified teaching and non-teaching posts.","Written exam, skill test or interview depending on post.","https://kvsangathan.nic.in"],
+["NVS Recruitment","Teaching","Any Branch","Any Degree","Navodaya Vidyalaya Samiti","Recruitment for notified teaching and non-teaching positions.","Depends on advertised post.","https://navodaya.gov.in"],
+["FCI Category III Recruitment","Other Government","Any Branch","Any Degree|Diploma","Food Corporation of India","Recruitment for notified technical, assistant and other posts.","CBT and applicable skill tests.","https://fci.gov.in"],
+["EPFO Social Security Assistant","Other Government","Any Branch","Any Degree","Employees' Provident Fund Organisation","Recruitment for eligible SSA vacancies.","CBT and skill test as notified.","https://www.epfindia.gov.in"],
+["EPFO Enforcement Officer","Other Government","Any Branch","Any Degree","Employees' Provident Fund Organisation","Recruitment for notified EO and related posts.","Recruitment test and interview.","https://www.epfindia.gov.in"],
+["ESIC UDC Recruitment","Other Government","Any Branch","Any Degree","Employees' State Insurance Corporation","Recruitment for UDC vacancies when advertised.","CBT and skill test as applicable.","https://www.esic.gov.in"],
+["India Post GDS","Other Government","Any Branch","10th Pass","Department of Posts","Recruitment for notified GDS roles.","Merit-based selection and document verification.","https://indiapostgdsonline.gov.in"],
+["India Post Postal Assistant","Other Government","Any Branch","12th Pass|Any Degree","Department of Posts","Postal department recruitment when relevant vacancies are notified.","As specified in official notification.","https://www.indiapost.gov.in"],
+["LIC AAO","Other Government","Any Branch","Any Degree","Life Insurance Corporation of India","Recruitment for eligible administrative officer vacancies.","Preliminary, Main and Interview.","https://licindia.in"],
+["LIC ADO","Other Government","Any Branch","Any Degree","Life Insurance Corporation of India","Recruitment for notified ADO vacancies.","Preliminary, Main and Interview.","https://licindia.in"],
+["NIACL Administrative Officer","Other Government","Any Branch","Any Degree","The New India Assurance Company","Recruitment for administrative officer vacancies and notified specialist roles.","Preliminary, Main and Interview as applicable.","https://www.newindia.co.in"],
+["GIC Assistant Manager","Other Government","Any Branch","Any Degree","General Insurance Corporation of India","Recruitment for notified officer and specialist positions.","Written exam, group discussion and interview.","https://www.gicre.in"],
+["NABARD Development Assistant","Other Government","Any Branch","Any Degree","National Bank for Agriculture and Rural Development","Recruitment for notified Development Assistant positions.","Preliminary, Main and applicable language test.","https://www.nabard.org"]
+];
+const exams=rawExams.map((r,i)=>({id:i+1,name:r[0],category:r[1],branches:r[2].split("|"),qualifications:r[3].split("|"),body:r[4],description:r[5],selection:r[6],url:r[7]}));
+const colors={"Central Government":"#eaf0ff","Defence":"#fcecf0","Railway":"#e8f7f1","Banking":"#fff4df","PSU":"#f1eaff","State Government":"#e6f6fb","Teaching":"#fff0e4","Other Government":"#edf1f5"};
+const SAVED_KEY="nsGovSaved",PROGRESS_KEY="nsGovProgress";
+let saved=JSON.parse(localStorage.getItem(SAVED_KEY)||"[]");
+let progress=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}");
+let currentTab="explore",currentExam=null;
+const $=id=>document.getElementById(id);
+function saveStorage(){localStorage.setItem(SAVED_KEY,JSON.stringify(saved));localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress));updateStats()}
+function updateStats(){
+ $("totalCount").textContent=exams.length;$("savedCount").textContent=saved.length;
+ $("preparingCount").textContent=Object.values(progress).filter(x=>x==="Preparing").length;
+ $("completedCount").textContent=Object.values(progress).filter(x=>x==="Completed").length;
+}
+function initFilters(){[...new Set(exams.map(e=>e.category))].forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("categoryFilter").appendChild(o)})}
+function changeTab(tab){
+ currentTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ $("filterPanel").style.display=tab==="explore"?"grid":"none";
+ $("examContainer").style.display=tab==="progress"?"none":"grid";
+ $("progressContainer").style.display=tab==="progress"?"grid":"none";
+ $("sectionTitle").textContent=tab==="explore"?"Explore Government Exams":tab==="saved"?"Your Saved Exams":"My Preparation";
+ if(tab==="progress")renderPreparation();else if(tab==="saved")renderSaved();else renderExams();
+}
+function cardHTML(e){
+ const isSaved=saved.includes(e.id),status=progress[e.id]||"Not Started";
+ return `<article class="exam-card">
+ <span class="pill" style="background:${colors[e.category]||"#edf1ff"}">${e.category}</span>
+ <h3>${e.name}</h3><p>${e.description}</p>
+ <div class="meta"><b>Organisation:</b> ${e.body}<br><b>Qualification:</b> ${e.qualifications.join(", ")}<br><b>Status:</b> ${status}</div>
+ <div class="card-actions"><button class="btn primary" onclick="openDetails(${e.id})">View Details</button><button class="btn save" onclick="toggleSave(${e.id})">${isSaved?"♥ Saved":"♡ Save"}</button></div>
+ </article>`;
+}
+function renderExams(){
+ let q=$("searchInput").value.toLowerCase(),cat=$("categoryFilter").value,branch=$("branchFilter").value,qual=$("qualificationFilter").value;
+ let list=exams.filter(e=>(!q||(e.name+" "+e.body+" "+e.description).toLowerCase().includes(q))&&(!cat||e.category===cat)&&(!branch||e.branches.includes(branch))&&(!qual||e.qualifications.includes(qual)));
+ $("resultCount").textContent=list.length+" results";
+ $("examContainer").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">No matching exams found. Try changing your filters.</div>';
+}
+function renderSaved(){
+ let list=exams.filter(e=>saved.includes(e.id));$("resultCount").textContent=list.length+" saved";
+ $("examContainer").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">You have not saved any exams yet.</div>';
+}
+function toggleSave(id){
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];saveStorage();
+ if(currentTab==="saved")renderSaved();else if(currentTab==="explore")renderExams();
+ if(currentExam&&currentExam.id===id)renderModal(currentExam);
+}
+function googleSearch(query){return "https://www.google.com/search?q="+encodeURIComponent(query)}
+function youtubeSearch(query){return "https://www.youtube.com/results?search_query="+encodeURIComponent(query)}
+function resourceCard(title,desc,url,label="Open Resource"){
+ return `<div class="resource-card"><h4>${title}</h4><p>${desc}</p><a class="resource-link" href="${url}" target="_blank" rel="noopener">${label} ↗</a></div>`;
+}
+function getResourceCards(e){
+ let name=e.name,body=e.body;
+ let syllabus=googleSearch(name+" syllabus official exam PDF");
+ let pyq=googleSearch(name+" previous year question papers PDF");
+ let pattern=googleSearch(name+" exam pattern marking scheme");
+ let material=googleSearch(name+" free study material notes preparation");
+ let videos=youtubeSearch(name+" complete preparation course");
+ let subjectVideos=youtubeSearch(name+" subject wise classes preparation");
+ let solvedVideos=youtubeSearch(name+" previous year questions solved");
+ return [
+ resourceCard("Syllabus","Search for the latest syllabus and subject-wise topics for "+name+".",syllabus,"Find Syllabus"),
+ resourceCard("Previous Year Questions","Find previous-year question papers and answer keys for "+name+".",pyq,"Find PYQs"),
+ resourceCard("Study Materials & Notes","Find topic notes, preparation guides and learning resources.",material,"Find Materials"),
+ resourceCard("Exam Pattern","Check stages, marks, duration and marking scheme.",pattern,"Check Pattern"),
+ resourceCard("YouTube: Complete Preparation","Exam-specific video search for full preparation courses.",videos,"Watch Videos"),
+ resourceCard("YouTube: Subject-wise Classes","Find topic-wise and subject-wise lessons.",subjectVideos,"Find Classes"),
+ resourceCard("YouTube: Solved PYQs","Find video explanations of previous-year questions.",solvedVideos,"Watch Solutions"),
+ resourceCard("Official Notification Portal","Use the official organisation website for current notifications, eligibility and dates.",e.url,"Visit Official Website")
+ ].join("");
+}
+function openDetails(id){currentExam=exams.find(e=>e.id===id);if(!currentExam)return;renderModal(currentExam);$("modalBackdrop").style.display="flex"}
+function renderModal(e){
+ $("modalContent").innerHTML=`<span class="pill" style="background:${colors[e.category]||"#edf1ff"}">${e.category}</span>
+ <h2>${e.name}</h2><p class="modal-desc">${e.description}</p>
+ <div class="detail-grid">
+ <div class="detail"><b>Conducting Organisation</b>${e.body}</div>
+ <div class="detail"><b>Eligible Qualifications</b>${e.qualifications.join(", ")}</div>
+ <div class="detail"><b>Eligible Branches</b>${e.branches.join(", ")}</div>
+ <div class="detail"><b>Selection Process</b>${e.selection}</div></div>
+ <h3 class="resource-heading">Study Resources for ${e.name}</h3>
+ <div class="resource-grid">${getResourceCards(e)}</div>
+ <div class="resource-note"><b>Important:</b> These buttons open exam-specific searches on Google or YouTube. Search results may include third-party content. Check the latest syllabus and notifications on the official website. Eligibility and selection stages can change between recruitment cycles.</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+ <button class="btn ${saved.includes(e.id)?"save":"primary"}" onclick="toggleSave(${e.id})">${saved.includes(e.id)?"♥ Remove from Saved":"♡ Save Exam"}</button>
+ <a class="resource-link" href="${e.url}" target="_blank" rel="noopener">Official Website ↗</a>
+ </div>`;
+}
+function closeModal(){$("modalBackdrop").style.display="none";currentExam=null}
+function outsideClose(event){if(event.target===$("modalBackdrop"))closeModal()}
+function renderPreparation(){
+ let list=exams.filter(e=>saved.includes(e.id)||progress[e.id]);
+ $("progressContainer").innerHTML=list.length?list.map(e=>`<div class="progress-row"><div><h3>${e.name}</h3><p>${e.category} · ${e.body}</p></div><select onchange="updateProgress(${e.id},this.value)">
+ <option ${(!progress[e.id]||progress[e.id]==="Not Started")?"selected":""}>Not Started</option>
+ <option ${progress[e.id]==="Preparing"?"selected":""}>Preparing</option>
+ <option ${progress[e.id]==="Completed"?"selected":""}>Completed</option>
+ </select></div>`).join(""):'<div class="empty">Save an exam or update its preparation status to see it here.</div>';
+}
+function updateProgress(id,value){progress[id]=value;saveStorage();renderPreparation()}
+initFilters();updateStats();renderExams();
+</script>
+</body>
+</html>

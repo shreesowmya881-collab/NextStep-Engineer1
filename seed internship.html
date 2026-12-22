@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Recommendation | NextStep Engineer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      color: #1e293b;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    header h2 {
+      color: #142b55;
+      font-size: 23px;
+    }
+
+    button, .apply-btn {
+      border: none;
+      background: #142b55;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    button:hover, .apply-btn:hover {
+      background: #24477e;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    .intro {
+      margin-bottom: 25px;
+    }
+
+    .intro h1 {
+      color: #142b55;
+      margin-bottom: 10px;
+      font-size: 30px;
+    }
+
+    .intro p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel h2 {
+      color: #142b55;
+      margin-bottom: 18px;
+      font-size: 21px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    select, input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: white;
+      color: #334155;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .secondary-btn {
+      background: #e2e8f0;
+      color: #142b55;
+    }
+
+    .secondary-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 25px 0 15px;
+    }
+
+    .results-heading h2 {
+      color: #142b55;
+    }
+
+    #resultCount {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .internship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .internship-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .company {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .internship-card h3 {
+      color: #142b55;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .details {
+      line-height: 1.9;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 15px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: #edf2ff;
+      color: #24477e;
+      border-radius: 20px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .empty {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      color: #64748b;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .resume-description {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .resume-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .resume-form .full {
+      grid-column: 1 / -1;
+    }
+
+    #resumeStatus {
+      margin-top: 15px;
+      line-height: 1.6;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #resumeResults {
+      margin-top: 18px;
+    }
+
+    .match-score {
+      color: #142b55;
+      font-size: 28px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .result-list {
+      margin: 10px 0 15px 20px;
+      line-height: 1.8;
+      color: #475569;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      main {
+        width: 92%;
+      }
+
+      .filters, .internship-grid, .resume-form {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-form .full {
+        grid-column: auto;
+      }
+
+      .intro h1 {
+        font-size: 25px;
+      }
+
+      header h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>NextStep Engineer</h2>
+    <button type="button" onclick="goBack()">← Back to Dashboard</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Internship Recommendation</h1>
+      <p>Explore internship roles, filter opportunities by your branch and interests, and check how your resume matches a selected domain.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Find Internships</h2>
+
+      <div class="filters">
+        <div>
+          <label for="branch">Engineering Branch</label>
+          <select id="branch">
+            <option value="ALL">All Branches</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="ISE">Information Science (ISE)</option>
+            <option value="AI">Artificial Intelligence / ML</option>
+            <option value="ECE">Electronics (ECE)</option>
+            <option value="EEE">Electrical (EEE)</option>
+            <option value="ME">Mechanical</option>
+            <option value="CE">Civil</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="domain">Internship Domain</label>
+          <select id="domain">
+            <option value="ALL">All Domains</option>
+            <option value="Software Development">Software Development</option>
+            <option value="Web Development">Web Development</option>
+            <option value="AI/ML">AI / Machine Learning</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Embedded Systems">Embedded Systems</option>
+            <option value="VLSI">VLSI</option>
+            <option value="Mechanical Design">Mechanical Design</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="location">Work Location</label>
+          <select id="location">
+            <option value="ALL">All Locations</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Noida">Noida</option>
+            <option value="Remote">Remote / Online</option>
+            <option value="Various">Various Locations</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" onclick="findInternships()">Find Internships</button>
+        <button type="button" class="secondary-btn" onclick="resetFilters()">Reset Filters</button>
+      </div>
+
+      <p class="note">Note: These are example opportunities and official career pages, not a live vacancy feed. Check the employer's website for current openings, eligibility, location, stipend, and deadlines.</p>
+    </section>
+
+    <div class="results-heading">
+      <h2>Internship Opportunities</h2>
+      <span id="resultCount"></span>
+    </div>
+
+    <section id="internshipList" class="internship-grid"></section>
+
+    <section class="panel" style="margin-top: 30px;">
+      <h2>Resume Match</h2>
+      <p class="resume-description">
+        Upload your resume in PDF or DOCX format to compare its skills with a selected internship domain.
+        Maximum file size: 5 MB. Your backend must provide the <code>/api/resume-match</code> endpoint.
+      </p>
+
+      <form id="resumeForm" class="resume-form">
+        <div>
+          <label for="resume">Upload Resume (PDF / DOCX)</label>
+          <input
+            type="file"
+            id="resume"
+            name="resume"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="resumeDomain">Target Internship Domain</label>
+          <select id="resumeDomain" name="domain" required>
+            <option value="Software Development">Software Development</option>
+            <option value="Web Development">Web Development</option>
+            <option value="AI/ML">AI / Machine Learning</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Embedded Systems">Embedded Systems</option>
+            <option value="VLSI">VLSI</option>
+            <option value="Mechanical Design">Mechanical Design</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <button type="submit" id="matchButton">Match My Resume</button>
+        </div>
+      </form>
+
+      <div id="resumeStatus" role="status" aria-live="polite"></div>
+      <div id="resumeResults"></div>
+    </section>
+
+    <section class="panel">
+      <h2>More Internship Opportunities</h2>
+      <p class="resume-description">Use these official portals to find current listings. Availability and eligibility depend on each employer.</p>
+      <div class="card-actions">
+        <a class="apply-btn" href="https://internship.aicte-india.org/" target="_blank" rel="noopener noreferrer">AICTE Internship Portal ↗</a>
+        <a class="apply-btn" href="https://www.ibm.com/in-en/careers/internships" target="_blank" rel="noopener noreferrer">IBM Internships ↗</a>
+        <a class="apply-btn" href="https://careers.microsoft.com/v2/global/en/universityinternship" target="_blank" rel="noopener noreferrer">Microsoft Internships ↗</a>
+        <a class="apply-btn" href="https://www.amazon.jobs/content/en/career-programs/university/internships-for-students" target="_blank" rel="noopener noreferrer">Amazon Internships ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 NextStep Engineer | Student Career Guidance Platform</footer>
+
+  <script>
+    /*
+      These records are example role categories and official career links.
+      They do not represent confirmed live vacancies.
+      Check each employer website for current openings.
+    */
+    const internships = [
+      {
+        company: "Microsoft",
+        role: "Software Engineering Intern",
+        domain: "Software Development",
+        branches: ["CSE", "ISE", "AI"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Students pursuing a relevant bachelor's or master's degree; see each listing.",
+        skills: ["Programming", "Data Structures", "Problem Solving"],
+        link: "https://careers.microsoft.com/v2/global/en/universityinternship"
+      },
+      {
+        company: "Amazon",
+        role: "Software Development Engineer Intern",
+        domain: "Software Development",
+        branches: ["CSE", "ISE", "AI"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Students enrolled in a relevant degree; requirements vary by opening.",
+        skills: ["Programming", "Algorithms", "Problem Solving"],
+        link: "https://www.amazon.jobs/content/en/career-programs/university/internships-for-students"
+      },
+      {
+        company: "IBM",
+        role: "AI / Machine Learning Intern",
+        domain: "AI/ML",
+        branches: ["CSE", "ISE", "AI", "ECE"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Relevant degree and skills required; check the specific role.",
+        skills: ["Python", "Machine Learning", "Data Analysis"],
+        link: "https://www.ibm.com/in-en/careers/internships"
+      },
+      {
+        company: "IBM",
+        role: "Data Analytics Intern",
+        domain: "Data Analytics",
+        branches: ["CSE", "ISE", "AI", "ECE", "EEE"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Relevant student profile; requirements vary by role.",
+        skills: ["Python", "SQL", "Data Analysis"],
+        link: "https://www.ibm.com/in-en/careers/internships"
+      },
+      {
+        company: "Microsoft",
+        role: "Web Development / Software Intern",
+        domain: "Web Development",
+        branches: ["CSE", "ISE", "AI"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Check the listing for degree and technical requirements.",
+        skills: ["HTML", "CSS", "JavaScript"],
+        link: "https://careers.microsoft.com/v2/global/en/universityinternship"
+      },
+      {
+        company: "Amazon",
+        role: "Cloud Computing Intern",
+        domain: "Cloud Computing",
+        branches: ["CSE", "ISE", "AI", "ECE"],
+        location: "Various",
+        mode: "Location depends on vacancy",
+        eligibility: "Relevant technical background; requirements vary by position.",
+        skills: ["Cloud Basics", "Networking", "Linux"],
+        link: "https://www.amazon.jobs/content/en/career-programs/university/internships-for-students"
+      },
+      {
+        company: "AICTE Internship Portal",
+        role: "Cybersecurity Internships",
+        domain: "Cybersecurity",
+        branches: ["CSE", "ISE", "AI", "ECE"],
+        location: "Various",
+        mode: "Depends on individual listing",
+        eligibility: "Depends on the internship provider and listing.",
+        skills: ["Networking", "Security Basics", "Linux"],
+        link: "https://internship.aicte-india.org/"
+      },
+      {
+        company: "AICTE Internship Portal",
+        role: "Embedded Systems Internships",
+        domain: "Embedded Systems",
+        branches: ["ECE", "EEE", "CSE"],
+        location: "Various",
+        mode: "Depends on individual listing",
+        eligibility: "Depends on the internship provider and listing.",
+        skills: ["C / C++", "Microcontrollers", "Electronics"],
+        link: "https://internship.aicte-india.org/"
+      },
+      {
+        company: "AICTE Internship Portal",
+        role: "VLSI Design Internships",
+        domain: "VLSI",
+        branches: ["ECE", "EEE"],
+        location: "Various",
+        mode: "Depends on individual listing",
+        eligibility: "Depends on the internship provider and listing.",
+        skills: ["Digital Electronics", "Verilog Basics", "Logic Design"],
+        link: "https://internship.aicte-india.org/"
+      },
+      {
+        company: "AICTE Internship Portal",
+        role: "Mechanical Design Internships",
+        domain: "Mechanical Design",
+        branches: ["ME"],
+        location: "Various",
+        mode: "Depends on individual listing",
+        eligibility: "Depends on the internship provider and listing.",
+        skills: ["CAD", "Engineering Drawing", "Design Basics"],
+        link: "https://internship.aicte-india.org/"
+      },
+      {
+        company: "AICTE Internship Portal",
+        role: "Civil Engineering Internships",
+        domain: "Civil Engineering",
+        branches: ["CE"],
+        location: "Various",
+        mode: "Depends on individual listing",
+        eligibility: "Depends on the internship provider and listing.",
+        skills: ["AutoCAD", "Structural Basics", "Site Planning"],
+        link: "https://internship.aicte-india.org/"
+      }
+    ];
+
+    const internshipList = document.getElementById("internshipList");
+    const resultCount = document.getElementById("resultCount");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function (character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[character];
+      });
+    }
+
+    function renderInternships(items) {
+      internshipList.replaceChildren();
+      resultCount.textContent = items.length + " opportunities";
+
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No matching examples found. Try another branch or domain.";
+        internshipList.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function (item) {
+        const card = document.createElement("article");
+        card.className = "internship-card";
+
+        const company = document.createElement("div");
+        company.className = "company";
+        company.textContent = item.company;
+
+        const title = document.createElement("h3");
+        title.textContent = item.role;
+
+        const details = document.createElement("div");
+        details.className = "details";
+        details.textContent =
+          "Domain: " + item.domain + "\n" +
+          "Location: " + item.location + "\n" +
+          "Work mode: " + item.mode + "\n" +
+          "Eligibility: " + item.eligibility;
+
+        details.style.whiteSpace = "pre-line";
+
+        const tags = document.createElement("div");
+        tags.className = "tag-list";
+
+        item.skills.forEach(function (skill) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = skill;
+          tags.appendChild(tag);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const link = document.createElement("a");
+        link.className = "apply-btn";
+        link.href = item.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View / Apply ↗";
+
+        actions.appendChild(link);
+
+        card.append(company, title, details, tags, actions);
+        internshipList.appendChild(card);
+      });
+    }
+
+    function findInternships() {
+      const branch = document.getElementById("branch").value;
+      const domain = document.getElementById("domain").value;
+      const location = document.getElementById("location").value;
+
+      const filtered = internships.filter(function (item) {
+        const branchMatch =
+          branch === "ALL" || item.branches.includes(branch);
+
+        const domainMatch =
+          domain === "ALL" || item.domain === domain;
+
+        // These example records do not claim exact city-level vacancy data.
+        const locationMatch =
+          location === "ALL" ||
+          item.location === "Various" ||
+          location === "Various" ||
+          (location === "Remote" && item.mode.toLowerCase().includes("remote"));
+
+        return branchMatch && domainMatch && locationMatch;
+      });
+
+      renderInternships(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("branch").value = "ALL";
+      document.getElementById("domain").value = "ALL";
+      document.getElementById("location").value = "ALL";
+      renderInternships(internships);
+    }
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+
+    document.getElementById("resumeForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const fileInput = document.getElementById("resume");
+      const domain = document.getElementById("resumeDomain").value;
+      const status = document.getElementById("resumeStatus");
+      const results = document.getElementById("resumeResults");
+      const button = document.getElementById("matchButton");
+      const file = fileInput.files[0];
+
+      results.replaceChildren();
+      status.textContent = "";
+
+      if (!file) {
+        status.textContent = "Please choose your resume first.";
+        return;
+      }
+
+      const extension = file.name.split(".").pop().toLowerCase();
+      if (!["pdf", "docx"].includes(extension)) {
+        status.textContent = "Please upload a PDF or DOCX resume.";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        status.textContent = "File is too large. Maximum allowed size is 5 MB.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("resume", file);
+      formData.append("domain", domain);
+
+      button.disabled = true;
+      button.textContent = "Matching...";
+      status.textContent = "Analyzing your resume. Please wait.";
+
+      try {
+        const response = await fetch("/api/resume-match", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json().catch(function () {
+          return {};
+        });
+
+        if (!response.ok) {
+          throw new Error(data.error || data.message || "Resume matching failed.");
+        }
+
+        const score = Number(data.matchPercentage);
+
+        if (!Number.isFinite(score)) {
+          throw new Error("The server response does not include matchPercentage. Check your backend response format.");
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Resume Match Result";
+
+        const scoreElement = document.createElement("div");
+        scoreElement.className = "match-score";
+        scoreElement.textContent = Math.max(0, Math.min(100, score)) + "%";
+
+        const description = document.createElement("p");
+        description.textContent = "Target domain: " + domain;
+
+        results.append(heading, scoreElement, description);
+
+        addResultList(results, "Matched Skills", data.matchedSkills);
+        addResultList(results, "Skills to Improve", data.missingSkills);
+        addResultList(results, "Suggestions", data.suggestions);
+
+        status.textContent = "Resume matching completed.";
+      } catch (error) {
+        status.textContent =
+          "Unable to match the resume: " + error.message +
+          " Make sure the Node.js backend is running and /api/resume-match is implemented.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Match My Resume";
+      }
+    });
+
+    function addResultList(container, headingText, values) {
+      if (!Array.isArray(values) || values.length === 0) return;
+
+      const heading = document.createElement("h4");
+      heading.textContent = headingText;
+      heading.style.marginTop = "16px";
+      heading.style.color = "#142b55";
+
+      const list = document.createElement("ul");
+      list.className = "result-list";
+
+      values.forEach(function (value) {
+        const li = document.createElement("li");
+        li.textContent = String(value);
+        list.appendChild(li);
+      });
+
+      container.append(heading, list);
+    }
+
+    renderInternships(internships);
+  </script>
+</body>
+</html>

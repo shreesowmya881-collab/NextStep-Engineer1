@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication & Interview Lab | NextStep Engineer</title>
+
+<style>
+:root {
+    --primary: #6546d7;
+    --secondary: #8c65ef;
+    --dark: #18213b;
+    --light: #f5f4ff;
+    --white: #ffffff;
+    --text: #26324b;
+    --muted: #737d94;
+    --border: #e8e5f4;
+    --success: #15966b;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f6fc;
+    color: var(--text);
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.topbar {
+    background: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px #2020400c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.brand { font-size: 21px; font-weight: 800; color: var(--primary); }
+.brand span { color: var(--dark); }
+.back-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 700;
+}
+.hero {
+    margin: 25px auto;
+    width: 92%;
+    max-width: 1400px;
+    padding: 35px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #4930a8, #7956e9, #a477ed);
+    box-shadow: 0 12px 30px #6546d733;
+}
+.hero h1 { margin: 0 0 10px; font-size: clamp(25px, 4vw, 36px); }
+.hero p { margin: 0; line-height: 1.7; max-width: 720px; color: #eee8ff; }
+.hero-tag {
+    display: inline-block;
+    background: #ffffff25;
+    border: 1px solid #ffffff55;
+    padding: 7px 12px;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+.container { width: 92%; max-width: 1400px; margin: auto; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+.stat strong { display: block; font-size: 27px; color: var(--primary); }
+.stat span { color: var(--muted); font-size: 13px; }
+.layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 22px;
+    margin: 25px 0 50px;
+    align-items: start;
+}
+.sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 18px;
+    position: sticky;
+    top: 85px;
+}
+.sidebar h3 {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 10px;
+}
+.nav-btn {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 12px 10px;
+    border-radius: 10px;
+    color: #536078;
+    font-weight: 650;
+    margin: 3px 0;
+}
+.nav-btn:hover, .nav-btn.active {
+    background: #eeeaff;
+    color: var(--primary);
+}
+.content { min-width: 0; }
+.panel { display: none; }
+.panel.active { display: block; }
+.section-title { margin: 0 0 7px; font-size: 25px; color: var(--dark); }
+.section-desc { color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 21px;
+    margin-bottom: 16px;
+}
+.card h3 { margin: 0 0 8px; color: var(--dark); }
+.card p { color: var(--muted); line-height: 1.6; }
+.feature-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+.field { margin: 15px 0; }
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dcd9eb;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #6546d71a;
+}
+textarea { min-height: 125px; resize: vertical; line-height: 1.6; }
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    margin: 5px 5px 5px 0;
+}
+.btn:hover { background: #5034bd; }
+.btn.secondary { background: #eeeaff; color: var(--primary); }
+.btn.secondary:hover { background: #e1dafa; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.output {
+    display: none;
+    margin-top: 17px;
+    background: #f8f7ff;
+    border: 1px solid #e3defb;
+    border-radius: 13px;
+    padding: 17px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.output.show { display: block; }
+.output-title { color: var(--primary); font-weight: 800; margin-bottom: 8px; }
+.tip {
+    background: #f0fbf7;
+    border: 1px solid #d6f1e6;
+    border-radius: 12px;
+    padding: 14px;
+    color: #276a53;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+.question-box {
+    padding: 17px;
+    border-radius: 13px;
+    background: #f1edff;
+    color: #44318c;
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 14px 0;
+}
+.challenge {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    margin: 10px 0;
+    background: white;
+}
+.challenge label { display: flex; gap: 10px; align-items: flex-start; }
+.challenge input { width: auto; margin-top: 4px; }
+.progress-bg {
+    background: #e9e6f5;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+.progress-fill {
+    background: linear-gradient(90deg, #6546d7, #a477ed);
+    height: 100%;
+    width: 0;
+    transition: width .3s;
+}
+.small { color: var(--muted); font-size: 13px; }
+.footer { text-align: center; color: var(--muted); padding: 25px; }
+.loading { color: var(--primary); font-weight: 700; }
+@media(max-width:850px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; display: flex; flex-wrap: wrap; gap: 5px; }
+    .sidebar h3 { width: 100%; }
+    .nav-btn { width: auto; flex: 1 1 140px; }
+}
+@media(max-width:600px) {
+    .stats { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .hero { padding: 25px 20px; }
+    .topbar { padding: 14px 4%; }
+    .brand { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">NextStep <span>Engineer</span></div>
+    <a class="back-link" href="dashboard.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <div class="hero-tag">✨ POWERED BY YOUR OLLAMA AI</div>
+    <h1>Communication & Interview Lab</h1>
+    <p>
+        Build confidence, improve communication, practise interviews
+        and prepare for your professional journey with your AI practice assistant.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="sessionCount">0</strong>
+            <span>Practice sessions</span>
+        </div>
+        <div class="stat">
+            <strong id="challengeCount">0/7</strong>
+            <span>Daily challenges completed</span>
+        </div>
+        <div class="stat">
+            <strong id="wordCount">0</strong>
+            <span>Words practised</span>
+        </div>
+    </section>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Practice Modules</h3>
+            <button class="nav-btn active" data-panel="home">🏠 Overview</button>
+            <button class="nav-btn" data-panel="speaking">🎤 Speaking Practice</button>
+            <button class="nav-btn" data-panel="hr">🤝 HR Mock Interview</button>
+            <button class="nav-btn" data-panel="feedback">⭐ AI Feedback</button>
+            <button class="nav-btn" data-panel="grammar">📝 Grammar Practice</button>
+            <button class="nav-btn" data-panel="group">💬 Group Discussion</button>
+            <button class="nav-btn" data-panel="technical">💻 Technical Interview</button>
+            <button class="nav-btn" data-panel="daily">🌟 Daily Challenges</button>
+        </aside>
+
+        <section class="content">
+
+            <!-- OVERVIEW -->
+            <div class="panel active" id="home">
+                <h2 class="section-title">Welcome to your Practice Lab!</h2>
+                <p class="section-desc">
+                    Choose a module and practise at your own pace.
+                    Your AI assistant will provide suggestions and feedback.
+                </p>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="feature-icon">🎤</div>
+                        <h3>Speaking Practice</h3>
+                        <p>Practise introductions, everyday topics and professional speaking.</p>
+                        <button class="btn" onclick="showPanel('speaking')">Start Practice</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>HR Mock Interview</h3>
+                        <p>Practise answering common HR interview questions.</p>
+                        <button class="btn" onclick="showPanel('hr')">Start Interview</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">⭐</div>
+                        <h3>AI Feedback</h3>
+                        <p>Get suggestions to improve your written answers.</p>
+                        <button class="btn" onclick="showPanel('feedback')">Get Feedback</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Grammar Practice</h3>
+                        <p>Improve grammar, sentence structure and vocabulary.</p>
+                        <button class="btn" onclick="showPanel('grammar')">Practise Grammar</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Group Discussion</h3>
+                        <p>Explore discussion topics and practise organising ideas.</p>
+                        <button class="btn" onclick="showPanel('group')">Start Discussion</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">💻</div>
+                        <h3>Technical Interview</h3>
+                        <p>Practise technical questions based on your engineering branch.</p>
+                        <button class="btn" onclick="showPanel('technical')">Start Interview</button>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">🌟</div>
+                        <h3>Daily Challenges</h3>
+                        <p>Complete small activities to build consistent practice habits.</p>
+                        <button class="btn" onclick="showPanel('daily')">View Challenges</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPEAKING -->
+            <div class="panel" id="speaking">
+                <h2 class="section-title">🎤 Speaking Practice</h2>
+                <p class="section-desc">Choose a topic, speak or type your response, and get AI feedback.</p>
+
+                <div class="card">
+                    <div class="field">
+                        <label>Select a speaking topic</label>
+                        <select id="speakingTopic">
+                            <option>Introduce yourself</option>
+                            <option>My engineering journey</option>
+                            <option>My career goals</option>
+                            <option>Importance of communication skills</option>
+                            <option>Technology in everyday life</option>
+                            <option>My favourite subject</option>
+                            <option>Describe a project you worked on</option>
+                        </select>
+                    </div>
+                    <div class="question-box" id="speakingPrompt">
+                        Tell me about yourself in a clear and organised way.
+                    </div>
+                    <button class="btn secondary" onclick="readPrompt('speakingPrompt')">🔊 Read Prompt</button>
+                    <div class="field">
+                        <label>Your response</label>
+                        <textarea id="speakingAnswer" placeholder="Type your answer here, or use the microphone button if your browser supports speech recognition..."></textarea>
+                    </div>
+                    <button class="btn secondary" id="speechBtn" onclick="startSpeech()">🎙️ Use Microphone</button>
+                    <button class="btn" onclick="evaluateSpeaking()">Get Speaking Feedback</button>
+                    <div class="output" id="speakingOutput"></div>
+                    <p class="small">Note: Speech recognition depends on browser support. AI feedback evaluates the text of your response, not your actual pronunciation or accent.</p>
+                </div>
+            </div>
+
+            <!-- HR INTERVIEW -->
+            <div class="panel" id="hr">
+                <h2 class="section-title">🤝 HR Mock Interview</h2>
+                <p class="section-desc">Practise answering common HR interview questions one at a time.</p>
+
+                <div class="card">
+                    <div class="small" id="hrProgress">Question 1 of 7</div>
+                    <div class="question-box" id="hrQuestion"></div>
+                    <div class="field">
+                        <label>Your answer</label>
+                        <textarea id="hrAnswer" placeholder="Write your interview answer..."></textarea>
+                    </div>
+                    <button class="btn" onclick="evaluateHR()">Evaluate My Answer</button>
+                    <button class="btn secondary" onclick="nextHR()">Next Question →</button>
+                    <div class="output" id="hrOutput"></div>
+                    <button class="btn secondary" onclick="resetHR()">Restart Interview</button>
+                </div>
+            </div>
+
+            <!-- AI FEEDBACK -->
+            <div class="panel" id="feedback">
+                <h2 class="section-title">⭐ AI Feedback Centre</h2>
+                <p class="section-desc">Paste any practice answer and receive suggestions for improvement.</p>
+
+                <div class="card">
+                    <div class="field">
+                        <label>What type of answer is this?</label>
+                        <select id="feedbackType">
+                            <option>Self introduction</option>
+                            <option>Interview answer</option>
+                            <option>Professional email</option>
+                            <option>Group discussion response</option>
+                            <option>General communication</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Your answer</label>
+                        <textarea id="feedbackAnswer" placeholder="Paste your answer here..."></textarea>
+                    </div>
+                    <button class="btn" onclick="getGeneralFeedback()">Analyse My Answer</button>
+                    <div class="output" id="feedbackOutput"></div>
+                </div>
+            </div>
+
+            <!-- GRAMMAR -->
+            <div class="panel" id="grammar">
+                <h2 class="section-title">📝 Grammar Practice</h2>
+                <p class="section-desc">Improve your sentences and learn more professional ways to communicate.</p>
+
+                <div class="card">
+                    <div class="field">
+                        <label>Enter a sentence</label>
+                        <textarea id="grammarAnswer" placeholder="Example: I am interested to learn programming."></textarea>
+                    </div>
+                    <button class="btn" onclick="checkGrammar()">Check & Improve</button>
+                    <div class="output" id="grammarOutput"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Daily Grammar Exercise</h3>
+                    <div class="question-box">Choose the correct sentence:</div>
+                    <div class="field">
+                        <select id="grammarQuiz">
+                            <option value="">Select your answer</option>
+                            <option value="a">She go to college every day.</option>
+                            <option value="b">She goes to college every day.</option>
+                            <option value="c">She going to college every day.</option>
+                        </select>
+                    </div>
+                    <button class="btn secondary" onclick="checkQuiz()">Check Answer</button>
+                    <div id="quizResult" class="output"></div>
+                </div>
+            </div>
+
+            <!-- GROUP DISCUSSION -->
+            <div class="panel" id="group">
+                <h2 class="section-title">💬 Group Discussion Practice</h2>
+                <p class="section-desc">Explore a topic, organise your points and practise presenting your view respectfully.</p>
+
+                <div class="card">
+                    <div class="field">
+                        <label>Select a discussion topic</label>
+                        <select id="gdTopic">
+                            <option>Artificial Intelligence: Opportunities and Challenges</option>
+                            <option>Online Education vs Classroom Education</option>
+                            <option>Importance of Skill Development</option>
+                            <option>Startups vs Established Companies</option>
+                            <option>Social Media and Students</option>
+                            <option>Technology and the Future of Jobs</option>
+                            <option>Environmental Responsibility</option>
+                        </select>
+                    </div>
+                    <button class="btn secondary" onclick="generateGDPoints()">Explore Topic & Get Points</button>
+                    <div class="field">
+                        <label>Your discussion response</label>
+                        <textarea id="gdAnswer" placeholder="Write the points you would present in a group discussion..."></textarea>
+                    </div>
+                    <button class="btn" onclick="evaluateGD()">Evaluate My Contribution</button>
+                    <div class="output" id="gdOutput"></div>
+                </div>
+            </div>
+
+            <!-- TECHNICAL INTERVIEW -->
+            <div class="panel" id="technical">
+                <h2 class="section-title">💻 Technical Interview</h2>
+                <p class="section-desc">Practise technical questions based on your branch and selected difficulty.</p>
+
+                <div class="card">
+                    <div class="field">
+                        <label>Engineering branch</label>
+                        <select id="techBranch">
+                            <option>Computer Science</option>
+                            <option>Information Science</option>
+                            <option>Electronics and Communication</option>
+                            <option>Electrical and Electronics</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Civil Engineering</option>
+                            <option>Artificial Intelligence and Data Science</option>
+                            <option>General Engineering</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Difficulty</label>
+                        <select id="techLevel">
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="generateTechQuestion()">Generate Question</button>
+                    <div class="question-box" id="techQuestion">Your technical question will appear here.</div>
+                    <div class="field">
+                        <label>Your answer</label>
+                        <textarea id="techAnswer" placeholder="Write your technical answer..."></textarea>
+                    </div>
+                    <button class="btn" onclick="evaluateTech()">Evaluate Answer</button>
+                    <div class="output" id="techOutput"></div>
+                </div>
+            </div>
+
+            <!-- DAILY CHALLENGES -->
+            <div class="panel" id="daily">
+                <h2 class="section-title">🌟 Daily Challenges</h2>
+                <p class="section-desc">Complete these short activities to build your communication skills.</p>
+
+                <div class="card">
+                    <h3>Your daily progress</h3>
+                    <strong id="dailyProgressText">0 of 7 completed</strong>
+                    <div class="progress-bg">
+                        <div class="progress-fill" id="dailyProgressBar"></div>
+                    </div>
+                    <div id="challengeList"></div>
+                    <button class="btn secondary" onclick="resetChallenges()">Reset Challenges</button>
+                </div>
+
+                <div class="card">
+                    <h3>AI Daily Challenge Feedback</h3>
+                    <div class="field">
+                        <label>Describe what you practised today</label>
+                        <textarea id="dailyAnswer" placeholder="Write a few sentences about today's practice..."></textarea>
+                    </div>
+                    <button class="btn" onclick="evaluateDaily()">Get AI Feedback</button>
+                    <div class="output" id="dailyOutput"></div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    NextStep Engineer © 2026 | Learn • Practise • Improve
+</footer>
+
+<script>
+// ========================================
+// NEXTSTEP ENGINEER - COMMUNICATION LAB
+// Existing Ollama API connection
+// ========================================
+
+const AI_ENDPOINT = "/api/ai-chat";
+
+const hrQuestions = [
+    "Tell me about yourself.",
+    "What are your strengths?",
+    "What is one skill you are currently improving?",
+    "Why did you choose engineering?",
+    "Describe a project or academic activity you are proud of.",
+    "How do you approach a difficult problem?",
+    "What are your learning and career goals?"
+];
+
+let hrIndex = 0;
+
+const challenges = [
+    "Introduce yourself in 60 seconds.",
+    "Explain one technical concept in simple English.",
+    "Learn five new professional words.",
+    "Write a short answer to: What motivates you?",
+    "Speak about your favourite engineering subject.",
+    "Practise answering: What are your strengths?",
+    "Summarise a topic in five clear sentences."
+];
+
+let sessions = Number(localStorage.getItem("commSessions") || 0);
+let words = Number(localStorage.getItem("commWords") || 0);
+let completed = JSON.parse(localStorage.getItem("commChallenges") || "[]");
+
+function updateStats() {
+    document.getElementById("sessionCount").textContent = sessions;
+    document.getElementById("wordCount").textContent = words;
+    document.getElementById("challengeCount").textContent =
+        completed.length + "/7";
+    document.getElementById("dailyProgressText").textContent =
+        completed.length + " of 7 completed";
+    document.getElementById("dailyProgressBar").style.width =
+        (completed.length / 7 * 100) + "%";
+    localStorage.setItem("commSessions", sessions);
+    localStorage.setItem("commWords", words);
+    localStorage.setItem("commChallenges", JSON.stringify(completed));
+}
+
+function recordSession(text) {
+    sessions++;
+    words += String(text || "").trim().split(/\s+/).filter(Boolean).length;
+    updateStats();
+}
+
+function showPanel(name) {
+    document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.panel === name);
+    });
+    document.getElementById(name).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+    button.addEventListener("click", () => showPanel(button.dataset.panel));
+});
+
+function showOutput(id, text) {
+    const element = document.getElementById(id);
+    element.textContent = text;
+    element.classList.add("show");
+}
+
+function setLoading(id, message) {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.classList.add("show");
+}
+
+async function askAI(prompt, outputId) {
+    const output = document.getElementById(outputId);
+    output.textContent = "⏳ NextStep AI is preparing your feedback. Please wait...";
+    output.classList.add("show");
+
+    try {
+        const response = await fetch(AI_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: prompt })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed.");
+        }
+
+        if (!data.reply) {
+            throw new Error("The AI returned an empty response.");
+        }
+
+        output.textContent = data.reply;
+        return data.reply;
+
+    } catch (error) {
+        output.textContent =
+            "Unable to connect to NextStep AI.\n\n" +
+            error.message +
+            "\n\nCheck that Ollama and your Node.js server are running.";
+        return null;
+    }
+}
+
+// ========================================
+// SPEAKING PRACTICE
+// ========================================
+
+const speakingTopics = {
+    "Introduce yourself":
+        "Tell me about yourself in a clear and organised way.",
+    "My engineering journey":
+        "Describe your engineering journey and what you have learned.",
+    "My career goals":
+        "Explain your short-term and long-term career goals.",
+    "Importance of communication skills":
+        "Why are communication skills important for engineering students?",
+    "Technology in everyday life":
+        "Explain how technology affects everyday life.",
+    "My favourite subject":
+        "Describe your favourite engineering subject and why you like it.",
+    "Describe a project you worked on":
+        "Explain a project you worked on, your role and what you learned."
+};
+
+document.getElementById("speakingTopic").addEventListener("change", function() {
+    document.getElementById("speakingPrompt").textContent =
+        speakingTopics[this.value];
+});
+
+function readPrompt(id) {
+    if (!("speechSynthesis" in window)) {
+        alert("Speech reading is not supported in this browser.");
+        return;
+    }
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(
+        document.getElementById(id).textContent
+    );
+    utterance.lang = "en-IN";
+    speechSynthesis.speak(utterance);
+}
+
+function startSpeech() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Speech recognition is not supported in this browser. Please type your answer instead.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+
+    const button = document.getElementById("speechBtn");
+    button.textContent = "🎙️ Listening...";
+
+    recognition.onresult = function(event) {
+        const spoken = event.results[0][0].transcript;
+        const box = document.getElementById("speakingAnswer");
+        box.value = (box.value + " " + spoken).trim();
+    };
+
+    recognition.onerror = function() {
+        alert("Could not recognise speech. You can type your response instead.");
+    };
+
+    recognition.onend = function() {
+        button.textContent = "🎙️ Use Microphone";
+    };
+
+    recognition.start();
+}
+
+async function evaluateSpeaking() {
+    const answer = document.getElementById("speakingAnswer").value.trim();
+    const topic = document.getElementById("speakingTopic").value;
+
+    if (!answer) return alert("Please enter or speak your response.");
+
+    recordSession(answer);
+
+    await askAI(`
+You are a supportive communication practice coach for engineering students.
+
+Topic: ${topic}
+Student response: ${answer}
+
+Give feedback using these headings:
+1. What was clear and effective?
+2. Grammar and sentence improvements.
+3. Organisation and relevance.
+4. A more polished example answer, preserving the student's meaning.
+5. One practical tip for the next attempt.
+
+Be encouraging, specific and honest. Do not judge accent or pronunciation from text.
+`, "speakingOutput");
+}
+
+// ========================================
+// HR MOCK INTERVIEW
+// ========================================
+
+function renderHRQuestion() {
+    document.getElementById("hrQuestion").textContent =
+        hrQuestions[hrIndex];
+    document.getElementById("hrProgress").textContent =
+        "Question " + (hrIndex + 1) + " of " + hrQuestions.length;
+    document.getElementById("hrAnswer").value = "";
+    document.getElementById("hrOutput").classList.remove("show");
+}
+
+async function evaluateHR() {
+    const answer = document.getElementById("hrAnswer").value.trim();
+    if (!answer) return alert("Please write your answer first.");
+
+    recordSession(answer);
+
+    await askAI(`
+Act as a friendly HR interview practice coach.
+
+Interview question: ${hrQuestions[hrIndex]}
+Student answer: ${answer}
+
+Evaluate:
+1. Relevance to the question.
+2. Clarity and structure.
+3. Grammar and professional wording.
+4. What could be improved.
+5. An example of a stronger answer based only on the information provided.
+
+Do not invent the student's achievements or experience. Keep feedback useful and encouraging.
+`, "hrOutput");
+}
+
+function nextHR() {
+    hrIndex = (hrIndex + 1) % hrQuestions.length;
+    renderHRQuestion();
+}
+
+function resetHR() {
+    hrIndex = 0;
+    renderHRQuestion();
+}
+
+renderHRQuestion();
+
+// ========================================
+// GENERAL AI FEEDBACK
+// ========================================
+
+async function getGeneralFeedback() {
+    const answer = document.getElementById("feedbackAnswer").value.trim();
+    const type = document.getElementById("feedbackType").value;
+
+    if (!answer) return alert("Please paste your answer first.");
+
+    recordSession(answer);
+
+    await askAI(`
+You are NextStep AI, a supportive writing and communication coach.
+
+Answer type: ${type}
+Student text: ${answer}
+
+Provide:
+1. Overall feedback.
+2. Grammar corrections.
+3. Clarity and structure suggestions.
+4. Professional wording improvements.
+5. A revised version that preserves the original meaning.
+6. One tip for improvement.
+
+Be constructive. Do not invent facts.
+`, "feedbackOutput");
+}
+
+// ========================================
+// GRAMMAR PRACTICE
+// ========================================
+
+async function checkGrammar() {
+    const sentence = document.getElementById("grammarAnswer").value.trim();
+    if (!sentence) return alert("Please enter a sentence.");
+
+    recordSession(sentence);
+
+    await askAI(`
+You are an English grammar tutor for engineering students.
+
+Check this sentence:
+"${sentence}"
+
+Give:
+1. Corrected sentence.
+2. Explanation of the grammar correction in simple English.
+3. A more professional version, if appropriate.
+4. One similar example sentence.
+
+Be supportive and explain mistakes clearly.
+`, "grammarOutput");
+}
+
+function checkQuiz() {
+    const answer = document.getElementById("grammarQuiz").value;
+    if (!answer) return alert("Please select an answer.");
+
+    if (answer === "b") {
+        showOutput("quizResult",
+            "✅ Correct! 'She goes to college every day' is correct because we use 'goes' with he, she or it in the simple present tense.");
+    } else {
+        showOutput("quizResult",
+            "Not quite. Try again! Remember the simple present tense rule for he, she and it.");
+    }
+}
+
+// ========================================
+// GROUP DISCUSSION
+// ========================================
+
+async function generateGDPoints() {
+    const topic = document.getElementById("gdTopic").value;
+
+    await askAI(`
+You are a group discussion practice coach.
+
+Topic: ${topic}
+
+Prepare:
+1. A simple explanation of the topic.
+2. Three useful points supporting one perspective.
+3. Three points presenting another perspective.
+4. A balanced conclusion.
+5. Two respectful phrases a student can use to enter a discussion.
+
+Keep the points balanced, factual and easy to understand.
+`, "gdOutput");
+}
+
+async function evaluateGD() {
+    const topic = document.getElementById("gdTopic").value;
+    const answer = document.getElementById("gdAnswer").value.trim();
+
+    if (!answer) return alert("Please write your discussion response.");
+
+    recordSession(answer);
+
+    await askAI(`
+You are a group discussion communication coach.
+
+Discussion topic: ${topic}
+Student contribution: ${answer}
+
+Evaluate:
+1. Relevance to the topic.
+2. Clarity of ideas.
+3. Supporting reasons or examples.
+4. Respectful and balanced communication.
+5. Suggestions to make the contribution stronger.
+6. A polished example contribution.
+
+Do not reward aggressive or disrespectful communication. Encourage listening and constructive discussion.
+`, "gdOutput");
+}
+
+// ========================================
+// TECHNICAL INTERVIEW
+// ========================================
+
+async function generateTechQuestion() {
+    const branch = document.getElementById("techBranch").value;
+    const level = document.getElementById("techLevel").value;
+    const box = document.getElementById("techQuestion");
+
+    box.textContent = "⏳ Generating your question...";
+
+    const result = await askAI(`
+You are a technical interview question setter for engineering students.
+
+Branch: ${branch}
+Difficulty: ${level}
+
+Give exactly ONE interview question suitable for this branch and difficulty.
+Do not give the answer yet.
+Keep the question clear and practical.
+`, "techOutput");
+
+    if (result) {
+        box.textContent = result;
+        document.getElementById("techAnswer").value = "";
+    }
+}
+
+async function evaluateTech() {
+    const question = document.getElementById("techQuestion").textContent;
+    const answer = document.getElementById("techAnswer").value.trim();
+    const branch = document.getElementById("techBranch").value;
+
+    if (!answer) return alert("Please enter your technical answer.");
+
+    recordSession(answer);
+
+    await askAI(`
+You are a patient technical interview coach.
+
+Engineering branch: ${branch}
+Question: ${question}
+Student answer: ${answer}
+
+Evaluate:
+1. Technical correctness.
+2. Important concepts included.
+3. Any incorrect or missing information.
+4. A clear explanation of the correct concept.
+5. An improved example answer.
+6. One follow-up question for further practice.
+
+If the answer is partly correct, explain which parts are correct. Do not invent technical facts.
+`, "techOutput");
+}
+
+// ========================================
+// DAILY CHALLENGES
+// ========================================
+
+function renderChallenges() {
+    const list = document.getElementById("challengeList");
+    list.innerHTML = "";
+
+    challenges.forEach((challenge, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "challenge";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", function() {
+            if (this.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+            updateStats();
+            renderChallenges();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = challenge;
+
+        label.appendChild(checkbox);
+        label.appendChild(text);
+        wrapper.appendChild(label);
+        list.appendChild(wrapper);
+    });
+
+    updateStats();
+}
+
+function resetChallenges() {
+    if (!confirm("Reset all daily challenge progress?")) return;
+    completed = [];
+    renderChallenges();
+}
+
+async function evaluateDaily() {
+    const answer = document.getElementById("dailyAnswer").value.trim();
+    if (!answer) return alert("Please describe your practice first.");
+
+    recordSession(answer);
+
+    await askAI(`
+You are a friendly daily communication practice coach.
+
+A student has described today's practice:
+${answer}
+
+Give:
+1. What they practised well.
+2. One improvement suggestion.
+3. A small activity to try next.
+4. An encouraging closing message.
+
+Keep feedback practical and positive.
+`, "dailyOutput");
+}
+
+// ========================================
+// INITIALISE
+// ========================================
+
+renderChallenges();
+updateStats();
+
+</script>
+</body>
+</html>

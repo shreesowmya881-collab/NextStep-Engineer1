@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCS & NPTEL Courses | NextStep Engineer</title>
+<style>
+:root{--navy:#14264a;--blue:#3c63d8;--purple:#7654c8;--cyan:#20a7bd;--ink:#17243b;--muted:#68758c;--line:#e5eaf3;--bg:#f4f7fc}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+nav{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;box-shadow:0 4px 15px #10204422}
+.brand{font-size:21px;font-weight:800}
+.brand span{color:#91b7ff}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:10px 15px;font-size:13px}
+main{max-width:1200px;margin:28px auto;padding:0 20px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:35px;color:white;background:linear-gradient(115deg,#203b82,#426cdb 55%,#8a5bd0);box-shadow:0 14px 32px #344f9a26}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:38px solid #ffffff18;border-radius:50%;right:-55px;top:-105px}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;color:#dbe6ff;margin-bottom:12px}
+.hero h1{font-size:31px;margin-bottom:10px}
+.hero p{max-width:690px;color:#eef2ff;line-height:1.65;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:24px;color:var(--blue);margin-bottom:4px}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.provider-tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.provider{border:2px solid transparent;border-radius:16px;padding:18px;text-align:left;cursor:pointer;background:#fff;box-shadow:0 5px 18px #182b5010;transition:.2s}
+.provider.active{border-color:#6681e6;box-shadow:0 8px 24px #4964bd20}
+.provider.tcs{background:linear-gradient(120deg,#fff,#f1f5ff)}
+.provider.nptel{background:linear-gradient(120deg,#fff,#effaf8)}
+.provider-top{display:flex;align-items:center;gap:12px}
+.provider-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#e6edff}
+.nptel .provider-icon{background:#dff5ee}
+.provider h2{font-size:18px}
+.provider p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin-bottom:18px}
+input,select{width:100%;padding:12px;border:1px solid #dce3ef;border-radius:9px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#6c82d9;box-shadow:0 0 0 3px #6c82d91c}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:19px 0 13px}
+.section-head h2{font-size:20px}
+.muted{font-size:12px;color:var(--muted)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.course-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:252px;transition:.2s}
+.course-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #20345a12}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.tag{font-size:10px;font-weight:800;padding:6px 9px;border-radius:30px;background:#edf1ff;color:#3957a9}
+.provider-tag{font-size:10px;color:#66738a;font-weight:700}
+.course-card h3{font-size:16px;line-height:1.35;margin-bottom:8px}
+.course-card p{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.chip{background:#f2f5fa;border-radius:20px;padding:5px 8px;font-size:10px;color:#56647b}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{border:0;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.soft{background:#edf1fa;color:#30436d}
+.heart{background:#fff0f3;color:#b43b61}
+.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed #cbd5e5;background:#fff;border-radius:14px;color:var(--muted)}
+.overlay{display:none;position:fixed;inset:0;background:#0a1638a8;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal{position:relative;background:#fff;border-radius:18px;padding:24px;width:min(650px,100%);max-height:90vh;overflow:auto}
+.close{position:absolute;right:16px;top:15px;border:0;border-radius:8px;background:#edf1f7;padding:8px 11px;cursor:pointer}
+.modal h2{font-size:22px;padding-right:42px;margin:12px 0 8px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.6}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.detail{padding:12px;background:#f4f7fc;border-radius:10px;font-size:12px;line-height:1.5}
+.detail b{display:block;color:#3857a5;margin-bottom:5px}
+.note{background:#fff8e8;border:1px solid #f1dfb6;color:#765b23;padding:12px;border-radius:10px;font-size:11px;line-height:1.55;margin-top:15px}
+footer{text-align:center;color:#8792a5;font-size:11px;padding:28px 10px}
+@media(max-width:900px){.course-grid{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){
+nav{padding:0 4%;height:60px}
+.brand{font-size:17px}
+main{padding:0 13px;margin:17px auto}
+.hero{padding:25px}
+.hero h1{font-size:25px}
+.stats{grid-template-columns:1fr 1fr}
+.provider-tabs{grid-template-columns:1fr}
+.toolbar{grid-template-columns:1fr}
+.course-grid{grid-template-columns:1fr}
+.detail-grid{grid-template-columns:1fr}
+.modal{padding:19px}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="brand">NextStep <span>Engineer</span></div>
+<a href="index.html">← Back to Dashboard</a>
+</nav>
+<main>
+<section class="hero">
+<div class="eyebrow">LEARN · BUILD SKILLS · GROW</div>
+<h1>TCS & NPTEL Learning Hub</h1>
+<p>Explore professional skills and engineering courses in one place. Discover learning paths, check course details and keep track of the courses you want to complete.</p>
+</section>
+<section class="stats">
+<div class="stat"><strong id="totalCount">52</strong><span>COURSE CATALOGUE</span></div>
+<div class="stat"><strong id="savedCount">0</strong><span>SAVED COURSES</span></div>
+<div class="stat"><strong id="learningCount">0</strong><span>IN PROGRESS</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>COMPLETED</span></div>
+</section>
+<section class="provider-tabs">
+<button class="provider tcs active" id="tcsTab" onclick="setProvider('TCS iON')">
+<div class="provider-top"><div class="provider-icon">🚀</div><div><h2>TCS iON Courses</h2><p>Career readiness, digital skills and professional learning</p></div></div>
+</button>
+<button class="provider nptel" id="nptelTab" onclick="setProvider('NPTEL')">
+<div class="provider-top"><div class="provider-icon">🎓</div><div><h2>NPTEL Courses</h2><p>IIT-led online learning across engineering and technology</p></div></div>
+</button>
+</section>
+<section class="toolbar">
+<input id="search" placeholder="Search course, skill or topic..." oninput="render()">
+<select id="domain" onchange="render()"><option value="">All Domains</option></select>
+<select id="branch" onchange="render()">
+<option value="">All Branches</option><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option><option>Any Branch</option>
+</select>
+<select id="level" onchange="render()">
+<option value="">All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+</select>
+</section>
+<div class="section-head"><h2 id="listTitle">Explore TCS iON Courses</h2><span class="muted" id="resultCount"></span></div>
+<section class="course-grid" id="courseGrid"></section>
+</main>
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+<div class="modal">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+<footer>NextStep Engineer · Course availability, fees, duration, assessment and certificates may change. Confirm current details on the provider's official platform.</footer>
+<script>
+    const rawCourses = [
+/* ================= TCS iON COURSES ================= */
+{title:"Career Edge - Young Professional",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Develop essential workplace skills, communication, presentation and professional behaviour.",skills:"Communication, Workplace Skills, Professional Etiquette"},
+{title:"Communication Skills",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Improve verbal communication, listening, writing and professional interaction.",skills:"Speaking, Listening, Writing"},
+{title:"Interview Skills",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Learn interview preparation, common interview formats and professional responses.",skills:"Interview Preparation, Confidence"},
+{title:"Resume Writing",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Understand how to create a professional resume and highlight your skills.",skills:"Resume, Profile Building"},
+{title:"Data Analytics Fundamentals",provider:"TCS iON",domain:"Data Science",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Introduction to data analysis, data interpretation and analytical thinking.",skills:"Data Analysis, Excel, Analytics"},
+{title:"Python Programming",provider:"TCS iON",domain:"Programming",branch:"CSE",level:"Beginner",duration:"Check provider",description:"Learn Python syntax, variables, conditions, loops and basic programming.",skills:"Python, Programming"},
+{title:"Java Programming Fundamentals",provider:"TCS iON",domain:"Programming",branch:"CSE",level:"Beginner",duration:"Check provider",description:"Understand Java basics, object-oriented programming and core concepts.",skills:"Java, OOP"},
+{title:"Artificial Intelligence Basics",provider:"TCS iON",domain:"AI & ML",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Explore artificial intelligence concepts and real-world applications.",skills:"AI, Machine Learning"},
+{title:"Machine Learning Fundamentals",provider:"TCS iON",domain:"AI & ML",branch:"CSE",level:"Intermediate",duration:"Check provider",description:"Introduction to supervised learning, unsupervised learning and model concepts.",skills:"ML, Python, Data"},
+{title:"Cyber Security Fundamentals",provider:"TCS iON",domain:"Cyber Security",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Learn basic cyber security concepts, online safety and security awareness.",skills:"Cyber Security, Networking"},
+{title:"Cloud Computing Basics",provider:"TCS iON",domain:"Cloud Computing",branch:"CSE",level:"Beginner",duration:"Check provider",description:"Understand cloud computing, cloud services and deployment concepts.",skills:"Cloud, Computing"},
+{title:"Internet of Things",provider:"TCS iON",domain:"Electronics",branch:"ECE",level:"Intermediate",duration:"Check provider",description:"Introduction to connected devices, sensors and IoT applications.",skills:"IoT, Sensors, Embedded Systems"},
+{title:"Digital Marketing Fundamentals",provider:"TCS iON",domain:"Business",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Learn digital marketing, online promotion and basic marketing strategies.",skills:"Marketing, SEO, Social Media"},
+{title:"Agile and Scrum Fundamentals",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Understand Agile methodology, Scrum roles and teamwork practices.",skills:"Agile, Scrum, Teamwork"},
+{title:"Problem Solving and Critical Thinking",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Improve logical reasoning, analytical thinking and decision-making skills.",skills:"Problem Solving, Reasoning"},
+{title:"Advanced Excel Skills",provider:"TCS iON",domain:"Data Science",branch:"Any Branch",level:"Intermediate",duration:"Check provider",description:"Learn spreadsheet functions, data handling and reporting fundamentals.",skills:"Excel, Data Handling"},
+{title:"Project Management Basics",provider:"TCS iON",domain:"Business",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Understand project planning, task management and project execution.",skills:"Planning, Management"},
+{title:"Employability Skills",provider:"TCS iON",domain:"Career Skills",branch:"Any Branch",level:"Beginner",duration:"Self-paced",description:"Build workplace readiness through communication and professional skills.",skills:"Employability, Communication"},
+{title:"Entrepreneurship Fundamentals",provider:"TCS iON",domain:"Business",branch:"Any Branch",level:"Beginner",duration:"Check provider",description:"Explore startup basics, business planning and entrepreneurial thinking.",skills:"Entrepreneurship, Business"},
+{title:"Programming Logic and Algorithms",provider:"TCS iON",domain:"Programming",branch:"CSE",level:"Intermediate",duration:"Check provider",description:"Develop logical thinking and understand the foundations of algorithms.",skills:"Logic, Algorithms, Programming"},
+
+/* ================= NPTEL COURSES ================= */
+{title:"Programming in Java",provider:"NPTEL",domain:"Programming",branch:"CSE",level:"Beginner",duration:"Typically 8-12 weeks",description:"Study Java programming, object-oriented concepts and practical applications.",skills:"Java, OOP"},
+{title:"Programming in Python",provider:"NPTEL",domain:"Programming",branch:"CSE",level:"Beginner",duration:"Typically 8-12 weeks",description:"Learn Python programming, data structures and problem-solving techniques.",skills:"Python, Programming"},
+{title:"Programming in C",provider:"NPTEL",domain:"Programming",branch:"CSE",level:"Beginner",duration:"Typically 8-12 weeks",description:"Understand C programming, pointers, functions and memory concepts.",skills:"C, Programming"},
+{title:"Data Structures and Algorithms",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Learn arrays, linked lists, trees, graphs and algorithm analysis.",skills:"DSA, Algorithms"},
+{title:"Database Management Systems",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study database design, SQL, normalization and transaction management.",skills:"DBMS, SQL"},
+{title:"Computer Networks",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Understand network architecture, protocols and data communication.",skills:"Networking, TCP/IP"},
+{title:"Operating Systems",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Learn process management, memory management and file systems.",skills:"OS, Processes"},
+{title:"Introduction to Machine Learning",provider:"NPTEL",domain:"AI & ML",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Explore machine learning algorithms, training methods and model evaluation.",skills:"ML, Python, AI"},
+{title:"Deep Learning",provider:"NPTEL",domain:"AI & ML",branch:"CSE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Study neural networks, deep learning architectures and applications.",skills:"Deep Learning, Neural Networks"},
+{title:"Data Science for Engineers",provider:"NPTEL",domain:"Data Science",branch:"Any Branch",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Explore data science concepts, statistical analysis and data-driven decisions.",skills:"Data Science, Statistics"},
+{title:"Cloud Computing",provider:"NPTEL",domain:"Cloud Computing",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study cloud architecture, services, virtualization and deployment.",skills:"Cloud, Virtualization"},
+{title:"Introduction to Internet of Things",provider:"NPTEL",domain:"Electronics",branch:"ECE",level:"Beginner",duration:"Typically 8-12 weeks",description:"Learn IoT architecture, sensors, connected devices and applications.",skills:"IoT, Sensors"},
+{title:"Introduction to Cyber Security",provider:"NPTEL",domain:"Cyber Security",branch:"CSE",level:"Beginner",duration:"Typically 8-12 weeks",description:"Understand information security, threats and basic protection concepts.",skills:"Cyber Security, Security"},
+{title:"Software Engineering",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study software development life cycle, testing and project processes.",skills:"Software Development, Testing"},
+{title:"Compiler Design",provider:"NPTEL",domain:"Computer Science",branch:"CSE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Understand lexical analysis, parsing and compiler construction concepts.",skills:"Compiler, Programming"},
+{title:"Digital Circuits",provider:"NPTEL",domain:"Electronics",branch:"ECE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Learn logic gates, Boolean algebra and digital circuit design.",skills:"Digital Electronics, Logic"},
+{title:"Digital Communication",provider:"NPTEL",domain:"Electronics",branch:"ECE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Study digital modulation, signal transmission and communication systems.",skills:"Communication, Signals"},
+{title:"Signals and Systems",provider:"NPTEL",domain:"Electronics",branch:"ECE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Explore continuous and discrete signals and system analysis.",skills:"Signals, Systems"},
+{title:"VLSI Design",provider:"NPTEL",domain:"Electronics",branch:"ECE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Introduction to integrated circuit design and VLSI fundamentals.",skills:"VLSI, Semiconductor"},
+{title:"Control Systems",provider:"NPTEL",domain:"Electrical",branch:"EEE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Understand feedback systems, stability and control engineering.",skills:"Control Systems, Engineering"},
+{title:"Electrical Machines",provider:"NPTEL",domain:"Electrical",branch:"EEE",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study transformers, motors and electrical machine fundamentals.",skills:"Electrical Machines, Motors"},
+{title:"Power Systems",provider:"NPTEL",domain:"Electrical",branch:"EEE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Learn power generation, transmission and distribution systems.",skills:"Power Systems, Electrical"},
+{title:"Power Electronics",provider:"NPTEL",domain:"Electrical",branch:"EEE",level:"Advanced",duration:"Typically 8-12 weeks",description:"Explore power semiconductor devices and converter circuits.",skills:"Power Electronics, Circuits"},
+{title:"Engineering Thermodynamics",provider:"NPTEL",domain:"Mechanical",branch:"MECH",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study energy, heat, work and thermodynamic processes.",skills:"Thermodynamics, Energy"},
+{title:"Fluid Mechanics",provider:"NPTEL",domain:"Mechanical",branch:"MECH",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Understand fluid properties, fluid flow and engineering applications.",skills:"Fluid Mechanics, Engineering"},
+{title:"Manufacturing Processes",provider:"NPTEL",domain:"Mechanical",branch:"MECH",level:"Beginner",duration:"Typically 8-12 weeks",description:"Learn manufacturing methods, machining and production fundamentals.",skills:"Manufacturing, Production"},
+{title:"Theory of Machines",provider:"NPTEL",domain:"Mechanical",branch:"MECH",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study mechanisms, machine kinematics and dynamics.",skills:"Mechanics, Machines"},
+{title:"Strength of Materials",provider:"NPTEL",domain:"Mechanical",branch:"MECH",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Understand stress, strain, bending and material behaviour.",skills:"Materials, Mechanics"},
+{title:"Structural Analysis",provider:"NPTEL",domain:"Civil",branch:"CIVIL",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Study structural systems, loads and analysis methods.",skills:"Structures, Civil Engineering"},
+{title:"Geotechnical Engineering",provider:"NPTEL",domain:"Civil",branch:"CIVIL",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Learn soil properties, foundations and soil mechanics.",skills:"Soil Mechanics, Foundations"},
+{title:"Environmental Engineering",provider:"NPTEL",domain:"Civil",branch:"CIVIL",level:"Beginner",duration:"Typically 8-12 weeks",description:"Explore water treatment, waste management and environmental protection.",skills:"Environment, Water Treatment"},
+{title:"Engineering Mathematics",provider:"NPTEL",domain:"Mathematics",branch:"Any Branch",level:"Intermediate",duration:"Typically 8-12 weeks",description:"Strengthen mathematical foundations used in engineering disciplines.",skills:"Mathematics, Calculus"}
+];
+const saved = JSON.parse(localStorage.getItem("nsCourseSaved") || "[]");
+const status = JSON.parse(localStorage.getItem("nsCourseStatus") || "{}");
+
+let currentProvider = "TCS iON";
+
+const courseData = rawCourses.map((course,index)=>({
+    ...course,
+    id:index+1
+}));
+
+const domains = [...new Set(courseData.map(c=>c.domain))];
+
+const domainSelect = document.getElementById("domain");
+
+domains.forEach(domain=>{
+    const option = document.createElement("option");
+    option.value = domain;
+    option.textContent = domain;
+    domainSelect.appendChild(option);
+});
+
+function saveData(){
+    localStorage.setItem("nsCourseSaved",JSON.stringify(saved));
+    localStorage.setItem("nsCourseStatus",JSON.stringify(status));
+    updateStats();
+}
+
+function updateStats(){
+    document.getElementById("totalCount").textContent = courseData.length;
+    document.getElementById("savedCount").textContent = saved.length;
+    document.getElementById("learningCount").textContent =
+        Object.values(status).filter(s=>s==="In Progress").length;
+    document.getElementById("doneCount").textContent =
+        Object.values(status).filter(s=>s==="Completed").length;
+}
+
+function setProvider(provider){
+    currentProvider = provider;
+
+    document.getElementById("tcsTab").classList.toggle("active",provider==="TCS iON");
+    document.getElementById("nptelTab").classList.toggle("active",provider==="NPTEL");
+
+    document.getElementById("listTitle").textContent =
+        "Explore "+provider+" Courses";
+
+    render();
+}
+
+function render(){
+    const search = document.getElementById("search").value.toLowerCase();
+    const domain = document.getElementById("domain").value;
+    const branch = document.getElementById("branch").value;
+    const level = document.getElementById("level").value;
+
+    const filtered = courseData.filter(course=>{
+        const matchesProvider = course.provider === currentProvider;
+
+        const matchesSearch =
+            course.title.toLowerCase().includes(search) ||
+            course.description.toLowerCase().includes(search) ||
+            course.skills.toLowerCase().includes(search);
+
+        const matchesDomain = !domain || course.domain === domain;
+
+        const matchesBranch =
+            !branch ||
+            course.branch === branch ||
+            course.branch === "Any Branch";
+
+        const matchesLevel = !level || course.level === level;
+
+        return matchesProvider && matchesSearch &&
+               matchesDomain && matchesBranch && matchesLevel;
+    });
+
+    document.getElementById("resultCount").textContent =
+        filtered.length+" courses found";
+
+    const grid = document.getElementById("courseGrid");
+
+    if(filtered.length===0){
+        grid.innerHTML = `<div class="empty">
+            <h3>No courses found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(course=>`
+        <article class="course-card">
+            <div class="card-top">
+                <span class="tag">${course.domain}</span>
+                <span class="provider-tag">${course.provider}</span>
+            </div>
+
+            <h3>${course.title}</h3>
+
+            <p>${course.description}</p>
+
+            <div class="chips">
+                <span class="chip">${course.level}</span>
+                <span class="chip">${course.branch}</span>
+                <span class="chip">${course.duration}</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn primary"
+                    onclick="showDetails(${course.id})">
+                    View Details
+                </button>
+
+                <button class="btn heart"
+                    onclick="toggleSave(${course.id})">
+                    ${saved.includes(course.id)?"♥ Saved":"♡ Save"}
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function toggleSave(id){
+    const index = saved.indexOf(id);
+
+    if(index===-1){
+        saved.push(id);
+    }else{
+        saved.splice(index,1);
+    }
+
+    saveData();
+    render();
+}
+
+function showDetails(id){
+    const course = courseData.find(c=>c.id===id);
+
+    if(!course)return;
+
+    const officialLink = course.provider==="TCS iON"
+        ? "https://www.tcsion.com/"
+        : "https://nptel.ac.in/";
+
+    const youtubeLink =
+        "https://www.youtube.com/results?search_query="+
+        encodeURIComponent(course.title+" full course");
+
+    const syllabusLink =
+        "https://www.google.com/search?q="+
+        encodeURIComponent(course.title+" syllabus official");
+
+    const currentStatus = status[id] || "Not Started";
+
+    document.getElementById("modalContent").innerHTML=`
+        <span class="tag">${course.provider}</span>
+
+        <h2>${course.title}</h2>
+
+        <p>${course.description}</p>
+
+        <div class="detail-grid">
+            <div class="detail">
+                <b>Domain</b>
+                ${course.domain}
+            </div>
+
+            <div class="detail">
+                <b>Level</b>
+                ${course.level}
+            </div>
+
+            <div class="detail">
+                <b>Suitable Branch</b>
+                ${course.branch}
+            </div>
+
+            <div class="detail">
+                <b>Duration</b>
+                ${course.duration}
+            </div>
+
+            <div class="detail">
+                <b>Skills Covered</b>
+                ${course.skills}
+            </div>
+
+            <div class="detail">
+                <b>My Learning Status</b>
+                ${currentStatus}
+            </div>
+        </div>
+
+        <label><b>Update Learning Status</b></label>
+
+        <select id="statusSelect" style="margin:10px 0 15px">
+            <option ${currentStatus==="Not Started"?"selected":""}>Not Started</option>
+            <option ${currentStatus==="In Progress"?"selected":""}>In Progress</option>
+            <option ${currentStatus==="Completed"?"selected":""}>Completed</option>
+        </select>
+
+        <button class="btn primary" onclick="updateStatus(${id})">
+            Save Progress
+        </button>
+
+        <div class="actions" style="flex-wrap:wrap">
+            <button class="btn primary" onclick="openLink('${officialLink}')">
+                Official Website
+            </button>
+
+            <button class="btn soft" onclick="openLink('${syllabusLink}')">
+                Find Syllabus
+            </button>
+
+            <button class="btn soft" onclick="openLink('${youtubeLink}')">
+                YouTube Videos
+            </button>
+        </div>
+
+        <div class="note">
+            This is a curated learning catalogue, not a live course-enrolment feed.
+            Course availability, fees, duration, syllabus, assessment and certificates
+            should be confirmed on the provider's official website.
+            Search links help you find relevant learning resources; they are not
+            verified direct PDF downloads.
+        </div>
+    `;
+
+    document.getElementById("overlay").style.display="flex";
+}
+
+function updateStatus(id){
+    const value = document.getElementById("statusSelect").value;
+
+    status[id] = value;
+
+    saveData();
+    closeModal();
+    render();
+}
+
+function openLink(url){
+    window.open(url,"_blank","noopener,noreferrer");
+}
+
+function closeModal(){
+    document.getElementById("overlay").style.display="none";
+}
+
+function outsideClose(event){
+    if(event.target.id==="overlay"){
+        closeModal();
+    }
+}
+
+updateStats();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCS & NPTEL Materials | NextStep Engineer</title>
+
+<style>
+:root {
+    --purple:#6546d7;
+    --blue:#2878d8;
+    --dark:#19233b;
+    --bg:#f5f6fc;
+    --muted:#737d94;
+    --border:#e8e7f1;
+    --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:#29334b;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+    background:white;
+    padding:16px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 14px #2020400d;
+    position:sticky;
+    top:0;
+    z-index:5;
+}
+.brand{font-size:21px;font-weight:800;color:var(--purple)}
+.brand span{color:var(--dark)}
+.back{
+    text-decoration:none;
+    color:var(--purple);
+    font-weight:700;
+}
+.hero{
+    margin:25px auto;
+    width:92%;
+    max-width:1400px;
+    padding:36px;
+    border-radius:22px;
+    color:white;
+    background:linear-gradient(120deg,#3d319e,#6550d9,#3287df);
+}
+.hero .tag{
+    display:inline-block;
+    padding:7px 13px;
+    background:#ffffff25;
+    border:1px solid #ffffff55;
+    border-radius:30px;
+    font-size:12px;
+    margin-bottom:12px;
+}
+.hero h1{font-size:clamp(26px,4vw,37px);margin:0 0 10px}
+.hero p{line-height:1.7;color:#f0edff;max-width:750px;margin:0}
+.container{width:92%;max-width:1400px;margin:auto}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:22px 0;
+}
+.stat,.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:19px;
+}
+.stat strong{display:block;font-size:27px;color:var(--purple)}
+.stat span{font-size:13px;color:var(--muted)}
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:25px 0;
+}
+.tab{
+    border:1px solid var(--border);
+    background:white;
+    padding:11px 17px;
+    border-radius:10px;
+    color:#59647c;
+    font-weight:700;
+}
+.tab.active,.tab:hover{
+    background:var(--purple);
+    color:white;
+    border-color:var(--purple);
+}
+.section{display:none}
+.section.active{display:block}
+.heading{font-size:25px;color:var(--dark);margin:0 0 7px}
+.subheading{color:var(--muted);line-height:1.6;margin:0 0 20px}
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+.filters input,.filters select{
+    flex:1 1 180px;
+    min-width:0;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+}
+.resource{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:19px;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+.resource .icon{font-size:28px;margin-bottom:12px}
+.resource h3{font-size:17px;margin:0 0 8px;color:var(--dark)}
+.resource p{font-size:14px;color:var(--muted);line-height:1.6;flex:1}
+.pill{
+    display:inline-block;
+    background:#eeeaff;
+    color:var(--purple);
+    border-radius:30px;
+    padding:5px 9px;
+    font-size:11px;
+    font-weight:800;
+    margin:0 5px 10px 0;
+}
+.btn{
+    display:inline-block;
+    border:0;
+    background:var(--purple);
+    color:white;
+    padding:11px 15px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:700;
+    margin:4px 4px 4px 0;
+}
+.btn:hover{filter:brightness(.93)}
+.btn.light{background:#eeeaff;color:var(--purple)}
+.btn.blue{background:var(--blue)}
+.note{
+    background:#f8f7ff;
+    border:1px solid #e6e0fb;
+    border-radius:13px;
+    padding:17px;
+    margin:14px 0;
+    line-height:1.7;
+}
+.note h3{margin-top:0;color:var(--purple)}
+.note ul{padding-left:21px}
+.note li{margin:7px 0}
+.quiz-question{
+    background:#f8f7ff;
+    border:1px solid #e7e1fa;
+    border-radius:13px;
+    padding:17px;
+    margin:14px 0;
+}
+.quiz-question p{font-weight:700}
+.option{
+    display:block;
+    padding:10px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:9px;
+    margin:8px 0;
+    cursor:pointer;
+}
+.option input{margin-right:8px}
+.result{
+    display:none;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    line-height:1.7;
+    background:#f0fbf7;
+    border:1px solid #d8eee5;
+    border-radius:12px;
+    padding:16px;
+    margin-top:14px;
+}
+.result.show{display:block}
+textarea{
+    width:100%;
+    min-height:110px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:13px;
+    resize:vertical;
+}
+.progress-bg{
+    height:11px;
+    border-radius:20px;
+    background:#e9e7f1;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--purple),#3996e8);
+    transition:.3s;
+}
+.check-item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin:9px 0;
+    background:white;
+}
+.check-item input{margin-top:4px}
+.check-item label{line-height:1.5;cursor:pointer}
+.empty{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    color:var(--muted);
+}
+.footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .hero{padding:25px 20px}
+    .brand{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">NextStep <span>Engineer</span></div>
+    <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <div class="tag">📚 STUDY • PRACTISE • ACHIEVE</div>
+    <h1>TCS & NPTEL Learning Hub</h1>
+    <p>
+        Your learning centre for placement preparation and engineering
+        subjects. Explore study notes, practice questions, official
+        courses and AI-powered explanations.
+    </p>
+</section>
+
+<main class="container">
+
+<section class="stats">
+    <div class="stat">
+        <strong id="completedCount">0</strong>
+        <span>Topics completed</span>
+    </div>
+    <div class="stat">
+        <strong id="totalCount">0</strong>
+        <span>Topics available</span>
+    </div>
+    <div class="stat">
+        <strong id="quizCount">0</strong>
+        <span>Correct practice answers</span>
+    </div>
+</section>
+
+<nav class="tabs">
+    <button class="tab active" data-tab="overview">🏠 Overview</button>
+    <button class="tab" data-tab="tcs">🎯 TCS Preparation</button>
+    <button class="tab" data-tab="nptel">🎓 NPTEL Materials</button>
+    <button class="tab" data-tab="practice">📝 Practice Quiz</button>
+    <button class="tab" data-tab="ai">🤖 AI Doubt Solver</button>
+    <button class="tab" data-tab="progress">📈 My Progress</button>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="section active" id="overview">
+    <h2 class="heading">Welcome to your Learning Hub!</h2>
+    <p class="subheading">
+        Choose your preparation path and start learning.
+    </p>
+
+    <div class="grid">
+        <article class="resource">
+            <div class="icon">🎯</div>
+            <span class="pill">TCS</span>
+            <h3>Placement Preparation</h3>
+            <p>Aptitude, reasoning, verbal ability, programming and interview practice.</p>
+            <button class="btn" onclick="showTab('tcs')">Explore TCS</button>
+        </article>
+
+        <article class="resource">
+            <div class="icon">🎓</div>
+            <span class="pill">NPTEL</span>
+            <h3>Engineering Study Materials</h3>
+            <p>Explore CSE, ECE, EEE, Mechanical and Civil learning resources.</p>
+            <button class="btn blue" onclick="showTab('nptel')">Explore NPTEL</button>
+        </article>
+
+        <article class="resource">
+            <div class="icon">📝</div>
+            <span class="pill">PRACTICE</span>
+            <h3>Knowledge Check</h3>
+            <p>Attempt practice questions and check your understanding.</p>
+            <button class="btn" onclick="showTab('practice')">Start Quiz</button>
+        </article>
+
+        <article class="resource">
+            <div class="icon">🤖</div>
+            <span class="pill">OLLAMA AI</span>
+            <h3>AI Doubt Solver</h3>
+            <p>Ask questions about placement topics and engineering subjects.</p>
+            <button class="btn" onclick="showTab('ai')">Ask AI</button>
+        </article>
+    </div>
+
+    <div class="note">
+        <h3>💡 How to use this hub</h3>
+        <ul>
+            <li>Read the topic notes.</li>
+            <li>Open the official provider course links for full learning materials.</li>
+            <li>Attempt the practice questions.</li>
+            <li>Mark topics complete after studying.</li>
+            <li>Use AI Doubt Solver when you need an explanation.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- TCS -->
+<section class="section" id="tcs">
+    <h2 class="heading">🎯 TCS Placement Preparation</h2>
+    <p class="subheading">
+        Learn the core areas useful for placement and employability preparation.
+    </p>
+
+    <div class="note">
+        <h3>Official TCS iON Resources</h3>
+        <p>Explore official courses and preparation opportunities:</p>
+        <a class="btn" target="_blank" rel="noopener"
+           href="https://www.tcsion.com/hub/job-primer/">TCS iON Job Primer ↗</a>
+        <a class="btn light" target="_blank" rel="noopener"
+           href="https://www.tcsion.com/courses/main-page-career-edge/">Career Edge Courses ↗</a>
+        <a class="btn light" target="_blank" rel="noopener"
+           href="https://www.tcsion.com/courses/career-edge-interview-and-job-readiness/">Interview & Job Readiness ↗</a>
+        <a class="btn light" target="_blank" rel="noopener"
+           href="https://www.tcsion.com/hub/national-qualifier-test/it-career-readiness-pack/">NQT Preparation Information ↗</a>
+    </div>
+
+    <div class="filters">
+        <input id="tcsSearch" placeholder="Search TCS topics..." oninput="renderTCS()">
+        <select id="tcsCategory" onchange="renderTCS()">
+            <option value="all">All categories</option>
+            <option value="Aptitude">Aptitude</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="Verbal">Verbal Ability</option>
+            <option value="Programming">Programming</option>
+            <option value="Interview">Interview</option>
+        </select>
+    </div>
+
+    <div class="grid" id="tcsGrid"></div>
+</section>
+
+<!-- NPTEL -->
+<section class="section" id="nptel">
+    <h2 class="heading">🎓 NPTEL Engineering Materials</h2>
+    <p class="subheading">
+        Explore subject-wise learning notes and official NPTEL course listings.
+    </p>
+
+    <div class="note">
+        <h3>Official NPTEL Course Catalogue</h3>
+        <p>Search courses, instructors and subject areas using the official catalogue.</p>
+        <a class="btn blue" href="https://nptel.ac.in/courses"
+           target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+        <a class="btn light" href="https://swayam.gov.in/"
+           target="_blank" rel="noopener">Explore SWAYAM ↗</a>
+    </div>
+
+    <div class="filters">
+        <input id="nptelSearch" placeholder="Search engineering subjects..." oninput="renderNPTEL()">
+        <select id="nptelBranch" onchange="renderNPTEL()">
+            <option value="all">All branches</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ECE">Electronics</option>
+            <option value="EEE">Electrical</option>
+            <option value="MECH">Mechanical</option>
+            <option value="CIVIL">Civil</option>
+            <option value="COMMON">Common subjects</option>
+        </select>
+    </div>
+
+    <div class="grid" id="nptelGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="practice">
+    <h2 class="heading">📝 Practice Quiz</h2>
+    <p class="subheading">Test your knowledge with these original sample questions.</p>
+
+    <div class="filters">
+        <select id="quizCategory" onchange="renderQuiz()">
+            <option value="all">All questions</option>
+            <option value="TCS">TCS</option>
+            <option value="NPTEL">NPTEL</option>
+        </select>
+    </div>
+
+    <div id="quizContainer"></div>
+    <button class="btn" onclick="submitQuiz()">Submit Answers</button>
+    <button class="btn light" onclick="renderQuiz()">Try Again</button>
+    <div class="result" id="quizResult"></div>
+</section>
+
+<!-- AI -->
+<section class="section" id="ai">
+    <h2 class="heading">🤖 NextStep AI Doubt Solver</h2>
+    <p class="subheading">
+        Ask your existing Ollama AI to explain TCS preparation or NPTEL engineering topics.
+    </p>
+
+    <div class="card">
+        <label for="aiCategory">Choose learning area</label>
+        <select id="aiCategory">
+            <option>TCS Aptitude and Reasoning</option>
+            <option>TCS Programming and Coding</option>
+            <option>TCS Interview Preparation</option>
+            <option>NPTEL Computer Science</option>
+            <option>NPTEL Electronics</option>
+            <option>NPTEL Electrical Engineering</option>
+            <option>NPTEL Mechanical Engineering</option>
+            <option>NPTEL Civil Engineering</option>
+            <option>General Engineering</option>
+        </select>
+
+        <p><label for="aiQuestion">Enter your doubt</label></p>
+        <textarea id="aiQuestion" placeholder="Example: Explain binary search with a simple example..."></textarea>
+
+        <button class="btn" id="askBtn" onclick="askStudyAI()">Ask NextStep AI</button>
+        <div class="result" id="aiResult"></div>
+    </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="section" id="progress">
+    <h2 class="heading">📈 My Learning Progress</h2>
+    <p class="subheading">Track the topics you have studied.</p>
+
+    <div class="card">
+        <h3>Overall completion</h3>
+        <strong id="progressText">0% completed</strong>
+        <div class="progress-bg">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <p class="small" id="progressDescription"></p>
+    </div>
+
+    <div class="card">
+        <h3>Completed topics</h3>
+        <div id="completedTopics"></div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    NextStep Engineer © 2026 | Learn • Practise • Grow
+</footer>
+
+<script>
+// ========================================
+// DATA: ORIGINAL STUDY NOTES
+// ========================================
+
+const tcsTopics = [
+{
+ id:"tcs1",category:"Aptitude",icon:"🔢",
+ title:"Number System",
+ level:"Beginner",
+ description:"Understand numbers, divisibility, factors and multiples.",
+ notes:[
+  "Natural numbers are counting numbers starting from 1.",
+  "Integers include positive numbers, negative numbers and zero.",
+  "A prime number has exactly two positive factors: 1 and itself.",
+  "HCF is the greatest common factor of given numbers.",
+  "LCM is the smallest positive common multiple."
+ ],
+ example:"Example: HCF of 12 and 18 is 6. LCM of 12 and 18 is 36.",
+ keywords:"number prime hcf lcm divisibility factors"
+},
+{
+ id:"tcs2",category:"Aptitude",icon:"📊",
+ title:"Percentage",
+ level:"Beginner",
+ description:"Learn percentage calculations used in aptitude tests.",
+ notes:[
+  "Percentage means a value out of 100.",
+  "Percentage = (Part / Total) × 100.",
+  "To find x% of a number, multiply the number by x/100.",
+  "Percentage increase = (Increase / Original value) × 100."
+ ],
+ example:"Example: 20% of 250 = (20/100) × 250 = 50.",
+ keywords:"percentage increase decrease aptitude"
+},
+{
+ id:"tcs3",category:"Aptitude",icon:"💰",
+ title:"Profit and Loss",
+ level:"Beginner",
+ description:"Understand cost price, selling price, profit and loss.",
+ notes:[
+  "Cost Price (CP) is the amount paid to buy an item.",
+  "Selling Price (SP) is the amount received when selling it.",
+  "Profit = SP - CP, when SP is greater than CP.",
+  "Loss = CP - SP, when CP is greater than SP.",
+  "Profit percentage = (Profit / CP) × 100."
+ ],
+ example:"If CP = ₹100 and SP = ₹120, profit = ₹20 or 20%.",
+ keywords:"profit loss cost price selling price"
+},
+{
+ id:"tcs4",category:"Aptitude",icon:"⏱️",
+ title:"Time and Work",
+ level:"Intermediate",
+ description:"Solve questions involving work rates and time.",
+ notes:[
+  "If a person completes work in x days, one-day work is 1/x.",
+  "Combined work rates are added when people work together.",
+  "Time taken = Total work / Work rate.",
+  "Use a common total work value to simplify calculations."
+ ],
+ example:"A completes a task in 5 days. A's one-day work is 1/5.",
+ keywords:"time work efficiency days"
+},
+{
+ id:"tcs5",category:"Aptitude",icon:"🚗",
+ title:"Time, Speed and Distance",
+ level:"Beginner",
+ description:"Practise movement and travel-related calculations.",
+ notes:[
+  "Speed = Distance / Time.",
+  "Distance = Speed × Time.",
+  "Time = Distance / Speed.",
+  "Convert units before calculating.",
+  "1 km/hour = 5/18 metres/second."
+ ],
+ example:"A vehicle travels 120 km in 2 hours. Speed = 60 km/hour.",
+ keywords:"speed distance time train"
+},
+{
+ id:"tcs6",category:"Reasoning",icon:"🧩",
+ title:"Number Series",
+ level:"Beginner",
+ description:"Identify patterns and missing numbers.",
+ notes:[
+  "Check whether the difference between consecutive numbers is constant.",
+  "Check multiplication or division patterns.",
+  "Look for alternating patterns.",
+  "Check square, cube and prime-number sequences."
+ ],
+ example:"2, 4, 6, 8, __. The next number is 10.",
+ keywords:"number series patterns sequence"
+},
+{
+ id:"tcs7",category:"Reasoning",icon:"🔐",
+ title:"Coding and Decoding",
+ level:"Intermediate",
+ description:"Understand letter and number substitution patterns.",
+ notes:[
+  "Look for alphabet positions: A=1, B=2 and so on.",
+  "Check forward and backward letter shifts.",
+  "Compare the original and coded word letter by letter.",
+  "Test whether the same rule applies to every letter."
+ ],
+ example:"If CAT becomes DBU by shifting each letter forward by one, DOG becomes EPH.",
+ keywords:"coding decoding alphabet reasoning"
+},
+{
+ id:"tcs8",category:"Reasoning",icon:"🧭",
+ title:"Direction Sense",
+ level:"Beginner",
+ description:"Solve questions about directions and movement.",
+ notes:[
+  "The four main directions are North, South, East and West.",
+  "East is to the right of North.",
+  "West is to the left of North.",
+  "Draw a simple direction diagram to track movement."
+ ],
+ example:"If you face North and turn right, you face East.",
+ keywords:"direction north south east west"
+},
+{
+ id:"tcs9",category:"Verbal",icon:"📖",
+ title:"Reading Comprehension",
+ level:"Intermediate",
+ description:"Improve reading, understanding and answering questions.",
+ notes:[
+  "Read the passage carefully before answering.",
+  "Identify the central idea.",
+  "Separate facts from opinions.",
+  "Use information from the passage rather than assumptions.",
+  "Check the meaning of words using context."
+ ],
+ example:"After reading a paragraph, summarise its main idea in one sentence.",
+ keywords:"reading comprehension passage"
+},
+{
+ id:"tcs10",category:"Verbal",icon:"✍️",
+ title:"Grammar and Sentence Correction",
+ level:"Beginner",
+ description:"Improve sentence structure and grammar.",
+ notes:[
+  "A sentence should have a clear subject and verb.",
+  "Maintain correct subject-verb agreement.",
+  "Use suitable tense consistently.",
+  "Check articles, prepositions and punctuation.",
+  "Avoid unnecessary repetition."
+ ],
+ example:"Incorrect: She go to college. Correct: She goes to college.",
+ keywords:"grammar sentence correction english"
+},
+{
+ id:"tcs11",category:"Programming",icon:"💻",
+ title:"Programming Fundamentals",
+ level:"Beginner",
+ description:"Understand variables, data types, operators and control flow.",
+ notes:[
+  "A variable stores a value.",
+  "Data types describe the kind of value stored.",
+  "Conditional statements execute code based on conditions.",
+  "Loops repeat instructions.",
+  "Functions organise reusable code."
+ ],
+ example:"A for-loop can repeat an operation a fixed number of times.",
+ keywords:"programming variables loops functions data types"
+},
+{
+ id:"tcs12",category:"Programming",icon:"🧠",
+ title:"Data Structures",
+ level:"Intermediate",
+ description:"Understand common ways to organise data.",
+ notes:[
+  "An array stores elements in indexed positions.",
+  "A linked list connects nodes using references.",
+  "A stack follows Last In, First Out (LIFO).",
+  "A queue follows First In, First Out (FIFO).",
+  "A tree represents hierarchical relationships."
+ ],
+ example:"A stack is useful for tracking function calls.",
+ keywords:"data structures array stack queue tree linked list"
+},
+{
+ id:"tcs13",category:"Programming",icon:"⚡",
+ title:"Algorithms and Complexity",
+ level:"Intermediate",
+ description:"Learn algorithm basics and Big-O notation.",
+ notes:[
+  "An algorithm is a sequence of steps to solve a problem.",
+  "Time complexity describes how running time grows with input size.",
+  "O(1) represents constant time.",
+  "O(n) represents linear growth.",
+  "O(n²) commonly represents nested-loop growth."
+ ],
+ example:"A single loop over n elements is typically O(n).",
+ keywords:"algorithm complexity big o time"
+},
+{
+ id:"tcs14",category:"Interview",icon:"🤝",
+ title:"HR Interview Preparation",
+ level:"Beginner",
+ description:"Prepare clear and structured responses to common HR questions.",
+ notes:[
+  "Prepare a concise self-introduction.",
+  "Explain your interests and learning goals.",
+  "Use genuine examples from academic projects.",
+  "Describe challenges and what you learned.",
+  "Ask relevant questions politely."
+ ],
+ example:"For 'Tell me about yourself', cover education, interests, skills and goals.",
+ keywords:"hr interview self introduction strengths"
+},
+{
+ id:"tcs15",category:"Interview",icon:"📄",
+ title:"Resume Preparation",
+ level:"Beginner",
+ description:"Understand how to create a clear student resume.",
+ notes:[
+  "Include accurate contact and education information.",
+  "Describe projects and your actual contribution.",
+  "List relevant skills you can explain.",
+  "Use clear headings and consistent formatting.",
+  "Proofread before sharing."
+ ],
+ example:"Project entry: Project name, tools used, your contribution and outcome.",
+ keywords:"resume cv project skills"
+}
+];
+
+const nptelTopics = [
+{
+ id:"np1",branch:"CSE",icon:"💻",
+ title:"Programming in C",
+ description:"Learn basic programming concepts using C.",
+ notes:[
+  "C is a procedural programming language.",
+  "A program commonly starts execution from main().",
+  "Variables store values of different data types.",
+  "Conditional statements include if, else and switch.",
+  "Loops include for, while and do-while.",
+  "Functions divide a program into reusable parts."
+ ],
+ example:"Example: int total = 10 + 20; stores 30 in total.",
+ keywords:"c programming variables loops functions"
+},
+{
+ id:"np2",branch:"CSE",icon:"🧠",
+ title:"Data Structures and Algorithms",
+ description:"Study arrays, linked lists, stacks, queues and trees.",
+ notes:[
+  "Arrays store elements in contiguous indexed positions.",
+  "Linked lists connect nodes through references.",
+  "Stacks use LIFO order.",
+  "Queues use FIFO order.",
+  "Trees represent hierarchical data.",
+  "Graph algorithms study relationships between vertices."
+ ],
+ example:"Binary search works on sorted data and repeatedly halves the search range.",
+ keywords:"data structures algorithms array tree graph"
+},
+{
+ id:"np3",branch:"CSE",icon:"🗄️",
+ title:"Database Management Systems",
+ description:"Understand databases, SQL, keys and normalisation.",
+ notes:[
+  "A DBMS manages organised data.",
+  "A primary key uniquely identifies a record.",
+  "A foreign key connects related tables.",
+  "SQL is used to query and manage relational data.",
+  "Normalisation helps reduce unnecessary data duplication.",
+  "Transactions follow ACID properties."
+ ],
+ example:"SELECT * FROM Students; retrieves rows from the Students table.",
+ keywords:"dbms database sql keys normalization"
+},
+{
+ id:"np4",branch:"CSE",icon:"⚙️",
+ title:"Operating Systems",
+ description:"Study processes, threads, scheduling and memory.",
+ notes:[
+  "An operating system manages hardware and software resources.",
+  "A process is a program in execution.",
+  "A thread is a unit of execution within a process.",
+  "CPU scheduling selects processes for execution.",
+  "Virtual memory provides an abstraction of physical memory.",
+  "Deadlock involves processes waiting indefinitely for resources."
+ ],
+ example:"Round Robin scheduling gives each process a time slice.",
+ keywords:"operating systems process thread scheduling memory"
+},
+{
+ id:"np5",branch:"CSE",icon:"🌐",
+ title:"Computer Networks",
+ description:"Understand networking layers, protocols and addressing.",
+ notes:[
+  "A computer network connects devices to exchange information.",
+  "The OSI model has seven layers.",
+  "TCP provides reliable, connection-oriented communication.",
+  "IP handles addressing and packet routing.",
+  "DNS maps domain names to IP addresses.",
+  "HTTP is used for web communication."
+ ],
+ example:"DNS helps a browser locate the IP address associated with a domain.",
+ keywords:"network osi tcp ip dns http"
+},
+{
+ id:"np6",branch:"CSE",icon:"☕",
+ title:"Object Oriented Programming",
+ description:"Study classes, objects, inheritance and polymorphism.",
+ notes:[
+  "A class defines a structure and behaviour.",
+  "An object is an instance of a class.",
+  "Encapsulation combines data and methods.",
+  "Inheritance supports reuse through class relationships.",
+  "Polymorphism allows different implementations through a common interface.",
+  "Abstraction focuses on essential features."
+ ],
+ example:"A Car object can be created from a Car class.",
+ keywords:"oops class object inheritance polymorphism"
+},
+{
+ id:"np7",branch:"ECE",icon:"📡",
+ title:"Digital Electronics",
+ description:"Study number systems, logic gates and Boolean algebra.",
+ notes:[
+  "Digital systems represent information using discrete values.",
+  "Binary uses digits 0 and 1.",
+  "AND produces 1 only when all inputs are 1.",
+  "OR produces 1 when at least one input is 1.",
+  "NOT reverses the input.",
+  "Boolean algebra simplifies digital expressions."
+ ],
+ example:"For an AND gate, inputs 1 and 1 produce output 1.",
+ keywords:"digital electronics logic gates boolean binary"
+},
+{
+ id:"np8",branch:"ECE",icon:"📶",
+ title:"Signals and Systems",
+ description:"Learn continuous and discrete signals and system properties.",
+ notes:[
+  "A signal represents information that varies with time or another variable.",
+  "Continuous-time signals are defined at every instant.",
+  "Discrete-time signals are defined at distinct time points.",
+  "A system transforms an input signal into an output.",
+  "Linearity and time invariance are important system properties."
+ ],
+ example:"A sampled audio signal is represented using discrete-time values.",
+ keywords:"signals systems continuous discrete sampling"
+},
+{
+ id:"np9",branch:"ECE",icon:"🔌",
+ title:"Electronic Devices",
+ description:"Understand semiconductor devices and their basic operation.",
+ notes:[
+  "Semiconductors have electrical properties between conductors and insulators.",
+  "A diode allows current primarily in one direction.",
+  "A transistor can be used for switching and amplification.",
+  "Doping changes semiconductor electrical properties.",
+  "PN junctions are important in semiconductor devices."
+ ],
+ example:"A transistor can operate as an electronic switch.",
+ keywords:"electronics semiconductor diode transistor pn junction"
+},
+{
+ id:"np10",branch:"EEE",icon:"⚡",
+ title:"Electrical Circuit Analysis",
+ description:"Study voltage, current, resistance and circuit laws.",
+ notes:[
+  "Voltage is electric potential difference.",
+  "Current is the rate of flow of electric charge.",
+  "Resistance opposes current flow.",
+  "Ohm's law states V = IR for an ohmic element.",
+  "Kirchhoff's Current Law applies conservation of charge at a node.",
+  "Kirchhoff's Voltage Law applies conservation of energy around a loop."
+ ],
+ example:"For V = 12 V and R = 4 Ω, I = V/R = 3 A.",
+ keywords:"electrical circuit voltage current resistance ohm"
+},
+{
+ id:"np11",branch:"EEE",icon:"🔋",
+ title:"Electrical Machines",
+ description:"Explore transformers, motors and generators.",
+ notes:[
+  "Electrical machines convert energy between electrical and mechanical forms.",
+  "A transformer transfers AC electrical energy between circuits.",
+  "A motor converts electrical energy into mechanical energy.",
+  "A generator converts mechanical energy into electrical energy.",
+  "Efficiency compares useful output with input."
+ ],
+ example:"An electric motor drives mechanical loads using electrical energy.",
+ keywords:"electrical machines transformer motor generator"
+},
+{
+ id:"np12",branch:"EEE",icon:"📈",
+ title:"Control Systems",
+ description:"Learn feedback, transfer functions and system response.",
+ notes:[
+  "A control system manages the behaviour of a process.",
+  "Open-loop systems do not use output feedback.",
+  "Closed-loop systems use feedback.",
+  "A transfer function relates output to input in the Laplace domain under specified conditions.",
+  "Stability is an important control-system property."
+ ],
+ example:"A thermostat uses feedback to regulate room temperature.",
+ keywords:"control systems feedback transfer function stability"
+},
+{
+ id:"np13",branch:"MECH",icon:"⚙️",
+ title:"Engineering Mechanics",
+ description:"Study forces, moments, equilibrium and motion.",
+ notes:[
+  "A force can change the motion or shape of a body.",
+  "A moment describes the turning effect of a force.",
+  "Equilibrium requires the net force and net moment to be zero.",
+  "Newton's laws describe motion.",
+  "Free-body diagrams help analyse forces."
+ ],
+ example:"A body at rest under balanced forces is in static equilibrium.",
+ keywords:"mechanics force moment equilibrium newton"
+},
+{
+ id:"np14",branch:"MECH",icon:"🔥",
+ title:"Thermodynamics",
+ description:"Understand heat, work, energy and thermodynamic laws.",
+ notes:[
+  "Thermodynamics studies heat, work and energy.",
+  "A system is the part selected for analysis.",
+  "The first law expresses conservation of energy.",
+  "Heat and work are energy-transfer mechanisms.",
+  "Temperature indicates thermal state.",
+  "Efficiency compares useful output with energy supplied."
+ ],
+ example:"A heat engine converts some supplied heat into useful work.",
+ keywords:"thermodynamics heat work energy temperature"
+},
+{
+ id:"np15",branch:"MECH",icon:"🏭",
+ title:"Manufacturing Processes",
+ description:"Learn common manufacturing methods and their purposes.",
+ notes:[
+  "Casting shapes material using a mould.",
+  "Machining removes material to achieve a desired shape.",
+  "Welding joins materials using suitable processes.",
+  "Forming changes shape through plastic deformation.",
+  "Additive manufacturing builds objects layer by layer."
+ ],
+ example:"Turning is a machining process commonly used for cylindrical parts.",
+ keywords:"manufacturing casting machining welding forming"
+},
+{
+ id:"np16",branch:"CIVIL",icon:"🏗️",
+ title:"Strength of Materials",
+ description:"Understand stress, strain and material behaviour.",
+ notes:[
+  "Stress is internal force per unit area.",
+  "Strain is deformation relative to original dimension.",
+  "Young's modulus relates normal stress and strain in the linear elastic range.",
+  "Elastic deformation is recoverable when load is removed.",
+  "Material properties help engineers select suitable materials."
+ ],
+ example:"Stress = Force / Cross-sectional area.",
+ keywords:"strength materials stress strain young modulus"
+},
+{
+ id:"np17",branch:"CIVIL",icon:"🧱",
+ title:"Building Materials and Construction",
+ description:"Study common construction materials and their uses.",
+ notes:[
+  "Concrete is commonly made from cement, water and aggregates.",
+  "Reinforced concrete combines concrete with steel reinforcement.",
+  "Bricks are used in masonry construction.",
+  "Curing supports concrete strength development.",
+  "Material selection considers strength, durability and intended use."
+ ],
+ example:"Steel reinforcement helps concrete members resist tensile forces.",
+ keywords:"building materials concrete cement steel construction"
+},
+{
+ id:"np18",branch:"CIVIL",icon:"🌉",
+ title:"Surveying",
+ description:"Learn measurement and mapping basics.",
+ notes:[
+  "Surveying determines relative positions of points.",
+  "Levelling determines elevation differences.",
+  "A benchmark is a reference point with known elevation.",
+  "Distances and angles are important survey observations.",
+  "Survey data supports planning and construction."
+ ],
+ example:"Levelling can be used to determine the height difference between two points.",
+ keywords:"surveying levelling benchmark measurement"
+},
+{
+ id:"np19",branch:"COMMON",icon:"📐",
+ title:"Engineering Mathematics",
+ description:"Revise calculus, linear algebra and differential equations.",
+ notes:[
+  "Differentiation measures rate of change.",
+  "Integration can calculate accumulated quantities.",
+  "Matrices represent organised rectangular arrays of values.",
+  "Eigenvalues and eigenvectors are important in linear algebra.",
+  "Differential equations describe relationships involving derivatives."
+ ],
+ example:"The derivative of x² with respect to x is 2x.",
+ keywords:"mathematics calculus matrices differential equations"
+},
+{
+ id:"np20",branch:"COMMON",icon:"📊",
+ title:"Probability and Statistics",
+ description:"Learn probability, distributions and statistical measures.",
+ notes:[
+  "Probability measures the likelihood of an event.",
+  "Mean is the arithmetic average.",
+  "Median is the middle value after ordering data.",
+  "Mode is the most frequently occurring value.",
+  "Variance measures spread around the mean.",
+  "Standard deviation is the square root of variance."
+ ],
+ example:"Mean of 2, 4 and 6 is (2+4+6)/3 = 4.",
+ keywords:"probability statistics mean median mode variance"
+}
+];
+
+// ========================================
+// TOPIC VIEW AND TRACKING
+// ========================================
+
+const allTopics = [...tcsTopics,...nptelTopics];
+let completed = JSON.parse(localStorage.getItem("studyCompleted") || "[]");
+let correctAnswers = Number(localStorage.getItem("studyQuizCorrect") || 0);
+
+function updateStats(){
+    document.getElementById("completedCount").textContent=completed.length;
+    document.getElementById("totalCount").textContent=allTopics.length;
+    document.getElementById("quizCount").textContent=correctAnswers;
+
+    const percent=Math.round(completed.length/allTopics.length*100);
+    document.getElementById("progressText").textContent=percent+"% completed";
+    document.getElementById("progressBar").style.width=percent+"%";
+    document.getElementById("progressDescription").textContent=
+        completed.length+" of "+allTopics.length+" topics completed.";
+
+    const list=document.getElementById("completedTopics");
+    list.replaceChildren();
+
+    const selected=allTopics.filter(t=>completed.includes(t.id));
+    if(!selected.length){
+        list.textContent="No completed topics yet. Start learning and mark a topic complete.";
+    }else{
+        selected.forEach(topic=>{
+            const item=document.createElement("p");
+            item.textContent="✓ "+topic.title;
+            list.appendChild(item);
+        });
+    }
+
+    localStorage.setItem("studyCompleted",JSON.stringify(completed));
+    localStorage.setItem("studyQuizCorrect",correctAnswers);
+}
+
+function markComplete(id){
+    if(!completed.includes(id))completed.push(id);
+    updateStats();
+}
+
+function createResourceCard(topic,type){
+    const card=document.createElement("article");
+    card.className="resource";
+
+    const icon=document.createElement("div");
+    icon.className="icon";
+    icon.textContent=topic.icon;
+
+    const pill=document.createElement("span");
+    pill.className="pill";
+    pill.textContent=type==="tcs"?topic.category:topic.branch;
+
+    const title=document.createElement("h3");
+    title.textContent=topic.title;
+
+    const desc=document.createElement("p");
+    desc.textContent=topic.description;
+
+    const button=document.createElement("button");
+    button.className="btn";
+    button.textContent="Open Study Notes";
+    button.addEventListener("click",()=>openNotes(topic,type));
+
+    card.append(icon,pill,title,desc,button);
+    return card;
+}
+
+function renderTCS(){
+    const query=document.getElementById("tcsSearch").value.toLowerCase();
+    const category=document.getElementById("tcsCategory").value;
+    const grid=document.getElementById("tcsGrid");
+    grid.replaceChildren();
+
+    const filtered=tcsTopics.filter(topic=>
+        (category==="all"||topic.category===category)&&
+        (topic.title+" "+topic.description+" "+topic.keywords).toLowerCase().includes(query)
+    );
+
+    if(!filtered.length){
+        grid.innerHTML='<div class="empty">No matching topics found.</div>';
+        return;
+    }
+    filtered.forEach(topic=>grid.appendChild(createResourceCard(topic,"tcs")));
+}
+
+function renderNPTEL(){
+    const query=document.getElementById("nptelSearch").value.toLowerCase();
+    const branch=document.getElementById("nptelBranch").value;
+    const grid=document.getElementById("nptelGrid");
+    grid.replaceChildren();
+
+    const filtered=nptelTopics.filter(topic=>
+        (branch==="all"||topic.branch===branch)&&
+        (topic.title+" "+topic.description+" "+topic.keywords).toLowerCase().includes(query)
+    );
+
+    if(!filtered.length){
+        grid.innerHTML='<div class="empty">No matching subjects found.</div>';
+        return;
+    }
+    filtered.forEach(topic=>grid.appendChild(createResourceCard(topic,"nptel")));
+}
+
+function openNotes(topic,type){
+    const notes=topic.notes.map(note=>"• "+note).join("\n");
+    const message=
+        topic.title+"\n\n"+
+        topic.description+"\n\n"+
+        "STUDY NOTES\n"+notes+"\n\n"+
+        "EXAMPLE\n"+topic.example;
+
+    const overlay=document.createElement("div");
+    overlay.style.cssText=
+        "position:fixed;inset:0;background:#11182799;z-index:20;"+
+        "display:flex;align-items:center;justify-content:center;padding:16px;";
+
+    const box=document.createElement("div");
+    box.style.cssText=
+        "background:white;border-radius:17px;padding:24px;"+
+        "width:100%;max-width:650px;max-height:85vh;overflow:auto;";
+
+    const heading=document.createElement("h2");
+    heading.textContent=topic.icon+" "+topic.title;
+
+    const category=document.createElement("p");
+    category.className="small";
+    category.textContent=type==="tcs"?"TCS Preparation":"NPTEL Subject";
+
+    const content=document.createElement("div");
+    content.className="note";
+    content.style.whiteSpace="pre-line";
+    content.textContent=message;
+
+    const official=document.createElement("a");
+    official.className="btn light";
+    official.target="_blank";
+    official.rel="noopener";
+    official.href=type==="tcs"
+        ?"https://www.tcsion.com/hub/job-primer/"
+        :"https://nptel.ac.in/courses";
+    official.textContent="Open Official Learning Portal ↗";
+
+    const done=document.createElement("button");
+    done.className="btn";
+    done.textContent=completed.includes(topic.id)?"Completed ✓":"Mark as Completed";
+    done.addEventListener("click",()=>{
+        markComplete(topic.id);
+        done.textContent="Completed ✓";
+    });
+
+    const close=document.createElement("button");
+    close.className="btn light";
+    close.textContent="Close";
+    close.addEventListener("click",()=>overlay.remove());
+
+    box.append(heading,category,content,official,done,close);
+    overlay.appendChild(box);
+    overlay.addEventListener("click",e=>{
+        if(e.target===overlay)overlay.remove();
+    });
+    document.body.appendChild(overlay);
+}
+
+// ========================================
+// TABS
+// ========================================
+
+function showTab(id){
+    document.querySelectorAll(".section").forEach(section=>{
+        section.classList.toggle("active",section.id===id);
+    });
+    document.querySelectorAll(".tab").forEach(tab=>{
+        tab.classList.toggle("active",tab.dataset.tab===id);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click",()=>showTab(tab.dataset.tab));
+});
+
+// ========================================
+// PRACTICE QUIZ
+// ========================================
+
+const questions=[
+{type:"TCS",q:"What is 20% of 150?",options:["15","20","30","45"],answer:2,why:"20/100 × 150 = 30."},
+{type:"TCS",q:"Find the next number: 3, 6, 9, 12, __",options:["13","14","15","18"],answer:2,why:"Each number increases by 3."},
+{type:"TCS",q:"Which data structure follows LIFO?",options:["Queue","Stack","Tree","Graph"],answer:1,why:"A stack follows Last In, First Out."},
+{type:"TCS",q:"Which is the correct sentence?",options:["She go to class.","She going to class.","She goes to class.","She gone to class."],answer:2,why:"She takes the singular verb 'goes' in simple present tense."},
+{type:"TCS",q:"What is the time complexity of accessing an array element by index?",options:["O(n)","O(log n)","O(1)","O(n²)"],answer:2,why:"Direct array indexing takes constant time in the standard array model."},
+{type:"NPTEL",q:"Which law states V = IR?",options:["Faraday's law","Ohm's law","Newton's law","Kirchhoff's law"],answer:1,why:"Ohm's law relates voltage, current and resistance."},
+{type:"NPTEL",q:"Which layer of the OSI model handles routing?",options:["Physical","Data Link","Network","Application"],answer:2,why:"The Network layer handles logical addressing and routing."},
+{type:"NPTEL",q:"What is the derivative of x²?",options:["x","2x","x²","2"],answer:1,why:"Using the power rule, d(x²)/dx = 2x."},
+{type:"NPTEL",q:"Which gate gives output 1 only when both inputs are 1?",options:["OR","NOT","AND","XOR"],answer:2,why:"The AND gate outputs 1 only if all inputs are 1."},
+{type:"NPTEL",q:"What is the mean of 2, 4, 6 and 8?",options:["4","5","6","8"],answer:1,why:"(2+4+6+8)/4 = 5."}
+];
+
+function renderQuiz(){
+    const type=document.getElementById("quizCategory").value;
+    const selected=questions.filter(q=>type==="all"||q.type===type);
+    const container=document.getElementById("quizContainer");
+    container.replaceChildren();
+
+    selected.forEach((q,index)=>{
+        const card=document.createElement("div");
+        card.className="quiz-question";
+
+        const heading=document.createElement("p");
+        heading.textContent=(index+1)+". "+q.q+" ("+q.type+")";
+        card.appendChild(heading);
+
+        q.options.forEach((option,i)=>{
+            const label=document.createElement("label");
+            label.className="option";
+
+            const radio=document.createElement("input");
+            radio.type="radio";
+            radio.name="quiz"+index;
+            radio.value=i;
+
+            label.append(radio,document.createTextNode(option));
+            card.appendChild(label);
+        });
+
+        container.appendChild(card);
+    });
+
+    document.getElementById("quizResult").classList.remove("show");
+}
+
+function submitQuiz(){
+    const type=document.getElementById("quizCategory").value;
+    const selected=questions.filter(q=>type==="all"||q.type===type);
+    let score=0;
+    let feedback="";
+
+    selected.forEach((q,index)=>{
+        const selectedOption=document.querySelector(
+            'input[name="quiz'+index+'"]:checked'
+        );
+        const value=selectedOption?Number(selectedOption.value):-1;
+
+        if(value===q.answer)score++;
+
+        feedback+=(index+1)+". "+(value===q.answer?"Correct ✓":"Incorrect")+
+            "\nExplanation: "+q.why+"\n\n";
+    });
+
+    correctAnswers+=score;
+    updateStats();
+
+    document.getElementById("quizResult").textContent=
+        "Your score: "+score+" / "+selected.length+
+        "\n\n"+feedback;
+    document.getElementById("quizResult").classList.add("show");
+}
+
+// ========================================
+// OLLAMA AI DOUBT SOLVER
+// ========================================
+
+async function askStudyAI(){
+    const category=document.getElementById("aiCategory").value;
+    const question=document.getElementById("aiQuestion").value.trim();
+    const output=document.getElementById("aiResult");
+    const button=document.getElementById("askBtn");
+
+    if(!question)return alert("Please enter your doubt.");
+
+    output.textContent="⏳ NextStep AI is preparing an explanation...";
+    output.classList.add("show");
+    button.disabled=true;
+
+    try{
+        const response=await fetch("/api/ai-chat",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                message:
+                    "You are NextStep Engineer's educational tutor. "+
+                    "Learning category: "+category+". "+
+                    "Explain the student's doubt in simple, accurate language. "+
+                    "Use headings, step-by-step explanations and a suitable example. "+
+                    "Do not invent official exam details or claim unofficial notes are official. "+
+                    "Student question: "+question
+            })
+        });
+
+        const data=await response.json();
+
+        if(!response.ok)throw new Error(data.error||"AI request failed.");
+        if(!data.reply)throw new Error("AI returned an empty response.");
+
+        output.textContent=data.reply;
+
+    }catch(error){
+        output.textContent=
+            "Could not connect to NextStep AI.\n\n"+
+            error.message+
+            "\n\nCheck that Ollama and your Node.js server are running.";
+    }finally{
+        button.disabled=false;
+    }
+}
+
+// ========================================
+// INITIALISE
+// ========================================
+
+renderTCS();
+renderNPTEL();
+renderQuiz();
+updateStats();
+
+</script>
+</body>
+</html>

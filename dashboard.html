@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextStep Engineer - Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #24334b;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    height: 100vh;
+    background: #172d50;
+    color: white;
+    padding: 22px 14px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    padding: 12px 8px 25px;
+}
+
+.profile {
+    padding: 15px;
+    background: #ffffff18;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.profile h3 {
+    font-size: 16px;
+}
+
+.profile p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 6px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 11px;
+    margin: 4px 0;
+    border-radius: 8px;
+    color: #dce6f5;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #315b91;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 26px;
+    color: #172d50;
+}
+
+.header p {
+    font-size: 13px;
+    color: #8190a4;
+    margin-top: 8px;
+}
+
+.status {
+    background: #e4f6ed;
+    color: #16764d;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#1b3d69,#3979b9);
+    color: white;
+    padding: 27px;
+    border-radius: 15px;
+    margin-bottom: 23px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.stat h3 {
+    font-size: 13px;
+    color: #8491a4;
+    font-weight: normal;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: #172d50;
+    margin-top: 10px;
+}
+
+.section-title {
+    font-size: 19px;
+    color: #172d50;
+    margin-bottom: 16px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.module {
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    padding: 20px;
+    text-decoration: none;
+    color: #24334b;
+    transition: .2s;
+}
+
+.module:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #172d5015;
+}
+
+.module .icon {
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.module h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #172d50;
+}
+
+.module p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8491a4;
+}
+
+.activity {
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.activity-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+.empty {
+    font-size: 13px;
+    color: #8995a6;
+    padding: 12px 0;
+}
+
+/* CHATBOT BUTTON */
+
+.chat-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: #173c70;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 5px 20px #0003;
+}
+
+/* FULL SCREEN CHATBOT */
+
+.chat-window {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: white;
+    z-index: 2000;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #173c70;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-header h3 {
+    font-size: 21px;
+}
+
+.chat-header p {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #dceaff;
+}
+
+.chat-close {
+    background: white;
+    color: #173c70;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background: #f5f7fb;
+}
+
+.message {
+    max-width: 75%;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: white;
+    color: #26364c;
+    border: 1px solid #e6ebf2;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #24548b;
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 20px 30px;
+    gap: 12px;
+    border-top: 1px solid #e8edf4;
+    background: white;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.chat-input-area input:focus {
+    border-color: #24548b;
+}
+
+.chat-input-area button {
+    background: #173c70;
+    color: white;
+    border: none;
+    padding: 0 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.chat-input-area button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media(max-width:1050px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .modules {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar a {
+        display: inline-block;
+    }
+
+    .main {
+        margin: 0;
+        padding: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .chat-header h3 {
+        font-size: 17px;
+    }
+
+    .chat-close {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 14px;
+    }
+
+    .chat-input-area {
+        padding: 12px;
+    }
+
+    .chat-input-area input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .chat-input-area button {
+        padding: 0 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">🎓 NextStep Engineer</div>
+
+    <div class="profile">
+        <h3 id="studentName">Student Profile</h3>
+        <p id="studentBranch">Engineering Student</p>
+    </div>
+
+    <a href="dashboard.html" class="active">📊 Dashboard</a>
+    <a href="profile.html">👤 My Profile</a>
+    <a href="college.html">🏫 College Recommendation</a>
+    <a href="Roadmap.html">🧭 Career Roadmap</a>
+    <a href="gate.html">📚 GATE Preparation</a>
+    <a href="job.html">💼 Job Recommendation</a>
+    <a href="internship.html">🏢 Internships</a>
+    <a href="entrepreneur.html">💡 Entrepreneur Ideas</a>
+    <a href="government.html">🏛 Government Exams</a>
+    <a href="tcs-nptel.html">🎓 TCS / NPTEL</a>
+    <a href="higher-studies.html">🌍 Higher Studies</a>
+    <a href="communication.html">🎤 Communication Lab</a>
+    <a href="login.html" onclick="logout()">🚪 Logout</a>
+
+</aside>
+
+<!-- DASHBOARD -->
+
+<main class="main">
+
+    <header class="header">
+        <div>
+            <h1>Student Dashboard</h1>
+            <p>Your personal engineering and career workspace.</p>
+        </div>
+
+        <span class="status" id="connectionStatus">
+            Loading...
+        </span>
+    </header>
+
+    <section class="welcome">
+        <h2 id="welcomeText">
+            Welcome to NextStep Engineer! 👋
+        </h2>
+
+        <p>
+            Explore learning resources, discover career opportunities,
+            prepare for competitive exams and take your next step towards success.
+        </p>
+    </section>
+
+    <h2 class="section-title">Your Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">💼</div>
+            <h3>Available Jobs</h3>
+            <strong id="jobsCount">—</strong>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🏢</div>
+            <h3>Internships</h3>
+            <strong id="internshipsCount">—</strong>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <h3>GATE Materials</h3>
+            <strong id="gateCount">—</strong>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">📝</div>
+            <h3>My Applications</h3>
+            <strong id="applicationsCount">—</strong>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Explore Your Modules</h2>
+
+    <section class="modules">
+
+        <a class="module" href="college.html">
+            <div class="icon">🏫</div>
+            <h3>College Recommendation</h3>
+            <p>Discover suitable engineering colleges based on your details.</p>
+        </a>
+
+        <a class="module" href="Roadmap.html">
+            <div class="icon">🧭</div>
+            <h3>Career Roadmap</h3>
+            <p>Explore career paths and plan your professional journey.</p>
+        </a>
+
+        <a class="module" href="gate.html">
+            <div class="icon">📚</div>
+            <h3>GATE Preparation</h3>
+            <p>Access study materials and preparation resources.</p>
+        </a>
+
+        <a class="module" href="job.html">
+            <div class="icon">💼</div>
+            <h3>Job Opportunities</h3>
+            <p>Explore full-time, part-time and work-from-home jobs.</p>
+        </a>
+
+        <a class="module" href="internship.html">
+            <div class="icon">🏢</div>
+            <h3>Internship Opportunities</h3>
+            <p>Find internship opportunities to gain experience.</p>
+        </a>
+
+        <a class="module" href="entrepreneur.html">
+            <div class="icon">💡</div>
+            <h3>Entrepreneur Ideas</h3>
+            <p>Discover business ideas and startup guidance.</p>
+        </a>
+
+        <a class="module" href="govt.html">
+            <div class="icon">🏛</div>
+            <h3>Government Exams</h3>
+            <p>Explore government examination information.</p>
+        </a>
+
+        <a class="module" href="tcs-nptel.html">
+            <div class="icon">🎓</div>
+            <h3>TCS & NPTEL</h3>
+            <p>Explore courses, learning resources and certifications.</p>
+        </a>
+
+        <a class="module" href="higher-studies.html">
+            <div class="icon">🌍</div>
+            <h3>Higher Studies</h3>
+            <p>Explore postgraduate studies and further education.</p>
+        </a>
+
+        <a class="module" href="communication.html">
+            <div class="icon">🎤</div>
+            <h3>Communication & Interview Lab</h3>
+            <p>Improve communication and interview preparation skills.</p>
+        </a>
+
+    </section>
+
+    <h2 class="section-title">Recent Activity</h2>
+
+    <section class="activity" id="recentActivity">
+        <div class="empty">Loading activity...</div>
+    </section>
+
+</main>
+
+<!-- CHATBOT BUTTON -->
+
+<button
+    class="chat-toggle"
+    id="chatToggle"
+    onclick="toggleChat()"
+    title="Chat with NextStep AI">
+    🤖
+</button>
+
+<!-- FULL SCREEN CHATBOT -->
+
+<div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+
+        <div>
+            <h3>🤖 NextStep AI</h3>
+            <p>Your Personal Engineering Career Assistant</p>
+        </div>
+
+        <button class="chat-close" onclick="toggleChat()">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="message bot-message">Hello! Welcome to NextStep AI.
+
+I can help you with:
+
+• Engineering subjects
+• GATE preparation
+• Career roadmaps
+• Job opportunities
+• Internships
+• Higher studies
+• Government exams
+• TCS and NPTEL
+• Communication and interview preparation
+
+How can I help you today?</div>
+
+    </div>
+
+    <div class="chat-input-area">
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask anything about your engineering career..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+        >
+
+        <button id="sendButton" onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// ==================================
+// STUDENT INFORMATION
+// ==================================
+
+function getStudent() {
+
+    const keys = [
+        "nextStepUser",
+        "student",
+        "user",
+        "studentData",
+        "currentUser"
+    ];
+
+    for (const key of keys) {
+
+        const value = localStorage.getItem(key);
+
+        if (!value) continue;
+
+        try {
+            const parsed = JSON.parse(value);
+
+            if (parsed && typeof parsed === "object" && parsed.email) {
+                return parsed;
+            }
+
+        } catch(e) {}
+
+        if (value.includes("@")) {
+            return {email:value};
+        }
+    }
+
+    const email =
+        localStorage.getItem("studentEmail") ||
+        localStorage.getItem("userEmail") ||
+        localStorage.getItem("email");
+
+    return email ? {email} : null;
+}
+
+// ==================================
+// LOGOUT
+// ==================================
+
+function logout() {
+
+    localStorage.removeItem("nextStepUser");
+    localStorage.removeItem("studentEmail");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("email");
+}
+
+// ==================================
+// LOAD DASHBOARD
+// ==================================
+
+async function loadDashboard() {
+
+    const student = getStudent();
+
+    if (!student || !student.email) {
+
+        document.getElementById("connectionStatus").textContent =
+            "Login required";
+
+        document.getElementById("studentName").textContent =
+            "Student Profile";
+
+        document.getElementById("recentActivity").textContent =
+            "Please log in to view your dashboard information.";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/dashboard?email=" +
+            encodeURIComponent(student.email)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Dashboard data unavailable.");
+        }
+
+        const profile = data.profile || {};
+        const stats = data.statistics || {};
+
+        document.getElementById("studentName").textContent =
+            profile.name || student.name || "Student";
+
+        document.getElementById("studentBranch").textContent =
+            profile.branch || "Engineering Student";
+
+        document.getElementById("welcomeText").textContent =
+            "Welcome, " +
+            (profile.name || student.name || "Student") + "! 👋";
+
+        document.getElementById("jobsCount").textContent =
+            stats.totalJobs ?? 0;
+
+        document.getElementById("internshipsCount").textContent =
+            stats.totalInternships ?? 0;
+
+        document.getElementById("gateCount").textContent =
+            stats.totalGateMaterials ?? 0;
+
+        document.getElementById("applicationsCount").textContent =
+            stats.totalApplications ?? 0;
+
+        document.getElementById("connectionStatus").textContent =
+            "Connected";
+
+        const activity = document.getElementById("recentActivity");
+        activity.innerHTML = "";
+
+        const items = data.recentActivity || [];
+
+        if (items.length === 0) {
+            activity.textContent = "No recent activity recorded yet.";
+            return;
+        }
+
+        items.forEach(item => {
+
+            const div = document.createElement("div");
+            div.className = "activity-item";
+
+            const date = new Date(item.createdAt);
+
+            const dateText = isNaN(date)
+                ? ""
+                : date.toLocaleString("en-IN");
+
+            div.textContent =
+                "📘 " +
+                (item.module || "Learning") +
+                " — " +
+                String(item.type || "Activity").replaceAll("_", " ") +
+                (dateText ? " · " + dateText : "");
+
+            activity.appendChild(div);
+
+        });
+
+    } catch(error) {
+
+        console.error("Dashboard error:", error);
+
+        document.getElementById("connectionStatus").textContent =
+            "Not connected";
+
+        document.getElementById("recentActivity").textContent =
+            "Dashboard information could not be loaded.";
+    }
+}
+
+// ==================================
+// OPEN / CLOSE FULL SCREEN CHAT
+// ==================================
+
+function toggleChat() {
+
+    const chat = document.getElementById("chatWindow");
+    const toggle = document.getElementById("chatToggle");
+
+    const isOpen = chat.style.display === "flex";
+
+    if (isOpen) {
+
+        chat.style.display = "none";
+        toggle.style.display = "block";
+
+    } else {
+
+        chat.style.display = "flex";
+        toggle.style.display = "none";
+
+        document.getElementById("chatInput").focus();
+
+    }
+}
+
+// ==================================
+// DISPLAY CHAT MESSAGE
+// ==================================
+
+function addMessage(message, sender) {
+
+    const messages = document.getElementById("chatMessages");
+
+    const div = document.createElement("div");
+
+    div.className =
+        sender === "user"
+            ? "message user-message"
+            : "message bot-message";
+
+    div.textContent = message;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return div;
+}
+
+// ==================================
+// SEND MESSAGE TO OLLAMA
+// ==================================
+
+async function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+    const button = document.getElementById("sendButton");
+
+    const message = input.value.trim();
+
+    if (!message || button.disabled) return;
+
+    addMessage(message, "user");
+
+    input.value = "";
+
+    button.disabled = true;
+    button.textContent = "...";
+
+    const typing = addMessage("NextStep AI is thinking...", "bot");
+
+    try {
+
+        const response = await fetch("/api/ai-chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+        const data = await response.json();
+
+        typing.remove();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI response failed.");
+        }
+
+        if (!data.reply) {
+            throw new Error("Empty response from AI.");
+        }
+
+        addMessage(data.reply, "bot");
+
+    } catch(error) {
+
+        typing.remove();
+
+        console.error("Chatbot error:", error);
+
+        addMessage(
+            "Sorry! I could not connect to NextStep AI.\n\n" +
+            error.message +
+            "\n\nPlease check whether Ollama and your server are running.",
+            "bot"
+        );
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Send";
+
+        input.focus();
+    }
+}
+
+// ==================================
+// START DASHBOARD
+// ==================================
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

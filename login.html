@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NextStep Engineer - Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef3ff, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 650px;
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+}
+
+/* LEFT SIDE */
+
+.left-section {
+    width: 55%;
+    padding: 50px;
+    background: #eef3ff;
+}
+
+.logo {
+    font-size: 38px;
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.feature-card {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+}
+
+.feature-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.feature-card h3 {
+    color: #172554;
+    font-size: 16px;
+}
+
+.feature-card p {
+    color: #666;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* RIGHT SIDE */
+
+.right-section {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab-button {
+    width: 50%;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    font-size: 17px;
+    cursor: pointer;
+    color: #777;
+}
+
+.tab-button.active {
+    color: #172554;
+    border-bottom: 3px solid #172554;
+    font-weight: bold;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-title {
+    font-size: 32px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    outline: none;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 45px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 8px;
+    top: 7px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.password-rules {
+    font-size: 11px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.main-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #172554;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.main-button:hover {
+    background: #243a80;
+}
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media(max-width: 800px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+    }
+
+    .left-section {
+        padding: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <section class="left-section">
+
+        <h1 class="logo">NextStep Engineer</h1>
+
+        <p class="description">
+            Your personalized career roadmap for engineering students.
+            Learn, prepare, explore opportunities and build your future.
+        </p>
+
+        <img src="ne4.jpeg"
+             alt="NextStep Engineer"
+             class="hero-image">
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">🧭</div>
+                <h3>Career Roadmap</h3>
+                <p>Plan your career</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>GATE Preparation</h3>
+                <p>Prepare smarter</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Jobs & Internships</h3>
+                <p>Find opportunities</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏫</div>
+                <h3>College Guidance</h3>
+                <p>Choose confidently</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+
+    <section class="right-section">
+
+        <div class="auth-card">
+
+            <div class="tabs">
+
+                <button
+                    type="button"
+                    id="loginTab"
+                    class="tab-button active"
+                    onclick="showLogin()">
+                    Log In
+                </button>
+
+                <button
+                    type="button"
+                    id="signupTab"
+                    class="tab-button"
+                    onclick="showSignup()">
+                    Sign Up
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <form id="loginForm"
+                  class="auth-form active"
+                  onsubmit="loginUser(event)">
+
+                <h2 class="auth-title">
+                    Welcome<br>back
+                </h2>
+
+                <p class="auth-subtitle">
+                    Log in to continue your career journey.
+                </p>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('loginPassword', this)">
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="main-button">
+                    Log In →
+                </button>
+
+                <div id="loginMessage" class="message"></div>
+
+            </form>
+
+
+            <!-- SIGN UP -->
+
+            <form id="signupForm"
+                  class="auth-form"
+                  onsubmit="createAccount(event)">
+
+                <h2 class="auth-title">
+                    Create your<br>account
+                </h2>
+
+                <p class="auth-subtitle">
+                    Start your personalized career journey.
+                </p>
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('signupPassword', this)">
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required>
+
+                </div>
+
+                <button type="submit" class="main-button">
+                    Create Account →
+                </button>
+
+                <div id="signupMessage" class="message"></div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* =========================
+   SHOW LOGIN
+========================= */
+
+function showLogin() {
+
+    document.getElementById("signupForm")
+        .classList.remove("active");
+
+    document.getElementById("loginForm")
+        .classList.add("active");
+
+    document.getElementById("signupTab")
+        .classList.remove("active");
+
+    document.getElementById("loginTab")
+        .classList.add("active");
+}
+
+
+/* =========================
+   SHOW SIGN UP
+========================= */
+
+function showSignup() {
+
+    document.getElementById("loginForm")
+        .classList.remove("active");
+
+    document.getElementById("signupForm")
+        .classList.add("active");
+
+    document.getElementById("loginTab")
+        .classList.remove("active");
+
+    document.getElementById("signupTab")
+        .classList.add("active");
+}
+
+
+/* =========================
+   PASSWORD SHOW / HIDE
+========================= */
+
+function togglePassword(inputId, button) {
+
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+        button.innerHTML = "🙈";
+
+    } else {
+
+        input.type = "password";
+        button.innerHTML = "👁️";
+    }
+}
+
+
+/* =========================
+   CREATE ACCOUNT
+========================= */
+
+function createAccount(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("signupName").value.trim();
+
+    const email =
+        document.getElementById("signupEmail").value.trim();
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const message =
+        document.getElementById("signupMessage");
+
+
+    if (password.length < 8) {
+
+        showMessage(
+            message,
+            "Password must contain at least 8 characters.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (password !== confirmPassword) {
+
+        showMessage(
+            message,
+            "Passwords do not match.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const user = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+
+    localStorage.setItem(
+        "nextStepUser",
+        JSON.stringify(user)
+    );
+
+
+    showMessage(
+        message,
+        "Account created successfully!",
+        "success"
+    );
+
+
+    setTimeout(function() {
+
+        showLogin();
+
+        document.getElementById("loginEmail").value = email;
+
+    }, 1000);
+}
+
+
+/* =========================
+   LOGIN USER
+========================= */
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const message =
+        document.getElementById("loginMessage");
+
+
+    const savedUser =
+        localStorage.getItem("nextStepUser");
+
+
+    if (!savedUser) {
+
+        showMessage(
+            message,
+            "No account found. Please sign up first.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const user =
+        JSON.parse(savedUser);
+
+
+    if (
+        email === user.email &&
+        password === user.password
+    ) {
+
+        /* LOGIN SUCCESS */
+
+        localStorage.setItem(
+            "nextStepLoggedIn",
+            "true"
+        );
+
+
+        showMessage(
+            message,
+            "Login successful! 🎉",
+            "success"
+        );
+
+
+        /* ONLY AFTER SUCCESSFUL LOGIN */
+
+        setTimeout(function() {
+
+            window.location.href = "dashboard.html";
+
+        }, 500);
+
+
+    } else {
+
+        showMessage(
+            message,
+            "Invalid email or password.",
+            "error"
+        );
+    }
+}
+
+
+/* =========================
+   SHOW MESSAGE
+========================= */
+
+function showMessage(element, text, type) {
+
+    element.innerText = text;
+
+    element.className =
+        "message " + type;
+}
+
+</script>
+
+</body>
+</html>

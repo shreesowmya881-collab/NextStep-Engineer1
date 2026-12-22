@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>College Recommendation | NextStep Engineer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 70px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+    color: #132447;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.back-btn {
+    background: #132447;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.title {
+    text-align: center;
+    color: #132447;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* SEARCH */
+.search-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border: 2px solid #132447;
+}
+
+/* FIND BUTTON */
+.find-btn {
+    display: block;
+    width: 220px;
+    margin: 28px auto 0;
+    height: 48px;
+    background: #132447;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.find-btn:hover {
+    background: #0d1933;
+}
+
+/* STATUS */
+#status {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 16px;
+    color: #555;
+}
+
+/* RESULTS */
+#results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.college-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #132447;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.college-card h3 {
+    color: #132447;
+    margin-bottom: 15px;
+}
+
+.college-card p {
+    margin: 8px 0;
+    color: #444;
+}
+
+.no-results,
+.error-box {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.error-box {
+    color: #b00020;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #results {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        NextStep Engineer
+    </div>
+
+    <button class="back-btn" onclick="goBack()">
+        ← Back
+    </button>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="container">
+
+    <h1 class="title">
+        College Recommendation
+    </h1>
+
+    <p class="subtitle">
+        Find engineering colleges based on your KCET rank and preferences
+    </p>
+
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+
+        <div class="form-grid">
+
+            <!-- RANK -->
+            <div class="field">
+                <label for="rank">KCET Rank</label>
+
+                <input
+                    type="text"
+                    id="rank"
+                    placeholder="Enter your KCET rank"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    value="">
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div class="field">
+                <label for="category">Category</label>
+
+                <select id="category">
+                    <option value="GM">GM</option>
+                    <option value="1">1</option>
+                    <option value="2A">2A</option>
+                    <option value="2B">2B</option>
+                    <option value="3A">3A</option>
+                    <option value="3B">3B</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                </select>
+            </div>
+
+
+            <!-- BRANCH -->
+            <div class="field">
+                <label for="branch">Branch</label>
+
+                <select id="branch">
+
+                    <option value="">
+                        All Branches
+                    </option>
+
+                    <option value="COMPUTER SCIENCE AND ENGINEERING">
+                        Computer Science and Engineering
+                    </option>
+
+                    <option value="ARTIFICIAL INTELLIGENCE AND DATA SCIENCE">
+                        Artificial Intelligence and Data Science
+                    </option>
+
+                    <option value="INFORMATION SCIENCE AND ENGINEERING">
+                        Information Science and Engineering
+                    </option>
+
+                    <option value="ELECTRONICS AND COMMUNICATION ENGINEERING">
+                        Electronics and Communication Engineering
+                    </option>
+
+                    <option value="ELECTRICAL AND ELECTRONICS ENGINEERING">
+                        Electrical and Electronics Engineering
+                    </option>
+
+                    <option value="MECHANICAL ENGINEERING">
+                        Mechanical Engineering
+                    </option>
+
+                    <option value="CIVIL ENGINEERING">
+                        Civil Engineering
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="field">
+                <label for="location">Location</label>
+
+                <select id="location">
+
+                    <option value="">
+                        All Locations
+                    </option>
+
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Mangaluru">Mangaluru</option>
+                    <option value="Tumakuru">Tumakuru</option>
+                    <option value="Hubballi">Hubballi</option>
+                    <option value="Belagavi">Belagavi</option>
+                    <option value="Davangere">Davangere</option>
+
+                </select>
+            </div>
+
+
+            <!-- TYPE -->
+            <div class="field">
+                <label for="collegeType">College Type</label>
+
+                <select id="collegeType">
+
+                    <option value="">
+                        All Types
+                    </option>
+
+                    <option value="Government">
+                        Government
+                    </option>
+
+                    <option value="Private">
+                        Private
+                    </option>
+
+                    <option value="University">
+                        University
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- ROUND -->
+            <div class="field">
+                <label for="round">Counselling Round</label>
+
+                <select id="round">
+                    <option value=""> Any Round </option>
+                    <option value="1">Round 1</option>
+                    <option value="2">Round 2</option>
+                    <option value="3">Round 3</option>
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+        <button
+            type="button"
+            class="find-btn"
+            onclick="findColleges()">
+
+            Find Colleges
+
+        </button>
+
+    </div>
+
+
+    <!-- STATUS -->
+    <div id="status">
+        Loading college data...
+    </div>
+
+
+    <!-- RESULTS -->
+    <div id="results"></div>
+
+</div>
+
+
+<script>
+
+/* ================================
+   GLOBAL DATA
+================================ */
+
+let colleges = [];
+
+
+/* ================================
+   CATEGORY MAP
+================================ */
+
+const categoryMap = {
+    "GM": "GM",
+    "1": "1G",
+    "2A": "2AG",
+    "2B": "2BG",
+    "3A": "3AG",
+    "3B": "3BG",
+    "SC": "SCG",
+    "ST": "STG"
+};
+
+
+/* ================================
+   TEXT NORMALIZER
+================================ */
+
+function normalize(value) {
+
+    if (value === null || value === undefined) {
+        return "";
+    }
+
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/[_-]/g, " ")
+        .replace(/\s+/g, " ");
+}
+
+
+/* ================================
+   GET FIELD
+================================ */
+
+function getField(college, names) {
+
+    for (let name of names) {
+
+        if (
+            college[name] !== undefined &&
+            college[name] !== null &&
+            college[name] !== ""
+        ) {
+            return college[name];
+        }
+    }
+
+    return "";
+}
+
+
+/* ================================
+   ROUND MATCH
+================================ */
+
+function roundMatches(college, selectedRound) {
+
+    let value = getField(
+        college,
+        ["round", "counsellingRound", "roundNumber"]
+    );
+
+    if (value === "") {
+        return false;
+    }
+
+    let dbRound = normalize(value)
+        .replace("round", "")
+        .trim();
+
+    return dbRound === String(selectedRound);
+}
+
+
+/* ================================
+   BRANCH MATCH
+================================ */
+
+function branchMatches(college, selectedBranch) {
+
+    if (!selectedBranch) {
+        return true;
+    }
+
+    let dbBranch = normalize(
+        getField(college, [
+            "branch",
+            "branchName",
+            "course",
+            "program"
+        ])
+    );
+
+    let selected = normalize(selectedBranch);
+
+    if (!dbBranch) {
+        return false;
+    }
+
+    return (
+        dbBranch === selected ||
+        dbBranch.includes(selected) ||
+        selected.includes(dbBranch)
+    );
+}
+
+
+/* ================================
+   LOCATION MATCH
+================================ */
+
+function locationMatches(college, selectedLocation) {
+
+    if (!selectedLocation) {
+        return true;
+    }
+
+    let dbLocation = normalize(
+        getField(college, [
+            "location",
+            "city",
+            "district"
+        ])
+    );
+
+    return dbLocation.includes(
+        normalize(selectedLocation)
+    );
+}
+
+
+/* ================================
+   TYPE MATCH
+================================ */
+
+function typeMatches(college, selectedType) {
+
+    if (!selectedType) {
+        return true;
+    }
+
+    let dbType = normalize(
+        getField(college, [
+            "type",
+            "collegeType",
+            "institutionType"
+        ])
+    );
+
+    let selected = normalize(selectedType);
+
+    return (
+        dbType.includes(selected) ||
+        selected.includes(dbType)
+    );
+}
+
+
+/* ================================
+   GET CUTOFF
+================================ */
+
+function getCutoff(college, category) {
+
+    let key = categoryMap[category] || category;
+
+
+    /* cutoffRanks */
+    if (
+        college.cutoffRanks &&
+        college.cutoffRanks[key] !== undefined
+    ) {
+        return Number(college.cutoffRanks[key]);
+    }
+
+
+    /* cutoff object */
+    if (
+        college.cutoff &&
+        typeof college.cutoff === "object" &&
+        college.cutoff[key] !== undefined
+    ) {
+        return Number(college.cutoff[key]);
+    }
+
+
+    /* cutoffRank */
+    if (college.cutoffRank !== undefined) {
+        return Number(college.cutoffRank);
+    }
+
+
+    /* direct field */
+    if (college[key] !== undefined) {
+        return Number(college[key]);
+    }
+
+
+    return null;
+}
+
+
+/* ================================
+   LOAD MONGODB DATA
+================================ */
+
+async function loadColleges() {
+
+    const status =
+        document.getElementById("status");
+
+    try {
+
+        const response =
+            await fetch("/api/colleges");
+
+        if (!response.ok) {
+            throw new Error(
+                "Server error: " + response.status
+            );
+        }
+
+        const data =
+            await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error(
+                "College data is not an array"
+            );
+        }
+
+        colleges = data;
+
+        console.log(
+            "MongoDB colleges loaded:",
+            colleges.length
+        );
+
+        status.innerText =
+            colleges.length +
+            " college records loaded.";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        status.innerText =
+            "College data could not be loaded.";
+
+        document.getElementById("results").innerHTML = `
+            <div class="error-box">
+                <h3>Unable to Load College Data</h3>
+                <p>Please check that server.js is running.</p>
+            </div>
+        `;
+    }
+}
+
+
+/* ================================
+   FIND COLLEGES
+================================ */
+
+function findColleges() {
+
+    const rankInput =
+        document.getElementById("rank").value.trim();
+
+    const category =
+        document.getElementById("category").value;
+
+    const branch =
+        document.getElementById("branch").value;
+
+    const location =
+        document.getElementById("location").value;
+
+    const collegeType =
+        document.getElementById("collegeType").value;
+
+    const round =
+        document.getElementById("round").value;
+
+    const status =
+        document.getElementById("status");
+
+    const results =
+        document.getElementById("results");
+
+
+    /* RANK */
+
+    const rank =
+        parseInt(
+            rankInput.replace(/[^0-9]/g, ""),
+            10
+        );
+
+
+    if (!rank || rank <= 0) {
+
+        status.innerText =
+            "Please enter a valid KCET rank.";
+
+        results.innerHTML = "";
+
+        return;
+    }
+
+
+    if (colleges.length === 0) {
+
+        status.innerText =
+            "College data is not loaded.";
+
+        return;
+    }
+
+
+    status.innerText =
+        "Finding suitable colleges...";
+
+    results.innerHTML = "";
+
+
+    /* FILTER */
+
+    const filtered =
+        colleges.filter(function(college) {
+
+            if (
+                !roundMatches(
+                    college,
+                    round
+                )
+            ) {
+                return false;
+            }
+
+
+            if (
+                !branchMatches(
+                    college,
+                    branch
+                )
+            ) {
+                return false;
+            }
+
+
+            if (
+                !locationMatches(
+                    college,
+                    location
+                )
+            ) {
+                return false;
+            }
+
+
+            if (
+                !typeMatches(
+                    college,
+                    collegeType
+                )
+            ) {
+                return false;
+            }
+
+
+            const cutoff =
+                getCutoff(
+                    college,
+                    category
+                );
+
+
+            if (
+                cutoff === null ||
+                Number.isNaN(cutoff)
+            ) {
+                return false;
+            }
+
+
+            return rank <= cutoff;
+
+        });
+
+
+    /* NO RESULTS */
+
+    if (filtered.length === 0) {
+
+        status.innerText =
+            "No colleges found for your selected criteria.";
+
+        results.innerHTML = `
+            <div class="no-results">
+                <h3>No Colleges Found</h3>
+                <p>
+                    Try changing your rank,
+                    branch, location, category
+                    or counselling round.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    /* RESULTS COUNT */
+
+    status.innerText =
+        filtered.length +
+        " colleges found.";
+
+
+    /* DISPLAY */
+
+    filtered.forEach(function(college) {
+
+        const name =
+            getField(college, [
+                "collegeName",
+                "name",
+                "college"
+            ]) || "College Name";
+
+
+        const code =
+            getField(college, [
+                "collegeCode",
+                "code"
+            ]) || "N/A";
+
+
+        const branchName =
+            getField(college, [
+                "branch",
+                "branchName",
+                "course",
+                "program"
+            ]) || "Not Available";
+
+
+        const city =
+            getField(college, [
+                "location",
+                "city",
+                "district"
+            ]) || "Not Available";
+
+
+        const type =
+            getField(college, [
+                "type",
+                "collegeType",
+                "institutionType"
+            ]) || "Not Available";
+
+
+        const cutoff =
+            getCutoff(
+                college,
+                category
+            );
+
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "college-card";
+
+
+        card.innerHTML = `
+            <h3>${name}</h3>
+
+            <p>
+                <strong>College Code:</strong>
+                ${code}
+            </p>
+
+            <p>
+                <strong>Branch:</strong>
+                ${branchName}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                ${city}
+            </p>
+
+            <p>
+                <strong>College Type:</strong>
+                ${type}
+            </p>
+
+            <p>
+                <strong>KCET Cutoff:</strong>
+                ${cutoff}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                ${category}
+            </p>
+
+            <p>
+                <strong>Round:</strong>
+                ${round}
+            </p>
+        `;
+
+
+        results.appendChild(card);
+
+    });
+
+}
+
+
+/* ================================
+   BACK
+================================ */
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+
+/* ================================
+   PAGE LOAD
+================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        /* Always start rank empty */
+        document.getElementById("rank").value = "";
+
+        loadColleges();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Recommendation | NextStep Engineer</title>
+<style>
+:root{--navy:#142b55;--navy2:#1d3d70;--bg:#f5f6fa;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:20px max(4%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 3px 12px #142b551a}
+.brand h1{font-size:23px;letter-spacing:.2px}.brand p{font-size:13px;color:#dbeafe}
+.back-btn{color:white;text-decoration:none;border:1px solid #b8c9e5;padding:9px 14px;border-radius:8px;font-size:14px}
+.back-btn:hover{background:#ffffff18}
+main{width:min(1160px,92%);margin:28px auto 40px}
+.hero{background:linear-gradient(125deg,#fff,#edf4ff);border:1px solid #dbe6f5;border-radius:17px;padding:30px;margin-bottom:22px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.hero h2{font-size:clamp(23px,3vw,30px);line-height:1.25;color:var(--navy);margin-bottom:10px}
+.hero p{max-width:760px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}
+.stat{background:#ffffffd9;border:1px solid var(--border);border-radius:11px;padding:13px}
+.stat strong{display:block;color:var(--navy);font-size:17px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:24px;margin-bottom:23px;box-shadow:0 4px 16px #0f172a05}
+.panel h2,.panel h3{color:var(--navy);font-size:20px;margin-bottom:5px}
+.subtext{font-size:14px;color:var(--muted);margin-bottom:19px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:7px}
+select,input[type=file]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--text);font-size:14px}
+select:focus,input:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+button{border:0;border-radius:9px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary,.apply-link{background:var(--navy);color:#fff}.primary:hover,.apply-link:hover{background:var(--navy2)}
+.secondary{background:#e8edf5;color:#24344d}
+.status{font-size:14px;color:#475569;margin-top:13px;overflow-wrap:anywhere}.status.error{color:#b91c1c}.status.success{color:#166534}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:5px 0 15px}
+.section-heading h2{font-size:22px;color:var(--navy)}
+#resultCount{font-size:13px;color:var(--muted);background:#eaf0f8;padding:5px 10px;border-radius:20px}
+.internship-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.internship-card{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0;box-shadow:0 4px 14px #0f172a05}
+.internship-card h3{font-size:18px;color:var(--navy);line-height:1.35;margin-bottom:4px}
+.company{font-size:14px;color:#475569;font-weight:700;margin-bottom:12px}
+.meta{font-size:13px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.skill-tag{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:4px 9px;font-size:12px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:10px 12px;font-size:12px;margin:13px 0}
+.notice.verified{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
+.apply-link{display:inline-block;text-decoration:none;padding:10px 14px;border-radius:8px;margin-top:5px;font-size:13px;font-weight:700}
+.empty{background:white;padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:12px;grid-column:1/-1}
+.match-number{display:inline-block;margin:9px 0;padding:6px 10px;border-radius:8px;background:#ecfdf5;color:#166534;font-weight:700;font-size:13px}
+.skill-line{font-size:13px;margin:8px 0;overflow-wrap:anywhere}
+.resume-box{background:#f8fafc;border:1px dashed #cbd5e1;padding:16px;border-radius:11px}
+#resumeResults{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#resumeResults>h3,#resumeResults>p,#resumeResults>.skills{grid-column:1/-1}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}
+@media(max-width:760px){.filters,.internship-list,#resumeResults{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{padding:22px}.panel{padding:18px}header{padding:18px 4%}.hero h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>NextStep Engineer</h1><p>Internship Recommendation</p></div>
+  <a class="back-btn" href="dashboard.html">← Back to Dashboard</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Build your next step</div>
+    <h2>Find internships that match your career goals</h2>
+    <p>Explore internship records by engineering branch, domain and location. You can also upload your resume to compare recognised skills with available records.</p>
+    <div class="stats">
+      <div class="stat"><strong>Branch-based</strong><span>Explore options for your engineering stream</span></div>
+      <div class="stat"><strong>Smart filters</strong><span>Narrow results by domain and location</span></div>
+      <div class="stat"><strong>Resume match</strong><span>See matched skills and skills to learn</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Find Internships</h2>
+    <p class="subtext">Choose your preferences, then load matching records from your database.</p>
+    <div class="filters">
+      <div><label for="branch">Engineering Branch</label><select id="branch">
+        <option value="ALL">All Branches</option><option value="CSE">Computer Science (CSE)</option><option value="ISE">Information Science (ISE)</option><option value="AI">Artificial Intelligence (AI)</option><option value="ECE">Electronics (ECE)</option><option value="EEE">Electrical (EEE)</option><option value="ME">Mechanical (ME)</option><option value="CE">Civil (CE)</option><option value="CHEM">Chemical Engineering</option><option value="AERO">Aeronautical</option><option value="BIO">Biotechnology</option><option value="BIOMED">Biomedical</option><option value="AUTO">Automobile</option><option value="EI">Electronics and Instrumentation</option>
+      </select></div>
+      <div><label for="domain">Preferred Domain</label><select id="domain">
+        <option value="ALL">All Domains</option><option value="Software Development">Software Development</option><option value="Artificial Intelligence">Artificial Intelligence</option><option value="Data Science">Data Science</option><option value="Web Development">Web Development</option><option value="Cybersecurity">Cybersecurity</option><option value="Cloud Computing">Cloud Computing</option><option value="Testing">Testing</option><option value="Electronics">Electronics</option><option value="Mechanical">Mechanical</option><option value="Civil">Civil</option><option value="Electrical">Electrical</option><option value="General">General</option>
+      </select></div>
+      <div><label for="location">Preferred Location</label><select id="location">
+        <option value="ALL">All Locations</option><option value="Bengaluru">Bengaluru</option><option value="Hyderabad">Hyderabad</option><option value="Chennai">Chennai</option><option value="Pune">Pune</option><option value="Mumbai">Mumbai</option><option value="Delhi">Delhi</option><option value="Remote">Remote</option>
+      </select></div>
+    </div>
+    <div class="actions"><button class="primary" id="findButton" type="button">Find Internships</button><button class="secondary" id="resetButton" type="button">Reset Filters</button></div>
+    <p id="filterStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <div class="section-heading"><h2>Internship Results</h2><span id="resultCount"></span></div>
+    <div id="internshipList" class="internship-list"><div class="empty">Choose your preferences and click <strong>Find Internships</strong> to load records.</div></div>
+  </section>
+
+  <section class="panel" style="margin-top:24px">
+    <h2>Resume-Based Internship Matching</h2>
+    <p class="subtext">Upload a PDF or DOCX resume to compare your recognised skills with internship records. Maximum file size: 5 MB.</p>
+    <form id="resumeForm">
+      <div class="resume-box"><label for="resume">Choose your resume</label><input id="resume" name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></div>
+      <div class="actions"><button class="primary" id="matchButton" type="submit">Match My Resume</button></div>
+    </form>
+    <p id="resumeStatus" class="status" role="status" aria-live="polite"></p>
+    <div id="resumeResults"></div>
+  </section>
+</main>
+<footer>NextStep Engineer · Plan your skills. Explore your next step.</footer>
+<script>
+"use strict";
+const API_BASE = window.location.protocol === "file:" ? "http://localhost:3000" : window.location.origin;
+const internshipList = document.getElementById("internshipList");
+const resultCount = document.getElementById("resultCount");
+const filterStatus = document.getElementById("filterStatus");
+const resumeStatus = document.getElementById("resumeStatus");
+const resumeResults = document.getElementById("resumeResults");
+
+function setStatus(el,message,type=""){el.textContent=message;el.className="status"+(type?" "+type:"")}
+function normalise(value){return String(value??"").trim().toLowerCase()}
+function asArray(value){if(Array.isArray(value))return value;if(typeof value==="string"&&value.trim())return value.split(",").map(x=>x.trim()).filter(Boolean);return []}
+function createElement(tag,className="",text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el}
+function showEmpty(message){internshipList.replaceChildren();internshipList.appendChild(createElement("div","empty",message));resultCount.textContent=""}
+function safeExternalUrl(value){try{const url=new URL(String(value||""));if(url.protocol==="https:"||url.protocol==="http:")return url.href}catch(_){}return ""}
+function getFields(item){return{company:item.company||"Company not specified",role:item.role||item.title||"Internship Role",domain:item.domain||"General",branches:asArray(item.branches),skills:asArray(item.skills),location:item.location||"Check official listing",workMode:item.workMode||item.mode||"Check official listing",eligibility:item.eligibility||"Check official listing",link:item.applicationLink||item.link||"",verified:item.isVerifiedLiveVacancy===true,status:item.status||"Sample/reference record"}}
+
+const domainAliases={
+ "software development":["software development","software engineering","programming","developer"],
+ "artificial intelligence":["artificial intelligence","ai/ml","machine learning","deep learning","ai"],
+ "data science":["data science","data analytics","data analysis","analytics"],
+ "web development":["web development","frontend","front-end","backend","back-end","full stack","full-stack"],
+ "cybersecurity":["cybersecurity","cyber security","network security","information security"],
+ "cloud computing":["cloud computing","cloud engineering","devops"],
+ "testing":["testing","software testing","quality assurance","qa","test automation"],
+ "electronics":["electronics","embedded systems","vlsi","digital electronics"],
+ "mechanical":["mechanical"],"civil":["civil"],"electrical":["electrical"],"general":["general"]
+};
+function domainMatchesValue(actual,selected){
+ if(selected==="ALL")return true;
+ const aliases=domainAliases[normalise(selected)]||[normalise(selected)];
+ const value=normalise(actual);
+ return aliases.some(alias=>value.includes(alias)||alias.includes(value)&&value.length>2);
+}
+function renderInternships(items){
+ internshipList.replaceChildren();
+ if(!items.length){showEmpty("No internships match these filters. Try another branch, domain or location.");return}
+ resultCount.textContent=`${items.length} result(s)`;
+ items.forEach(raw=>{
+  const item=getFields(raw),card=createElement("article","internship-card");
+  card.appendChild(createElement("h3","",item.role));card.appendChild(createElement("p","company",item.company));
+  card.appendChild(createElement("p","meta","Domain: "+item.domain));
+  card.appendChild(createElement("p","meta","Branches: "+(item.branches.join(", ")||"Check official listing")));
+  card.appendChild(createElement("p","meta","Location: "+item.location));
+  card.appendChild(createElement("p","meta","Work mode: "+item.workMode));
+  card.appendChild(createElement("p","meta","Eligibility: "+item.eligibility));
+  if(item.skills.length){card.appendChild(createElement("p","meta","Skills"));const tags=createElement("div","skills");item.skills.forEach(s=>tags.appendChild(createElement("span","skill-tag",s)));card.appendChild(tags)}
+  card.appendChild(createElement("div","notice"+(item.verified?" verified":""),item.verified?"Marked as verified in the database. Check the official page for the latest deadline and eligibility.":"Sample/reference record — this is not confirmed as a live vacancy. Verify availability, eligibility and deadline on the official company website."));
+  const url=safeExternalUrl(item.link);
+  if(url){const a=createElement("a","apply-link","Check Official Listing");a.href=url;a.target="_blank";a.rel="noopener noreferrer";card.appendChild(a)}
+  else card.appendChild(createElement("p","meta","Official application link is not available in this record."));
+  internshipList.appendChild(card);
+ });
+}
+async function findInternships(){
+ const button=document.getElementById("findButton");button.disabled=true;button.textContent="Loading...";
+ setStatus(filterStatus,"Loading internship records from the database...");
+ try{
+  const response=await fetch(`${API_BASE}/api/internships`);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.success===false)throw new Error(data.message||data.error||`Request failed (${response.status})`);
+  const all=Array.isArray(data)?data:Array.isArray(data.internships)?data.internships:[];
+  const branch=document.getElementById("branch").value,domain=document.getElementById("domain").value,location=document.getElementById("location").value;
+  const filtered=all.filter(raw=>{
+   const item=getFields(raw);
+   const branchOk=branch==="ALL"||item.branches.some(b=>normalise(b)===normalise(branch))||item.branches.some(b=>branch==="AI"&&normalise(b).includes("artificial intelligence"));
+   const domainOk=domainMatchesValue(item.domain,domain);
+   const loc=normalise(item.location),locUnknown=!loc||loc.includes("check official listing")||loc==="unknown";
+   const locationOk=location==="ALL"||locUnknown||loc.includes(normalise(location))||(location==="Remote"&&normalise(item.workMode).includes("remote"));
+   return branchOk&&domainOk&&locationOk;
+  });
+  renderInternships(filtered);
+  setStatus(filterStatus,`Loaded ${all.length} database record(s). Showing ${filtered.length} matching record(s).`,"success");
+ }catch(error){showEmpty("Could not load internship records.");setStatus(filterStatus,`${error.message}. Check that the Node.js server is running on port 3000 and /api/internships is available.`,"error")}
+ finally{button.disabled=false;button.textContent="Find Internships"}
+}
+function resetFilters(){document.getElementById("branch").value="ALL";document.getElementById("domain").value="ALL";document.getElementById("location").value="ALL";showEmpty("Filters reset. Click Find Internships to load all records.");setStatus(filterStatus,"")}
+document.getElementById("findButton").addEventListener("click",findInternships);
+document.getElementById("resetButton").addEventListener("click",resetFilters);
+
+document.getElementById("resumeForm").addEventListener("submit",async event=>{
+ event.preventDefault();const fileInput=document.getElementById("resume"),button=document.getElementById("matchButton"),file=fileInput.files[0];resumeResults.replaceChildren();
+ if(!file){setStatus(resumeStatus,"Please choose a PDF or DOCX resume.","error");return}
+ const ext=file.name.split(".").pop().toLowerCase();
+ if(!["pdf","docx"].includes(ext)){setStatus(resumeStatus,"Only PDF and DOCX files are supported.","error");return}
+ if(file.size>5*1024*1024){setStatus(resumeStatus,"File is larger than 5 MB. Please choose a smaller resume.","error");return}
+ const form=new FormData();form.append("resume",file);button.disabled=true;button.textContent="Matching...";
+ setStatus(resumeStatus,"Reading your resume and comparing recognised skills...");
+ try{
+  const response=await fetch(`${API_BASE}/api/internship-match`,{method:"POST",body:form});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.success===false)throw new Error(data.message||data.error||`Resume matching failed (${response.status})`);
+  const skills=asArray(data.resumeSkills),results=Array.isArray(data.results)?data.results:[];
+  if(skills.length){resumeResults.appendChild(createElement("h3","","Skills detected in your resume"));const tags=createElement("div","skills");skills.forEach(s=>tags.appendChild(createElement("span","skill-tag",s)));resumeResults.appendChild(tags)}
+  else resumeResults.appendChild(createElement("p","status","No recognised skills were detected. Make sure your resume lists technical skills clearly."));
+  if(!results.length){setStatus(resumeStatus,"No internship match results were returned. Check that the internships collection contains records.","error");return}
+  setStatus(resumeStatus,"Resume matching completed. Match percentages are estimates, not hiring decisions.","success");
+  resumeResults.appendChild(createElement("h3","","Internship Match Results"));
+  results.forEach(item=>{
+   const card=createElement("article","internship-card"),pct=Number(item.matchPercentage),safePct=Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0;
+   card.appendChild(createElement("h3","",item.role||"Internship"));card.appendChild(createElement("p","company",item.company||"Company not specified"));
+   card.appendChild(createElement("span","match-number",`${safePct}% skill match`));
+   card.appendChild(createElement("p","meta","Domain: "+(item.domain||"General")));
+   card.appendChild(createElement("p","meta","Location: "+(item.location||"Check official listing")));
+   card.appendChild(createElement("p","skill-line","Matched skills: "+(asArray(item.matchedSkills).join(", ")||"None identified")));
+   card.appendChild(createElement("p","skill-line","Skills to learn: "+(asArray(item.missingSkills).join(", ")||"None identified")));
+   card.appendChild(createElement("p","meta","This estimate compares recognised resume skills with the internship's listed skills."));
+   const url=safeExternalUrl(item.applicationLink||item.link);if(url){const a=createElement("a","apply-link","Check Official Listing");a.href=url;a.target="_blank";a.rel="noopener noreferrer";card.appendChild(a)}
+   resumeResults.appendChild(card);
+  });
+ }catch(error){setStatus(resumeStatus,`${error.message}. Check that /api/internship-match is available in your server.js.`,"error")}
+ finally{button.disabled=false;button.textContent="Match My Resume"}
+});
+// Load only when the user asks, so page opening stays predictable.
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Recommendation | NextStep Engineer</title>
+<style>
+:root{--navy:#102347;--navy2:#173866;--blue:#315bd6;--blue-soft:#edf2ff;--ink:#17233b;--muted:#64748b;--line:#e4eaf2;--surface:#fff;--page:#f4f7fb;--green:#14805e;--shadow:0 12px 34px rgba(16,35,71,.07)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}.navbar{height:76px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.logo{font-size:21px;font-weight:800;letter-spacing:-.65px;color:var(--navy);display:flex;align-items:center;gap:11px}.logo:before{content:"N";display:grid;place-items:center;width:36px;height:36px;background:linear-gradient(145deg,#315bd6,#18366b);color:white;border-radius:11px;font-size:18px;box-shadow:0 5px 12px #315bd633}.back-btn,.find-btn{border:0;border-radius:10px;background:var(--navy);color:white;cursor:pointer;padding:12px 18px;font-weight:700;transition:transform .18s,background .18s,box-shadow .18s}.back-btn{background:#fff;color:var(--navy);border:1px solid #d9e1ed;padding:10px 15px}.back-btn:hover{background:#f0f4fb}.find-btn:hover,.resume-matcher button:hover,.apply-btn:hover,.resume-job .apply-link:hover{background:var(--navy2);transform:translateY(-1px);box-shadow:0 7px 16px #10234720}.header{max-width:1180px;margin:0 auto;padding:54px 24px 28px;text-align:left}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#254bb4;background:#e9efff;border:1px solid #dbe5ff;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:17px}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#315bd6}.header h1{color:var(--navy);font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-1.2px;margin-bottom:13px}.header p{color:var(--muted);line-height:1.75;max-width:690px;font-size:16px}.search-box,.jobs-section{width:calc(100% - 48px);max-width:1180px;margin:0 auto 28px}.search-box{background:var(--surface);padding:29px 30px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.search-heading{font-size:18px;color:var(--navy);margin-bottom:23px;letter-spacing:-.25px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.field label{display:block;margin-bottom:9px;font-size:13px;font-weight:750;color:#34435c}.field select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #d6deea;border-radius:10px;background:#fff;color:#26364f;font-size:14px;outline:none;transition:border .18s,box-shadow .18s}.field select:focus{border-color:#5578e4;box-shadow:0 0 0 4px #315bd61a}.find-btn{display:block;margin:24px 0 0;min-width:165px;padding:13px 23px;font-size:14px}.find-btn:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}.jobs-section{padding-bottom:56px}.results-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:34px 0 19px}.results-heading h2{color:var(--navy);font-size:26px;letter-spacing:-.6px;margin-bottom:5px}.results-subtitle{color:var(--muted);font-size:14px}.results-count{font-size:13px;font-weight:750;color:#254bb4;background:#e9efff;padding:8px 13px;border-radius:99px;white-space:nowrap}.jobs-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.job-card{background:var(--surface);padding:24px;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 15px #10234708;transition:transform .2s,box-shadow .2s,border-color .2s;overflow-wrap:anywhere}.job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd7ec}.card-top{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}.company-mark{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(145deg,#edf2ff,#e2eaff);color:var(--navy);font-size:20px;font-weight:850}.job-card h3{font-size:18px;color:var(--navy);line-height:1.35;margin:2px 0 5px;letter-spacing:-.2px}.company-name{font-size:14px;color:var(--muted)}.job-details{display:grid;gap:11px;margin:15px 0}.detail-line{font-size:13px;color:#536178;line-height:1.6}.detail-line strong{color:#263752}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.skill-tag,.job-type{display:inline-flex;align-items:center;padding:6px 10px;border-radius:7px;background:#f0f4fb;color:#29446f;font-size:11px;font-weight:750}.card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #edf0f5}.apply-btn{display:inline-block;padding:11px 15px;background:var(--navy);color:#fff;border-radius:9px;text-decoration:none;font-size:12px;font-weight:750;transition:all .18s}.apply-btn.disabled{background:#eef2f7;color:#64748b;cursor:not-allowed}.message{grid-column:1/-1;background:#fff;border:1px solid var(--line);padding:30px;text-align:center;border-radius:14px;color:var(--muted);line-height:1.7}.error-message{color:#9b1c1c;border-color:#fecaca;background:#fff8f8}
+.resume-matcher{margin:8px 0 36px;padding:30px;background:linear-gradient(135deg,#fff 0%,#f9fbff 100%);border:1px solid var(--line);border-radius:18px;color:var(--ink);box-shadow:var(--shadow)}.resume-matcher h2{color:var(--navy);font-size:25px;letter-spacing:-.6px;margin-bottom:8px}.resume-intro{color:var(--muted);line-height:1.7;margin-bottom:22px;max-width:780px;font-size:14px}.resume-upload-box{padding:24px;background:#f7f9fd;border:1px dashed #b8c7df;border-radius:14px}.resume-matcher label{display:block;margin-bottom:11px;color:#243752;font-weight:750;font-size:13px}.resume-matcher input[type=file]{display:block;width:100%;padding:13px;margin:10px 0 18px;background:#fff;border:1px solid #dce4ef;border-radius:10px;color:#475569;font-size:13px}.resume-matcher button{background:var(--blue);color:#fff;border:0;padding:13px 20px;border-radius:9px;font-size:13px;font-weight:750;cursor:pointer;transition:all .18s}.resume-matcher button:disabled{opacity:.6;cursor:wait}#resumeStatus{margin:16px 0;color:#475569;font-size:13px;line-height:1.6}#resumeSkills h3,#resumeResults h3{color:var(--navy);margin:24px 0 12px;font-size:18px;letter-spacing:-.2px}.resume-skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.resume-skill-badge{padding:7px 11px;background:#edf2ff;color:#244779;border:1px solid #dbe5ff;border-radius:8px;font-size:12px;font-weight:750}.resume-job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:13px;box-shadow:0 4px 14px #10234706;overflow-wrap:anywhere;transition:box-shadow .2s,transform .2s}.resume-job:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.resume-job h3{color:var(--navy);font-size:18px;margin-bottom:12px}.resume-job p{color:#526176;font-size:13px;line-height:1.8;margin-top:7px}.resume-job p strong{color:#243752}.resume-match-score{color:var(--green)!important;font-size:19px!important;font-weight:850;margin-top:15px!important}.match-progress{height:8px;width:100%;margin:9px 0 16px;background:#e8edf5;border-radius:20px;overflow:hidden}.match-progress-fill{height:100%;background:linear-gradient(90deg,#16805d,#38b887);border-radius:20px}.resume-job .apply-link{display:inline-block;margin-top:17px;padding:11px 16px;background:var(--navy);color:#fff;border-radius:9px;text-decoration:none;font-size:12px;font-weight:750;transition:all .18s}.resume-no-link{display:inline-block;margin-top:17px;color:#64748b;font-size:12px}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+@media(min-width:1000px){.header{padding-top:60px}.search-box{padding:32px}.resume-matcher{padding:32px}}@media(max-width:760px){.form-grid,.jobs-container{grid-template-columns:1fr}.navbar{height:68px;padding:0 20px}.logo{font-size:17px}.logo:before{width:32px;height:32px}.search-box,.jobs-section{width:calc(100% - 32px)}.header{padding:36px 20px 24px}.header h1{font-size:32px}.header p{font-size:14px}.search-box{padding:21px}.results-heading{align-items:flex-start;flex-direction:column}.card-footer{align-items:flex-start;flex-direction:column}.resume-matcher{padding:20px}.resume-matcher h2{font-size:22px}.resume-upload-box{padding:16px}.resume-job{padding:17px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">NextStep Engineer</div>
+  <button class="back-btn" type="button" onclick="goBack()">← Back</button>
+</nav>
+
+<header class="header">
+  <span class="eyebrow">Your next career step</span>
+  <h1>Find the Right Job for You</h1>
+  <p>Discover opportunities that match your engineering branch, skills, and preferred location.</p>
+</header>
+
+<main>
+  <section class="search-box" aria-label="Job search filters">
+    <h2 class="search-heading">Personalise your job search</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="branch">Engineering Branch</label>
+        <select id="branch">
+          <option value="">All Branches</option>
+          <option value="CSE">Computer Science (CSE)</option>
+          <option value="ISE">Information Science (ISE)</option>
+          <option value="AI">Artificial Intelligence (AI)</option>
+          <option value="ECE">Electronics (ECE)</option>
+          <option value="EEE">Electrical (EEE)</option>
+          <option value="ME">Mechanical (ME)</option>
+          <option value="CE">Civil (CE)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="skill">Skill</label>
+        <select id="skill">
+          <option value="">Any Skill</option>
+          <option value="Java">Java</option>
+          <option value="Python">Python</option>
+          <option value="SQL">SQL</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="C">C</option>
+          <option value="Excel">Excel</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="location">Preferred Location</label>
+        <select id="location">
+          <option value="">Any Location</option>
+          <option value="Bangalore">Bangalore / Bengaluru</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Pune">Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Noida">Noida</option>
+          <option value="Gurgaon">Gurgaon</option>
+        </select>
+      </div>
+    </div>
+    <button class="find-btn" id="findBtn" type="button">⌕ &nbsp; Find Jobs</button>
+  </section>
+
+  <section class="jobs-section" id="resultsSection" hidden aria-live="polite">
+    <section id="resumeMatcher" class="resume-matcher">
+      <h2>Resume-Based Job Matching</h2>
+      <p class="resume-intro">Upload your resume to identify matching jobs, skills you already have, and skills you may need to learn.</p>
+
+      <form id="resumeForm" class="resume-upload-box">
+        <label for="resumeFile">Select your resume (PDF or DOCX)</label>
+        <input id="resumeFile" name="resume" type="file"
+          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          required>
+        <button type="submit" id="matchButton">Match My Resume</button>
+      </form>
+
+      <p id="resumeStatus" role="status" aria-live="polite"></p>
+      <div id="resumeSkills"></div>
+      <div id="resumeResults"></div>
+    </section>
+
+    <div class="results-heading">
+      <div>
+        <h2>Recommended Jobs</h2>
+        <p class="results-subtitle">Opportunities matching your selected preferences</p>
+      </div>
+      <p class="results-count" id="resultsCount"></p>
+    </div>
+    <div id="jobsContainer" class="jobs-container"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const API_URL = "/api/jobs";
+let jobs = [];
+let jobsLoaded = false;
+let hasSearched = false;
+
+const container = document.getElementById("jobsContainer");
+const resultsCount = document.getElementById("resultsCount");
+const resultsSection = document.getElementById("resultsSection");
+const findBtn = document.getElementById("findBtn");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+function asArray(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string" && value.trim()) return value.split(",").map(item => item.trim()).filter(Boolean);
+  return [];
+}
+function getBranches(job) { return asArray(job.branches ?? job.branch); }
+function getSkills(job) { return asArray(job.skills); }
+function sameText(a,b) { return String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase(); }
+function locationMatches(jobLocation, selectedLocation) {
+  if (!selectedLocation) return true;
+  const normalise = value => {
+    const text = String(value ?? "").trim().toLowerCase();
+    return ["bangalore","bengaluru"].includes(text) ? "bengaluru" : text;
+  };
+  const wanted = normalise(selectedLocation);
+  const actualLocations = String(jobLocation ?? "").split(",").map(normalise);
+  return actualLocations.some(location => location === wanted || location.includes(wanted) || wanted.includes(location));
+}
+function showMessage(message, isError=false) {
+  resultsCount.textContent = "";
+  container.innerHTML = `<div class="message ${isError ? "error-message" : ""}">${escapeHTML(message)}</div>`;
+}
+async function loadJobs() {
+  findBtn.disabled = true;
+  findBtn.textContent = "Loading jobs...";
+  try {
+    const response = await fetch(API_URL, {headers:{"Accept":"application/json"}});
+    if (!response.ok) throw new Error("Server returned status " + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Unexpected jobs API response.");
+    jobs = data;
+    jobsLoaded = true;
+    if (hasSearched) findJobs();
+  } catch (error) {
+    console.error("Jobs loading error:", error);
+    jobsLoaded = false;
+    if (hasSearched) showMessage("Could not load jobs. Check that your Node.js server is running and /api/jobs is available.", true);
+  } finally {
+    findBtn.disabled = false;
+    findBtn.textContent = "⌕  Find Jobs";
+  }
+}
+function findJobs() {
+  hasSearched = true;
+  resultsSection.hidden = false;
+
+  if (!jobsLoaded) {
+    showMessage("Loading jobs from the server. Please wait...", false);
+    loadJobs();
+    return;
+  }
+
+  const branch = document.getElementById("branch").value;
+  const skill = document.getElementById("skill").value;
+  const location = document.getElementById("location").value;
+
+  const filteredJobs = jobs.filter(job => {
+    const branchMatch = !branch || getBranches(job).some(item => sameText(item, branch));
+    const skillMatch = !skill || getSkills(job).some(item => sameText(item, skill));
+    const locationMatch = locationMatches(job.location, location);
+    return branchMatch && skillMatch && locationMatch;
+  });
+
+  resultsCount.textContent = `${filteredJobs.length} job${filteredJobs.length === 1 ? "" : "s"} found`;
+  if (filteredJobs.length === 0) {
+    showMessage("No matching jobs found. Try changing your branch, skill, or location filters.");
+    resultsCount.textContent = "0 jobs found";
+    return;
+  }
+
+  container.innerHTML = filteredJobs.map(job => {
+    const title = escapeHTML(job.title || "Job Opportunity");
+    const company = escapeHTML(job.company || "Company not specified");
+    const locationName = escapeHTML(job.location || "Location not specified");
+    const branches = getBranches(job);
+    const skills = getSkills(job);
+    const jobType = escapeHTML(job.jobType || "Job type not specified");
+    const applyUrl = typeof job.applyUrl === "string" ? job.applyUrl.trim() : "";
+    let validApplyUrl = "";
+    try {
+      const parsedUrl = new URL(applyUrl);
+      if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") validApplyUrl = parsedUrl.href;
+    } catch (_) {}
+
+    const branchText = branches.length ? branches.map(escapeHTML).join(", ") : "Not specified";
+    const skillTags = skills.length
+      ? skills.map(item => `<span class="skill-tag">${escapeHTML(item)}</span>`).join("")
+      : '<span class="skill-tag">Skills not specified</span>';
+    const applyButton = validApplyUrl
+      ? `<a class="apply-btn" href="${escapeHTML(validApplyUrl)}" target="_blank" rel="noopener noreferrer">View Opportunity ↗</a>`
+      : `<span class="apply-btn disabled" aria-label="Application link unavailable">Link unavailable</span>`;
+
+    return `<article class="job-card">
+      <div class="card-top">
+        <div class="company-mark" aria-hidden="true">${escapeHTML((job.company || job.title || "J").trim().charAt(0).toUpperCase())}</div>
+        <div><h3>${title}</h3><p class="company-name">${company}</p></div>
+      </div>
+      <div class="job-details">
+        <p class="detail-line"><strong>Location:</strong> ${locationName}</p>
+        <p class="detail-line"><strong>Eligible branches:</strong> ${branchText}</p>
+        <div><strong class="detail-line">Key skills</strong><div class="tags">${skillTags}</div></div>
+      </div>
+      <div class="card-footer"><span class="job-type">${jobType}</span>${applyButton}</div>
+    </article>`;
+  }).join("");
+}
+function goBack() {
+  // Change this filename only if your dashboard uses a different name.
+  window.location.href = "dashboard.html";
+}
+findBtn.addEventListener("click", findJobs);
+document.addEventListener("DOMContentLoaded", loadJobs);
+
+// Resume matching
+const resumeForm = document.getElementById("resumeForm");
+const resumeFile = document.getElementById("resumeFile");
+const matchButton = document.getElementById("matchButton");
+const resumeStatus = document.getElementById("resumeStatus");
+const resumeSkillsBox = document.getElementById("resumeSkills");
+const resumeResults = document.getElementById("resumeResults");
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+function validHttpUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+function renderResumeResults(data) {
+  resumeSkillsBox.replaceChildren();
+  resumeResults.replaceChildren();
+
+  const detectedSkills = Array.isArray(data.resumeSkills) ? data.resumeSkills : [];
+  const results = Array.isArray(data.results) ? data.results : [];
+
+  const skillsHeading = document.createElement("h3");
+  skillsHeading.textContent = "Skills detected in your resume";
+  resumeSkillsBox.appendChild(skillsHeading);
+
+  if (detectedSkills.length) {
+    const skillsList = document.createElement("div");
+    skillsList.className = "resume-skill-list";
+    detectedSkills.forEach(skill => {
+      const badge = document.createElement("span");
+      badge.className = "resume-skill-badge";
+      badge.textContent = skill;
+      skillsList.appendChild(badge);
+    });
+    resumeSkillsBox.appendChild(skillsList);
+  } else {
+    const skills = document.createElement("p");
+    skills.textContent = "No supported skills detected in this resume.";
+    resumeSkillsBox.appendChild(skills);
+  }
+
+  const heading = document.createElement("h3");
+  heading.textContent = `Matching jobs (${results.length})`;
+  resumeResults.appendChild(heading);
+
+  if (!results.length) {
+    const message = document.createElement("p");
+    message.textContent = data.message || "No matching results found.";
+    resumeResults.appendChild(message);
+    return;
+  }
+
+  results.forEach(job => {
+    const card = document.createElement("article");
+    card.className = "resume-job";
+
+    // Backend fields are used as returned; this UI does not invent scores or links.
+    const scoreNumber = Number(job.matchPercentage);
+    const score = Number.isFinite(scoreNumber) ? Math.max(0, Math.min(100, scoreNumber)) : 0;
+    const matchedSkills = Array.isArray(job.matchedSkills) ? job.matchedSkills : [];
+    const missingSkills = Array.isArray(job.missingSkills) ? job.missingSkills : [];
+    const applyUrl = validHttpUrl(job.applyUrl);
+
+    card.innerHTML = `
+      <h3>${escapeHtml(job.jobTitle || "Job Opportunity")}</h3>
+      <p><strong>Company:</strong> ${escapeHtml(job.company || "Company not specified")}</p>
+      <p><strong>Location:</strong> ${escapeHtml(job.location || "Location not specified")}</p>
+      <p class="resume-match-score">${score}% skill match</p>
+      <div class="match-progress" role="progressbar" aria-label="Skill match score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}">
+        <div class="match-progress-fill" style="width:${score}%"></div>
+      </div>
+      <p><strong>Matching skills:</strong> ${matchedSkills.length ? matchedSkills.map(escapeHtml).join(", ") : "None detected"}</p>
+      <p><strong>Skills to learn:</strong> ${missingSkills.length ? missingSkills.map(escapeHtml).join(", ") : "No additional detected skills"}</p>
+      <p><strong>Job skills detected:</strong> ${escapeHtml(job.totalJobSkills ?? 0)}</p>
+      ${applyUrl
+        ? `<a class="apply-link" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">View / Apply ↗</a>`
+        : `<span class="resume-no-link">Application link currently unavailable</span>`}
+    `;
+    resumeResults.appendChild(card);
+  });
+}
+resumeForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const file = resumeFile.files && resumeFile.files[0];
+  if (!file) {
+    resumeStatus.textContent = "Please select your resume.";
+    return;
+  }
+  if (!/\.(pdf|docx)$/i.test(file.name)) {
+    resumeStatus.textContent = "Please select a PDF or DOCX file.";
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    resumeStatus.textContent = "Resume must be smaller than 5 MB.";
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("resume", file);
+  matchButton.disabled = true;
+  resumeStatus.textContent = "Reading resume and matching jobs...";
+  resumeSkillsBox.replaceChildren();
+  resumeResults.replaceChildren();
+
+  try {
+    const response = await fetch("/api/resume-match", {
+      method: "POST",
+      body: formData,
+      headers: { "Accept": "application/json" }
+    });
+
+    const responseText = await response.text();
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      throw new Error(response.ok
+        ? "Server returned an unexpected response. Check that /api/resume-match is configured."
+        : `Resume matching failed (HTTP ${response.status}). Check the Node.js terminal.`);
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || data.message || "Resume matching failed.");
+    }
+
+    renderResumeResults(data);
+    resumeStatus.textContent = `Checked ${data.totalJobs ?? (Array.isArray(data.results) ? data.results.length : 0)} jobs successfully.`;
+  } catch (error) {
+    console.error("Resume matching error:", error);
+    resumeStatus.textContent = error.message || "Could not connect to the server.";
+  } finally {
+    matchButton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur Ideas | NextStep Engineer</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#222}
+.navbar{background:#132447;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.navbar h2{font-size:22px}
+.navbar button,.btn{border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:bold}
+.navbar button{background:white;color:#132447}
+.container{width:90%;max-width:1250px;margin:32px auto}
+.heading h1{color:#132447;margin-bottom:9px}
+.heading p{color:#666;line-height:1.5}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tab{background:white;color:#132447;border:1px solid #dce1eb;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.tab.active,.primary{background:#132447;color:white}
+.panel{display:none}
+.panel.active{display:block}
+.filters{background:white;padding:20px;border-radius:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:23px;box-shadow:0 3px 12px #00000009}
+.field label{display:block;font-size:13px;font-weight:bold;color:#132447;margin-bottom:8px}
+.field input,.field select,.form-field input,.form-field select,.form-field textarea,.ai-input textarea{width:100%;padding:11px;border:1px solid #ccd2dc;border-radius:6px;background:white;outline:none}
+.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#132447}
+.results-head p{font-size:13px;color:#666}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;padding:21px;border:1px solid #e5e8ef;border-radius:10px;box-shadow:0 3px 12px #00000008}
+.card h3{color:#132447;margin-bottom:10px;font-size:19px}
+.card p{font-size:14px;line-height:1.5;color:#555;margin:10px 0}
+.tag{display:inline-block;padding:5px 8px;border-radius:5px;background:#eaf0ff;color:#132447;font-size:11px;margin:3px 3px 5px 0}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font-size:13px}
+.secondary{background:#eaf0ff;color:#132447}
+.favourite{background:#fff1d6;color:#805600}
+.danger{background:#ffe7e7;color:#a21d1d}
+.empty{background:white;padding:30px;text-align:center;border-radius:9px;color:#666;grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;justify-content:center;align-items:center;padding:16px}
+.modal.show{display:flex}
+.modal-content{background:white;width:100%;max-width:760px;max-height:90vh;overflow:auto;padding:27px;border-radius:12px;position:relative}
+.close{position:absolute;right:18px;top:13px;border:0;background:none;font-size:28px;cursor:pointer}
+.modal-content h2{color:#132447;margin:0 35px 15px 0}
+.detail{background:#f2f5fa;padding:15px;border-radius:8px;margin:12px 0}
+.detail h3{font-size:16px;color:#132447;margin-bottom:8px}
+.detail p,.detail li{font-size:14px;line-height:1.6;color:#555}
+.detail ol{padding-left:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-field label{display:block;font-weight:bold;color:#132447;font-size:13px;margin-bottom:7px}
+.form-field.full{grid-column:1/-1}
+.form-field textarea{min-height:85px;resize:vertical}
+.form-actions{display:flex;gap:10px;margin-top:17px}
+.status{margin:12px 0;color:#132447;font-weight:bold;font-size:14px}
+.ai-box{background:white;padding:22px;border-radius:10px;border:1px solid #e5e8ef}
+.ai-box h2{color:#132447;margin-bottom:10px}
+.ai-input{display:flex;gap:10px;margin-top:15px}
+.ai-input textarea{min-height:55px;resize:vertical}
+.ai-input button{align-self:stretch}
+.chat-answer{background:#f1f4fa;border-radius:8px;padding:15px;margin-top:15px;white-space:pre-wrap;line-height:1.6;font-size:14px}
+.small-note{font-size:12px;color:#777;margin-top:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.container{width:94%}.grid,.filters,.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.ai-input{flex-direction:column}.navbar h2{font-size:18px}}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>NextStep Engineer</h2>
+    <button onclick="history.back()">Back</button>
+</nav>
+
+<main class="container">
+    <div class="heading">
+        <h1>Entrepreneur Ideas</h1>
+        <p>Explore startup opportunities based on your engineering branch, interests and skills.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-panel="explore">Explore Ideas</button>
+        <button class="tab" data-panel="favourites">Saved Ideas</button>
+        <button class="tab" data-panel="myideas">My Ideas</button>
+        <button class="tab" data-panel="assistant">AI Startup Assistant</button>
+    </div>
+
+    <!-- EXPLORE -->
+    <section class="panel active" id="explore">
+        <div class="filters">
+            <div class="field">
+                <label>Engineering Branch</label>
+                <select id="branch">
+                    <option value="All">All Branches</option>
+                    <option>CSE</option><option>ISE</option>
+                    <option>ECE</option><option>EEE</option>
+                    <option>MECH</option><option>CIVIL</option>
+                    <option>AI &amp; DS</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Startup Domain</label>
+                <select id="domain">
+                    <option value="All">All Domains</option>
+                    <option>Technology</option><option>Education</option>
+                    <option>Healthcare</option><option>Agriculture</option>
+                    <option>Environment</option><option>Smart City</option>
+                    <option>E-Commerce</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Estimated Budget</label>
+                <select id="budget">
+                    <option value="All">All Budgets</option>
+                    <option>Below ₹10,000</option>
+                    <option>₹10,000–₹50,000</option>
+                    <option>₹50,000–₹1 lakh</option>
+                    <option>Above ₹1 lakh</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Difficulty</label>
+                <select id="difficulty">
+                    <option value="All">All Levels</option>
+                    <option>Easy</option><option>Medium</option><option>Hard</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Search Ideas</label>
+                <input id="search" placeholder="Search startup...">
+            </div>
+        </div>
+
+        <div class="results-head">
+            <h2>Startup Ideas</h2>
+            <p id="count">Loading...</p>
+        </div>
+        <div class="grid" id="ideasGrid">
+            <div class="empty">Loading ideas...</div>
+        </div>
+    </section>
+
+    <!-- FAVOURITES -->
+    <section class="panel" id="favourites">
+        <div class="results-head"><h2>Saved Ideas</h2></div>
+        <div class="grid" id="favouritesGrid">
+            <div class="empty">Loading favourites...</div>
+        </div>
+    </section>
+
+    <!-- MY IDEAS -->
+    <section class="panel" id="myideas">
+        <div class="results-head">
+            <h2>My Startup Ideas</h2>
+            <button class="btn primary" onclick="openAddModal()">+ Submit Idea</button>
+        </div>
+        <div id="myStatus" class="status"></div>
+        <div class="grid" id="myIdeasGrid">
+            <div class="empty">Loading your ideas...</div>
+        </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section class="panel" id="assistant">
+        <div class="ai-box">
+            <h2>NextStep AI – Startup Assistant</h2>
+            <p>Ask questions about startup planning, required skills, budgets, customers and business roadmaps.</p>
+
+            <div class="field" style="margin-top:15px">
+                <label>Select a Startup Idea (Optional)</label>
+                <select id="aiIdea">
+                    <option value="">General startup guidance</option>
+                </select>
+            </div>
+
+            <div class="ai-input">
+                <textarea id="aiQuestion" placeholder="Example: How can I start this business as an engineering student?"></textarea>
+                <button class="btn primary" onclick="askAI()">Ask AI</button>
+            </div>
+
+            <div id="aiStatus" class="status"></div>
+            <div id="aiAnswer" class="chat-answer" style="display:none"></div>
+            <p class="small-note">AI responses are educational suggestions. Verify costs, market information and applicable rules before making business decisions.</p>
+        </div>
+    </section>
+</main>
+
+<!-- IDEA DETAILS -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('detailModal')">×</button>
+        <h2 id="dTitle"></h2>
+        <div id="dTags"></div>
+        <div class="detail"><h3>Description</h3><p id="dDescription"></p></div>
+        <div class="detail"><h3>Problem</h3><p id="dProblem"></p></div>
+        <div class="detail"><h3>Solution</h3><p id="dSolution"></p></div>
+        <div class="detail"><h3>Target Users</h3><p id="dUsers"></p></div>
+        <div class="detail"><h3>Required Skills</h3><p id="dSkills"></p></div>
+        <div class="detail"><h3>Estimated Budget</h3><p id="dBudget"></p></div>
+        <div class="detail"><h3>Difficulty</h3><p id="dDifficulty"></p></div>
+        <div class="detail">
+            <h3>Startup Roadmap</h3>
+            <ol id="dRoadmap"></ol>
+        </div>
+        <button class="btn primary" id="detailAIButton">Ask AI about this idea</button>
+    </div>
+</div>
+
+<!-- ADD MY IDEA -->
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('addModal')">×</button>
+        <h2>Submit Your Startup Idea</h2>
+        <p class="small-note">Required fields are marked with an asterisk.</p>
+
+        <form id="myIdeaForm">
+            <div class="form-grid">
+                <div class="form-field full">
+                    <label>Startup Idea Title *</label>
+                    <input name="title" required maxlength="150">
+                </div>
+
+                <div class="form-field">
+                    <label>Startup Domain *</label>
+                    <select name="domain" required>
+                        <option value="">Select domain</option>
+                        <option>Technology</option><option>Education</option>
+                        <option>Healthcare</option><option>Agriculture</option>
+                        <option>Environment</option><option>Smart City</option>
+                        <option>E-Commerce</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Engineering Branch</label>
+                    <input name="branch" placeholder="Example: CSE, ECE">
+                </div>
+
+                <div class="form-field full">
+                    <label>Description *</label>
+                    <textarea name="description" required></textarea>
+                </div>
+
+                <div class="form-field full">
+                    <label>Problem *</label>
+                    <textarea name="problem" required></textarea>
+                </div>
+
+                <div class="form-field full">
+                    <label>Solution *</label>
+                    <textarea name="solution" required></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label>Target Users</label>
+                    <input name="users">
+                </div>
+
+                <div class="form-field">
+                    <label>Required Skills</label>
+                    <input name="skills">
+                </div>
+
+                <div class="form-field">
+                    <label>Estimated Budget</label>
+                    <select name="budget">
+                        <option>Below ₹10,000</option>
+                        <option>₹10,000–₹50,000</option>
+                        <option>₹50,000–₹1 lakh</option>
+                        <option>Above ₹1 lakh</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Difficulty</label>
+                    <select name="difficulty">
+                        <option>Easy</option><option>Medium</option><option>Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-field full">
+                    <label>Roadmap (one step per line)</label>
+                    <textarea name="roadmap" placeholder="Research the idea&#10;Build a prototype&#10;Test with users"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn primary">Submit Idea</button>
+                <button type="button" class="btn secondary" onclick="closeModal('addModal')">Cancel</button>
+            </div>
+        </form>
+        <div id="formStatus" class="status"></div>
+    </div>
+</div>
+
+<script>
+const API = "http://localhost:3001/api";
+
+let allIdeas = [];
+let favouriteIds = new Set();
+let selectedIdea = null;
+
+// Browser-specific demo identifier, not secure login authentication.
+let studentKey = localStorage.getItem("nextstepEntrepreneurStudentKey");
+
+if (!studentKey) {
+    studentKey = "student_" +
+        Math.random().toString(36).slice(2) +
+        Date.now().toString(36);
+    localStorage.setItem("nextstepEntrepreneurStudentKey", studentKey);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+
+function showStatus(id, message) {
+    document.getElementById(id).textContent = message;
+}
+
+async function api(url, options = {}) {
+    const response = await fetch(API + url, options);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(data.message || "Request failed.");
+    }
+    return data;
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(button.dataset.panel).classList.add("active");
+
+        if (button.dataset.panel === "favourites") loadFavourites();
+        if (button.dataset.panel === "myideas") loadMyIdeas();
+    });
+});
+
+async function loadFavouritesIds() {
+    const data = await api(
+        "/entrepreneur-favorites?studentKey=" + encodeURIComponent(studentKey)
+    );
+    favouriteIds = new Set(data.favorites.map(x => String(x.ideaId)));
+}
+
+async function loadIdeas() {
+    const params = new URLSearchParams({
+        branch: document.getElementById("branch").value,
+        domain: document.getElementById("domain").value,
+        budget: document.getElementById("budget").value,
+        difficulty: document.getElementById("difficulty").value,
+        search: document.getElementById("search").value.trim()
+    });
+
+    try {
+        const [data] = await Promise.all([
+            api("/entrepreneur-ideas?" + params.toString()),
+            loadFavouritesIds()
+        ]);
+
+        allIdeas = data.ideas;
+        document.getElementById("count").textContent =
+            "Showing " + data.total + " ideas";
+
+        renderCards(allIdeas, "ideasGrid");
+        updateAIOptions();
+
+    } catch (error) {
+        document.getElementById("ideasGrid").innerHTML =
+            `<div class="empty">${escapeHTML(error.message)} Make sure both servers are running.</div>`;
+    }
+}
+
+function renderCards(ideas, target) {
+    const container = document.getElementById(target);
+
+    if (!ideas.length) {
+        container.innerHTML = `<div class="empty">No ideas found.</div>`;
+        return;
+    }
+
+    container.innerHTML = ideas.map(idea => {
+        const id = String(idea._id);
+        const saved = favouriteIds.has(id);
+        const branches = Array.isArray(idea.branch)
+            ? idea.branch.join(", ") : idea.branch;
+
+        return `
+        <article class="card">
+            <h3>${escapeHTML(idea.title)}</h3>
+            <span class="tag">${escapeHTML(idea.domain)}</span>
+            <span class="tag">${escapeHTML(idea.difficulty || "Not specified")}</span>
+            <p>${escapeHTML(idea.description)}</p>
+            <p><b>Branch:</b> ${escapeHTML(branches)}</p>
+            <p><b>Budget:</b> ${escapeHTML(idea.budget)}</p>
+            <div class="card-actions">
+                <button class="btn primary" data-view="${id}">View Idea</button>
+                <button class="btn favourite" data-fav="${id}">
+                    ${saved ? "★ Saved" : "☆ Save"}
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+
+    container.querySelectorAll("[data-view]").forEach(button => {
+        button.addEventListener("click", () => {
+            const idea = ideas.find(x => String(x._id) === button.dataset.view);
+            if (idea) viewIdea(idea);
+        });
+    });
+
+    container.querySelectorAll("[data-fav]").forEach(button => {
+        button.addEventListener("click", () => toggleFavourite(button.dataset.fav));
+    });
+}
+
+async function toggleFavourite(id) {
+    try {
+        if (favouriteIds.has(id)) {
+            await api(
+                "/entrepreneur-favorites?studentKey=" +
+                encodeURIComponent(studentKey) + "&ideaId=" + encodeURIComponent(id),
+                { method: "DELETE" }
+            );
+            favouriteIds.delete(id);
+        } else {
+            await api("/entrepreneur-favorites", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({studentKey, ideaId:id})
+            });
+            favouriteIds.add(id);
+        }
+
+        renderCards(allIdeas, "ideasGrid");
+        if (document.getElementById("favourites").classList.contains("active")) {
+            loadFavourites();
+        }
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function loadFavourites() {
+    try {
+        await loadFavouritesIds();
+        const data = await api(
+            "/entrepreneur-favorites?studentKey=" + encodeURIComponent(studentKey)
+        );
+
+        const ids = data.favorites.map(x => String(x.ideaId));
+        const savedIdeas = allIdeas.filter(x => ids.includes(String(x._id)));
+
+        // Load saved ideas even if they are outside the current filters.
+        const missing = ids.filter(id => !allIdeas.some(x => String(x._id) === id));
+
+        for (const id of missing) {
+            const result = await api("/entrepreneur-ideas?search=");
+            const found = result.ideas.find(x => String(x._id) === id);
+            if (found) savedIdeas.push(found);
+        }
+
+        renderCards(savedIdeas, "favouritesGrid");
+    } catch (error) {
+        document.getElementById("favouritesGrid").innerHTML =
+            `<div class="empty">${escapeHTML(error.message)}</div>`;
+    }
+}
+
+function viewIdea(idea) {
+    selectedIdea = idea;
+
+    document.getElementById("dTitle").textContent = idea.title;
+    document.getElementById("dTags").innerHTML =
+        `<span class="tag">${escapeHTML(idea.domain)}</span>
+         <span class="tag">${escapeHTML(idea.difficulty)}</span>`;
+
+    document.getElementById("dDescription").textContent = idea.description || "";
+    document.getElementById("dProblem").textContent = idea.problem || "";
+    document.getElementById("dSolution").textContent = idea.solution || "";
+    document.getElementById("dUsers").textContent = idea.users || "Not specified";
+    document.getElementById("dSkills").textContent = idea.skills || "Not specified";
+    document.getElementById("dBudget").textContent = idea.budget || "Not specified";
+    document.getElementById("dDifficulty").textContent = idea.difficulty || "Not specified";
+
+    const roadmap = document.getElementById("dRoadmap");
+    roadmap.innerHTML = "";
+
+    (idea.roadmap || []).forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        roadmap.appendChild(li);
+    });
+
+    document.getElementById("detailAIButton").onclick = () => {
+        closeModal("detailModal");
+        document.querySelector('[data-panel="assistant"]').click();
+        document.getElementById("aiIdea").value = idea.title;
+        document.getElementById("aiQuestion").focus();
+    };
+
+    openModal("detailModal");
+}
+
+async function loadMyIdeas() {
+    try {
+        const data = await api(
+            "/my-entrepreneur-ideas?studentKey=" + encodeURIComponent(studentKey)
+        );
+
+        const container = document.getElementById("myIdeasGrid");
+
+        if (!data.ideas.length) {
+            container.innerHTML = `<div class="empty">You haven't submitted any ideas yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = data.ideas.map(idea => `
+            <article class="card">
+                <h3>${escapeHTML(idea.title)}</h3>
+                <span class="tag">${escapeHTML(idea.domain)}</span>
+                <p>${escapeHTML(idea.description)}</p>
+                <p><b>Budget:</b> ${escapeHTML(idea.budget)}</p>
+                <div class="card-actions">
+                    <button class="btn danger" data-delete="${idea._id}">Delete</button>
+                </div>
+            </article>
+        `).join("");
+
+        container.querySelectorAll("[data-delete]").forEach(button => {
+            button.addEventListener("click", () => deleteMyIdea(button.dataset.delete));
+        });
+    } catch (error) {
+        document.getElementById("myIdeasGrid").innerHTML =
+            `<div class="empty">${escapeHTML(error.message)}</div>`;
+    }
+}
+
+function openAddModal() {
+    document.getElementById("myIdeaForm").reset();
+    showStatus("formStatus", "");
+    openModal("addModal");
+}
+
+document.getElementById("myIdeaForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const form = new FormData(event.target);
+    const roadmapText = form.get("roadmap") || "";
+
+    const payload = {
+        studentKey,
+        title: form.get("title"),
+        domain: form.get("domain"),
+        branch: form.get("branch"),
+        description: form.get("description"),
+        problem: form.get("problem"),
+        solution: form.get("solution"),
+        users: form.get("users"),
+        skills: form.get("skills"),
+        budget: form.get("budget"),
+        difficulty: form.get("difficulty"),
+        roadmap: roadmapText.split("\n").map(x => x.trim()).filter(Boolean)
+    };
+
+    try {
+        const data = await api("/my-entrepreneur-ideas", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(payload)
+        });
+
+        showStatus("formStatus", data.message);
+        event.target.reset();
+        closeModal("addModal");
+        await loadMyIdeas();
+        showStatus("myStatus", "Your idea was submitted successfully.");
+    } catch (error) {
+        showStatus("formStatus", error.message);
+    }
+});
+
+async function deleteMyIdea(id) {
+    if (!confirm("Delete your submitted idea?")) return;
+
+    try {
+        const data = await api(
+            "/my-entrepreneur-ideas/" + encodeURIComponent(id) +
+            "?studentKey=" + encodeURIComponent(studentKey),
+            {method:"DELETE"}
+        );
+        showStatus("myStatus", data.message);
+        loadMyIdeas();
+    } catch (error) {
+        showStatus("myStatus", error.message);
+    }
+}
+
+function updateAIOptions() {
+    const select = document.getElementById("aiIdea");
+    const current = select.value;
+
+    select.innerHTML = '<option value="">General startup guidance</option>';
+
+    allIdeas.forEach(idea => {
+        const option = document.createElement("option");
+        option.value = idea.title;
+        option.textContent = idea.title;
+        select.appendChild(option);
+    });
+
+    if ([...select.options].some(x => x.value === current)) {
+        select.value = current;
+    }
+}
+
+async function askAI() {
+    const question = document.getElementById("aiQuestion").value.trim();
+    const ideaTitle = document.getElementById("aiIdea").value;
+    const answer = document.getElementById("aiAnswer");
+
+    if (!question) {
+        showStatus("aiStatus", "Please enter your question.");
+        return;
+    }
+
+    showStatus("aiStatus", "NextStep AI is preparing your answer...");
+    answer.style.display = "none";
+
+    try {
+        const data = await api("/entrepreneur-ai", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({question, ideaTitle})
+        });
+
+        answer.textContent = data.reply;
+        answer.style.display = "block";
+        showStatus("aiStatus", "Answer received.");
+    } catch (error) {
+        showStatus("aiStatus",
+            error.message + " Check that Ollama is running with llama3.2 installed.");
+    }
+}
+
+// Filters
+["branch","domain","budget","difficulty"].forEach(id => {
+    document.getElementById(id).addEventListener("change", loadIdeas);
+});
+
+let searchTimer;
+document.getElementById("search").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadIdeas, 250);
+});
+
+// Close popups by clicking outside or pressing Escape
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) modal.classList.remove("show");
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".modal").forEach(x => x.classList.remove("show"));
+    }
+});
+
+// Initial loading
+loadIdeas();
+</script>
+</body>
+</html>

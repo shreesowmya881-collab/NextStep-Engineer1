@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE Preparation | NextStep Engineer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --navy: #132447;
+    --blue: #2457a7;
+    --light: #f3f6fc;
+    --white: #ffffff;
+    --text: #25334d;
+    --muted: #68758b;
+    --border: #e0e6f0;
+    --green: #18865b;
+}
+
+body {
+    background: var(--light);
+    color: var(--text);
+}
+
+.navbar {
+    height: 68px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-buttons button {
+    border: 1px solid rgba(255,255,255,.5);
+    background: transparent;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav-buttons button:hover {
+    background: white;
+    color: var(--navy);
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hero {
+    margin-top: 28px;
+    padding: 42px;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(120deg, #132447, #2862b6);
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 700px;
+    color: #e4ecff;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    background: var(--blue);
+    color: white;
+}
+
+.btn:hover {
+    opacity: .9;
+}
+
+.btn-white {
+    background: white;
+    color: var(--navy);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+section {
+    margin: 35px 0;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 21px;
+    box-shadow: 0 3px 12px rgba(20,40,80,.04);
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card .btn {
+    margin-top: 3px;
+}
+
+.icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+select, input[type="text"] {
+    padding: 11px;
+    border: 1px solid #cbd4e2;
+    border-radius: 7px;
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    color: var(--text);
+    margin: 8px 0 15px;
+}
+
+.subject-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.subject-item {
+    padding: 13px;
+    background: #f3f6fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.subject-item input {
+    accent-color: var(--blue);
+}
+
+.subject-item label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e7ebf3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--green);
+    transition: width .3s;
+}
+
+.plan-row {
+    display: flex;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.week {
+    min-width: 82px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.resource-link {
+    color: var(--blue);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resource-link:hover {
+    text-decoration: underline;
+}
+
+.question {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question p {
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.option {
+    display: block;
+    margin: 9px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.option input {
+    margin-right: 8px;
+    accent-color: var(--blue);
+}
+
+.result {
+    background: #edf7f2;
+    border: 1px solid #c8e7d7;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    line-height: 1.6;
+    display: none;
+}
+
+.formula {
+    background: #f5f7fc;
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 13px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.small-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 45px;
+    font-size: 14px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.55);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 720px;
+    margin: 45px auto;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.close-btn {
+    background: #f0f2f7;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.material-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+}
+
+.material-item h4 {
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+.material-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.empty-message {
+    color: var(--muted);
+    padding: 18px;
+    background: #f5f7fc;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        padding: 0 4%;
+        height: auto;
+        min-height: 65px;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-buttons button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .week {
+        min-width: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">NextStep Engineer</div>
+    <div class="nav-buttons">
+        <button onclick="goDashboard()">Dashboard</button>
+        <button onclick="goRoadmap()">Career Roadmap</button>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="hero">
+        <h1>GATE Preparation</h1>
+        <p>
+            Prepare for the Graduate Aptitude Test in Engineering with
+            branch-wise subjects, learning resources, practice questions,
+            formulas and a simple study progress tracker.
+        </p>
+        <div class="hero-actions">
+            <button class="btn btn-white" onclick="scrollToPlan()">View Study Plan</button>
+            <button class="btn btn-white" onclick="openMaterials()">Study Materials</button>
+        </div>
+    </div>
+
+    <section>
+        <div class="section-heading">
+            <h2>GATE Preparation Dashboard</h2>
+            <p>Choose a section and start preparing step by step.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Study Materials</h3>
+                <p>View PDF materials already uploaded to your project.</p>
+                <button class="btn" onclick="openMaterials()">Open Materials</button>
+            </div>
+
+            <div class="card">
+                <div class="icon">📝</div>
+                <h3>Practice Test</h3>
+                <p>Attempt sample multiple-choice questions and calculate your score.</p>
+                <button class="btn" onclick="document.getElementById('mockTest').scrollIntoView({behavior:'smooth'})">Start Test</button>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎥</div>
+                <h3>Video Learning</h3>
+                <p>Find learning videos and courses from NPTEL.</p>
+                <button class="btn" onclick="document.getElementById('videos').scrollIntoView({behavior:'smooth'})">Explore Videos</button>
+            </div>
+
+            <div class="card">
+                <div class="icon">📐</div>
+                <h3>Formula Bank</h3>
+                <p>Revise useful basic engineering and mathematics formulas.</p>
+                <button class="btn" onclick="document.getElementById('formulas').scrollIntoView({behavior:'smooth'})">View Formulas</button>
+            </div>
+
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Progress Tracker</h3>
+                <p>Mark completed topics and track your preparation progress.</p>
+                <button class="btn" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})">Track Progress</button>
+            </div>
+
+            <div class="card">
+                <div class="icon">📄</div>
+                <h3>Previous Year Papers</h3>
+                <p>Visit the official GATE website for question papers and exam information.</p>
+                <button class="btn" onclick="openGatePortal()">Open GATE Portal</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="branchSection">
+        <div class="section-heading">
+            <h2>Branch-wise Subjects</h2>
+            <p>Select your engineering branch to view a sample list of important preparation subjects. Refer to the official syllabus for the complete topic list.</p>
+        </div>
+
+        <div class="card">
+            <label for="branchSelect"><strong>Select your branch</strong></label>
+            <select id="branchSelect" onchange="showSubjects()">
+                <option value="">-- Select Branch --</option>
+                <option value="CSE">Computer Science (CSE)</option>
+                <option value="ISE">Information Science (ISE)</option>
+                <option value="ECE">Electronics and Communication (ECE)</option>
+                <option value="EEE">Electrical and Electronics (EEE)</option>
+                <option value="ME">Mechanical Engineering (ME)</option>
+                <option value="CE">Civil Engineering (CE)</option>
+                <option value="CHEM">Chemical Engineering</option>
+                <option value="IN">Instrumentation Engineering</option>
+                <option value="BT">Biotechnology</option>
+                <option value="AE">Aerospace Engineering</option>
+                <option value="AG">Agricultural Engineering</option>
+                <option value="MT">Metallurgical Engineering</option>
+                <option value="PE">Petroleum Engineering</option>
+                <option value="PI">Production and Industrial Engineering</option>
+                <option value="TF">Textile Engineering</option>
+                <option value="BM">Biomedical Engineering</option>
+                <option value="ES">Environmental Science and Engineering</option>
+            </select>
+
+            <div id="subjectsDisplay">
+                <p class="small-note">Your branch subjects will appear here after you select a branch.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <div class="section-heading">
+            <h2>Video Learning</h2>
+            <p>Find branch-related lectures and courses through NPTEL. These links open external learning resources.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon">💻</div>
+                <h3>Computer Science</h3>
+                <p>Programming, data structures, algorithms, databases and computer networks.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔌</div>
+                <h3>Electronics and Communication</h3>
+                <p>Digital circuits, signals, communication systems and electronic devices.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Electrical Engineering</h3>
+                <p>Electrical machines, power systems, control systems and circuits.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚙️</div>
+                <h3>Mechanical Engineering</h3>
+                <p>Thermodynamics, manufacturing, mechanics and machine design.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🏗️</div>
+                <h3>Civil Engineering</h3>
+                <p>Structural engineering, geotechnical engineering, surveying and fluids.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧪</div>
+                <h3>Other Engineering Branches</h3>
+                <p>Search for courses in chemical, biotechnology, instrumentation and other disciplines.</p>
+                <a class="resource-link" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">Explore NPTEL Courses ↗</a>
+            </div>
+        </div>
+
+        <p class="small-note" style="margin-top:12px;">
+            Note: NPTEL is an external course platform. Select your subject on its website to find available lectures. Course availability may change.
+        </p>
+    </section>
+
+    <section id="mockTest">
+        <div class="section-heading">
+            <h2>Sample GATE Practice Test</h2>
+            <p>Answer these sample questions and click Submit to see your score and explanations. These are practice questions, not official previous-year questions.</p>
+        </div>
+
+        <div class="card">
+            <form id="quizForm">
+                <div class="question">
+                    <p>1. What is the time complexity of binary search in a sorted array?</p>
+                    <label class="option"><input type="radio" name="q1" value="a"> O(n)</label>
+                    <label class="option"><input type="radio" name="q1" value="b"> O(log n)</label>
+                    <label class="option"><input type="radio" name="q1" value="c"> O(n²)</label>
+                    <label class="option"><input type="radio" name="q1" value="d"> O(1)</label>
+                </div>
+
+                <div class="question">
+                    <p>2. Which data structure follows the LIFO principle?</p>
+                    <label class="option"><input type="radio" name="q2" value="a"> Queue</label>
+                    <label class="option"><input type="radio" name="q2" value="b"> Array</label>
+                    <label class="option"><input type="radio" name="q2" value="c"> Stack</label>
+                    <label class="option"><input type="radio" name="q2" value="d"> Linked List</label>
+                </div>
+
+                <div class="question">
+                    <p>3. What is the derivative of x² with respect to x?</p>
+                    <label class="option"><input type="radio" name="q3" value="a"> x</label>
+                    <label class="option"><input type="radio" name="q3" value="b"> 2x</label>
+                    <label class="option"><input type="radio" name="q3" value="c"> x³</label>
+                    <label class="option"><input type="radio" name="q3" value="d"> 2</label>
+                </div>
+
+                <div class="question">
+                    <p>4. Which logic gate gives output 1 only when all inputs are 1?</p>
+                    <label class="option"><input type="radio" name="q4" value="a"> OR</label>
+                    <label class="option"><input type="radio" name="q4" value="b"> NOT</label>
+                    <label class="option"><input type="radio" name="q4" value="c"> XOR</label>
+                    <label class="option"><input type="radio" name="q4" value="d"> AND</label>
+                </div>
+
+                <div class="question">
+                    <p>5. What is the SI unit of electrical resistance?</p>
+                    <label class="option"><input type="radio" name="q5" value="a"> Volt</label>
+                    <label class="option"><input type="radio" name="q5" value="b"> Ampere</label>
+                    <label class="option"><input type="radio" name="q5" value="c"> Ohm</label>
+                    <label class="option"><input type="radio" name="q5" value="d"> Watt</label>
+                </div>
+
+                <button type="button" class="btn" onclick="submitQuiz()">Submit Test</button>
+                <button type="reset" class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+            </form>
+
+            <div class="result" id="quizResult" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section id="formulas">
+        <div class="section-heading">
+            <h2>Formula Bank</h2>
+            <p>Quick revision of some basic mathematics and engineering formulas.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Engineering Mathematics</h3>
+                <div class="formula">Derivative: d(xⁿ)/dx = nxⁿ⁻¹</div>
+                <div class="formula">Integration: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C, for n ≠ -1</div>
+                <div class="formula">Pythagoras: a² + b² = c²</div>
+            </div>
+
+            <div class="card">
+                <h3>Electrical Basics</h3>
+                <div class="formula">Ohm's Law: V = IR</div>
+                <div class="formula">Power: P = VI</div>
+                <div class="formula">Resistance in series: R = R₁ + R₂ + ...</div>
+            </div>
+
+            <div class="card">
+                <h3>Computer Science</h3>
+                <div class="formula">Binary Search: O(log n)</div>
+                <div class="formula">Linear Search: O(n)</div>
+                <div class="formula">Full binary tree maximum nodes at level L: 2ᴸ (root at level 0)</div>
+            </div>
+
+            <div class="card">
+                <h3>Mechanical Basics</h3>
+                <div class="formula">Force: F = ma</div>
+                <div class="formula">Work: W = F × displacement (constant force in direction of motion)</div>
+                <div class="formula">Pressure: P = F/A</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Concept Learning</h2>
+            <p>Build your fundamentals before attempting advanced questions.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Engineering Mathematics</h3>
+                <p>Study linear algebra, calculus, probability, statistics and differential equations according to your paper syllabus.</p>
+            </div>
+
+            <div class="card">
+                <h3>General Aptitude</h3>
+                <p>Practice verbal ability, numerical ability, reasoning and basic quantitative aptitude.</p>
+            </div>
+
+            <div class="card">
+                <h3>Core Engineering Subjects</h3>
+                <p>Understand the fundamentals of your selected GATE paper and solve topic-wise questions.</p>
+            </div>
+
+            <div class="card">
+                <h3>Revision and Practice</h3>
+                <p>Revise important concepts regularly and practise timed mock tests to improve exam readiness.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="studyPlan">
+        <div class="section-heading">
+            <h2>Weekly Study Plan</h2>
+            <p>A sample seven-week plan. Adjust it according to your preparation level and exam schedule.</p>
+        </div>
+
+        <div class="card">
+            <div class="plan-row">
+                <div class="week">Week 1</div>
+                <div>Understand the exam pattern and revise basic engineering mathematics.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 2</div>
+                <div>Start the first major subject from your selected branch.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 3</div>
+                <div>Continue core subjects and solve topic-wise practice questions.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 4</div>
+                <div>Study the next core subjects and revise previous topics.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 5</div>
+                <div>Practise previous-year questions and identify difficult topics.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 6</div>
+                <div>Attempt mock tests and revise important formulas.</div>
+            </div>
+            <div class="plan-row">
+                <div class="week">Week 7</div>
+                <div>Revise all completed subjects and analyse your mock-test performance.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="progress">
+        <div class="section-heading">
+            <h2>My Preparation Progress</h2>
+            <p>Tick the topics you have completed. Your progress is saved in this browser using localStorage.</p>
+        </div>
+
+        <div class="card">
+            <h3>Preparation Checklist</h3>
+            <div id="progressTasks"></div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="progressText" class="small-note">0% completed</p>
+            <button class="btn btn-outline" onclick="resetProgress()">Reset Progress</button>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Useful Learning Resources</h2>
+            <p>Explore external platforms for additional preparation support.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>NPTEL</h3>
+                <p>Online courses and lectures from participating institutions.</p>
+                <a class="resource-link" href="https://nptel.ac.in/" target="_blank" rel="noopener">Visit NPTEL ↗</a>
+            </div>
+
+            <div class="card">
+                <h3>SWAYAM</h3>
+                <p>Online courses across engineering and other subjects.</p>
+                <a class="resource-link" href="https://swayam.gov.in/" target="_blank" rel="noopener">Visit SWAYAM ↗</a>
+            </div>
+
+            <div class="card">
+                <h3>Official GATE Portal</h3>
+                <p>Check the current GATE exam website for official syllabus, dates, papers and notifications.</p>
+                <a class="resource-link" href="https://gate2026.iitg.ac.in/" target="_blank" rel="noopener">Open GATE 2026 Portal ↗</a>
+                <p class="small-note" style="margin-top:9px;">This is the 2026 portal. Check the relevant official GATE website for the exam year you are preparing for.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 NextStep Engineer | GATE Preparation Module</p>
+</footer>
+
+<!-- Study Materials Modal -->
+<div class="modal" id="materialsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>GATE Study Materials</h2>
+            <button class="close-btn" onclick="closeMaterials()">×</button>
+        </div>
+        <div id="materialsList">
+            <p class="empty-message">Loading study materials...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+/* Navigation */
+function goDashboard() {
+    window.location.href = "dashboard.html";
+}
+
+function goRoadmap() {
+    window.location.href = "Roadmap.html";
+}
+
+function scrollToPlan() {
+    document.getElementById("studyPlan").scrollIntoView({ behavior: "smooth" });
+}
+
+function openGatePortal() {
+    window.open("https://gate2026.iitg.ac.in/", "_blank", "noopener,noreferrer");
+}
+
+/* Branch-wise subjects
+   These are topic suggestions, not a replacement for the official syllabus. */
+const branchSubjects = {
+    CSE: [
+        "Engineering Mathematics",
+        "Digital Logic",
+        "Computer Organization",
+        "Programming and Data Structures",
+        "Algorithms",
+        "Theory of Computation",
+        "Compiler Design",
+        "Operating Systems",
+        "Databases",
+        "Computer Networks"
+    ],
+    ISE: [
+        "Engineering Mathematics",
+        "Programming and Data Structures",
+        "Algorithms",
+        "Digital Logic",
+        "Computer Organization",
+        "Operating Systems",
+        "Databases",
+        "Computer Networks",
+        "Theory of Computation",
+        "Compiler Design"
+    ],
+    ECE: [
+        "Engineering Mathematics",
+        "Networks",
+        "Signals and Systems",
+        "Electronic Devices",
+        "Analog Circuits",
+        "Digital Circuits",
+        "Control Systems",
+        "Communications",
+        "Electromagnetics"
+    ],
+    EEE: [
+        "Engineering Mathematics",
+        "Electric Circuits",
+        "Electromagnetic Fields",
+        "Electrical Machines",
+        "Power Systems",
+        "Control Systems",
+        "Power Electronics",
+        "Analog and Digital Electronics",
+        "Measurements"
+    ],
+    ME: [
+        "Engineering Mathematics",
+        "Engineering Mechanics",
+        "Mechanics of Materials",
+        "Theory of Machines",
+        "Machine Design",
+        "Fluid Mechanics",
+        "Thermodynamics",
+        "Heat Transfer",
+        "Manufacturing Engineering"
+    ],
+    CE: [
+        "Engineering Mathematics",
+        "Structural Engineering",
+        "Geotechnical Engineering",
+        "Environmental Engineering",
+        "Transportation Engineering",
+        "Water Resources Engineering",
+        "Surveying",
+        "Building Materials",
+        "Fluid Mechanics"
+    ],
+    CHEM: [
+        "Engineering Mathematics",
+        "Process Calculations",
+        "Fluid Mechanics",
+        "Heat Transfer",
+        "Mass Transfer",
+        "Chemical Reaction Engineering",
+        "Thermodynamics",
+        "Plant Design",
+        "Process Control"
+    ],
+    IN: [
+        "Engineering Mathematics",
+        "Electrical Circuits",
+        "Signals and Systems",
+        "Control Systems",
+        "Sensors and Industrial Instrumentation",
+        "Analog Electronics",
+        "Digital Electronics",
+        "Measurements"
+    ],
+    BT: [
+        "Engineering Mathematics",
+        "Biochemistry",
+        "Microbiology",
+        "Genetics",
+        "Molecular Biology",
+        "Cell Biology",
+        "Bioprocess Engineering",
+        "Recombinant DNA Technology"
+    ],
+    AE: [
+        "Engineering Mathematics",
+        "Aerodynamics",
+        "Structures",
+        "Flight Mechanics",
+        "Propulsion",
+        "Space Dynamics",
+        "Aircraft Performance"
+    ],
+    AG: [
+        "Engineering Mathematics",
+        "Farm Machinery",
+        "Soil and Water Conservation",
+        "Irrigation and Drainage",
+        "Agricultural Processing",
+        "Farm Power",
+        "Renewable Energy"
+    ],
+    MT: [
+        "Engineering Mathematics",
+        "Metallurgical Thermodynamics",
+        "Extractive Metallurgy",
+        "Physical Metallurgy",
+        "Mechanical Metallurgy",
+        "Manufacturing Processes",
+        "Materials Science"
+    ],
+    PE: [
+        "Engineering Mathematics",
+        "Petroleum Exploration",
+        "Drilling Engineering",
+        "Reservoir Engineering",
+        "Production Engineering",
+        "Well Testing",
+        "Petroleum Geology"
+    ],
+    PI: [
+        "Engineering Mathematics",
+        "Manufacturing Processes",
+        "Operations Research",
+        "Work System Design",
+        "Quality Engineering",
+        "Industrial Engineering",
+        "Production Planning"
+    ],
+    TF: [
+        "Engineering Mathematics",
+        "Textile Fibres",
+        "Yarn Manufacture",
+        "Fabric Manufacture",
+        "Textile Testing",
+        "Chemical Processing",
+        "Textile Structures"
+    ],
+    BM: [
+        "Engineering Mathematics",
+        "Human Anatomy and Physiology",
+        "Biomedical Signals",
+        "Medical Imaging",
+        "Biomaterials",
+        "Biomechanics",
+        "Biomedical Instrumentation"
+    ],
+    ES: [
+        "Mathematics and Basic Sciences",
+        "Environmental Chemistry",
+        "Environmental Microbiology",
+        "Water and Wastewater Treatment",
+        "Air and Noise Pollution",
+        "Solid and Hazardous Waste",
+        "Environmental Management"
+    ]
+};
+
+function showSubjects() {
+    const branch = document.getElementById("branchSelect").value;
+    const display = document.getElementById("subjectsDisplay");
+    display.replaceChildren();
+
+    if (!branch) {
+        const message = document.createElement("p");
+        message.className = "small-note";
+        message.textContent = "Your branch subjects will appear here after you select a branch.";
+        display.appendChild(message);
+        return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Important Subjects";
+    heading.style.marginTop = "12px";
+    display.appendChild(heading);
+
+    const list = document.createElement("div");
+    list.className = "subject-list";
+
+    branchSubjects[branch].forEach(subject => {
+        const item = document.createElement("div");
+        item.className = "subject-item";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = "subject-" + branch + "-" + subject.replace(/[^a-z0-9]/gi, "-");
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = subject;
+
+        item.append(checkbox, label);
+        list.appendChild(item);
+    });
+
+    display.appendChild(list);
+
+    const note = document.createElement("p");
+    note.className = "small-note";
+    note.style.marginTop = "12px";
+    note.textContent = "Note: ISE students commonly prepare using the GATE Computer Science and Information Technology (CS) paper. Always confirm the paper and syllabus applicable to your degree and exam year.";
+    display.appendChild(note);
+}
+
+/* Sample mock test */
+const correctAnswers = {
+    q1: "b",
+    q2: "c",
+    q3: "b",
+    q4: "d",
+    q5: "c"
+};
+
+const explanations = [
+    "Binary search halves the search space at every step, so its time complexity is O(log n).",
+    "A stack follows Last In, First Out (LIFO).",
+    "Using the power rule, the derivative of x² is 2x.",
+    "An AND gate gives output 1 only when all its inputs are 1.",
+    "The SI unit of electrical resistance is the ohm (Ω)."
+];
+
+function submitQuiz() {
+    let score = 0;
+    let answered = 0;
+
+    Object.keys(correctAnswers).forEach(question => {
+        const selected = document.querySelector('input[name="' + question + '"]:checked');
+        if (selected) {
+            answered++;
+            if (selected.value === correctAnswers[question]) {
+                score++;
+            }
+        }
+    });
+
+    const result = document.getElementById("quizResult");
+    result.replaceChildren();
+    result.style.display = "block";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Your Score: " + score + " / 5";
+    result.appendChild(heading);
+
+    const summary = document.createElement("p");
+    summary.textContent = "Questions answered: " + answered + " / 5";
+    result.appendChild(summary);
+
+    explanations.forEach((explanation, index) => {
+        const line = document.createElement("p");
+        line.style.marginTop = "8px";
+        line.textContent = (index + 1) + ". " + explanation;
+        result.appendChild(line);
+    });
+
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetQuiz() {
+    const result = document.getElementById("quizResult");
+    result.style.display = "none";
+    result.replaceChildren();
+}
+
+/* Progress tracker - saved only in this browser */
+const progressItems = [
+    "Understand the GATE exam pattern",
+    "Complete Engineering Mathematics basics",
+    "Study General Aptitude",
+    "Complete first core subject",
+    "Complete second core subject",
+    "Practise topic-wise questions",
+    "Revise important formulas",
+    "Practise previous-year questions",
+    "Attempt a mock test",
+    "Revise difficult topics"
+];
+
+const STORAGE_KEY = "nextstepGateProgress";
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function saveProgress(progress) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+        alert("Your browser could not save progress. Check your browser storage settings.");
+    }
+}
+
+function renderProgress() {
+    const container = document.getElementById("progressTasks");
+    const progress = getProgress();
+    container.replaceChildren();
+
+    progressItems.forEach((task, index) => {
+        const row = document.createElement("div");
+        row.className = "subject-item";
+        row.style.margin = "9px 0";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = "progress-" + index;
+        checkbox.checked = progress[index] === true;
+
+        checkbox.addEventListener("change", () => {
+            const updated = getProgress();
+            updated[index] = checkbox.checked;
+            saveProgress(updated);
+            updateProgressDisplay();
+        });
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = task;
+
+        row.append(checkbox, label);
+        container.appendChild(row);
+    });
+
+    updateProgressDisplay();
+}
+
+function updateProgressDisplay() {
+    const progress = getProgress();
+    const completed = progressItems.filter((task, index) => progress[index] === true).length;
+    const percentage = Math.round((completed / progressItems.length) * 100);
+
+    document.getElementById("progressFill").style.width = percentage + "%";
+    document.getElementById("progressText").textContent =
+        completed + " of " + progressItems.length + " topics completed (" + percentage + "%)";
+}
+
+function resetProgress() {
+    if (confirm("Are you sure you want to reset your preparation progress?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderProgress();
+    }
+}
+
+/* Study Materials - uses your existing backend routes */
+async function openMaterials() {
+    const modal = document.getElementById("materialsModal");
+    const list = document.getElementById("materialsList");
+
+    modal.style.display = "block";
+    list.replaceChildren();
+
+    const loading = document.createElement("p");
+    loading.className = "empty-message";
+    loading.textContent = "Loading study materials...";
+    list.appendChild(loading);
+
+    try {
+        const response = await fetch("/api/gate-materials");
+
+        if (!response.ok) {
+            throw new Error("Unable to load materials. Server response: " + response.status);
+        }
+
+        const materials = await response.json();
+
+        const studyMaterials = Array.isArray(materials)
+            ? materials.filter(item => item.type === "study-material")
+            : [];
+
+        list.replaceChildren();
+
+        if (studyMaterials.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty-message";
+            empty.textContent = "No study materials are currently available. You can use the external learning resources on this page. No new database data is required for the other features.";
+            list.appendChild(empty);
+            return;
+        }
+
+        studyMaterials.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "material-item";
+
+            const title = document.createElement("h4");
+            title.textContent = item.title || "GATE Study Material";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Branch: " + (item.branch || "All") +
+                " | Subject: " + (item.subject || "General") +
+                (item.year ? " | Year: " + item.year : "");
+
+            card.append(title, details);
+
+            const openButton = document.createElement("button");
+            openButton.className = "btn";
+            openButton.textContent = "Open PDF";
+
+            openButton.addEventListener("click", () => {
+                if (!item.fileId) {
+                    alert("The file ID is missing for this material.");
+                    return;
+                }
+
+                const fileUrl = "/api/gate-file/" + encodeURIComponent(item.fileId);
+                window.open(fileUrl, "_blank", "noopener,noreferrer");
+            });
+
+            card.appendChild(openButton);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.replaceChildren();
+
+        const message = document.createElement("p");
+        message.className = "empty-message";
+        message.textContent = "Could not load study materials. Make sure your Node.js server is running and open this page through http://localhost:3000/gate.html. Details: " + error.message;
+        list.appendChild(message);
+    }
+}
+
+function closeMaterials() {
+    document.getElementById("materialsModal").style.display = "none";
+}
+
+document.getElementById("materialsModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeMaterials();
+    }
+});
+
+/* Start the progress tracker */
+renderProgress();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higher Studies | NextStep Engineer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5ff;
+    color: #202b45;
+}
+
+header {
+    background: linear-gradient(120deg, #14264d, #5144a5);
+    color: white;
+    padding: 22px 7%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    background: #ffffff25;
+    padding: 10px 17px;
+    border-radius: 8px;
+}
+
+.hero {
+    padding: 45px 7% 35px;
+    background: linear-gradient(120deg, #e7eaff, #f8eaff);
+}
+
+.hero h1 {
+    font-size: 34px;
+    color: #172b59;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 750px;
+    color: #52617d;
+}
+
+.container {
+    padding: 30px 7%;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #182b55;
+    font-size: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #25345b12;
+    border: 1px solid #e7eaff;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px #25345b20;
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    color: #263c79;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64718a;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #5144b5;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #30277e;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+select, input, textarea {
+    padding: 12px;
+    border: 1px solid #d7dcef;
+    border-radius: 8px;
+    width: 100%;
+    outline: none;
+    background: white;
+}
+
+.filters select {
+    width: auto;
+    min-width: 180px;
+}
+
+.resource {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 5px solid #6255c8;
+}
+
+.resource h3 {
+    margin-bottom: 8px;
+    color: #293d79;
+}
+
+.resource p {
+    color: #64718a;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.ai-box {
+    background: linear-gradient(120deg, #192d59, #5946b8);
+    color: white;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.ai-box h2 {
+    margin-bottom: 12px;
+}
+
+.ai-box p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.ai-box textarea {
+    min-height: 100px;
+    resize: vertical;
+    color: #202b45;
+}
+
+.ai-box button {
+    background: #ffcc66;
+    color: #222;
+    font-weight: bold;
+}
+
+#aiReply {
+    margin-top: 18px;
+    background: #ffffff18;
+    padding: 15px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #78839a;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+    .filters select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">🎓 NextStep Engineer</div>
+        <a href="dashboard.html" class="back">← Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Explore Your Higher Studies Journey 🚀</h1>
+    <p>
+        Discover postgraduate courses, entrance examinations,
+        scholarships and universities in India and abroad.
+        Plan your next academic step with NextStep Engineer.
+    </p>
+</section>
+
+<section class="container">
+    <h2 class="section-title">🌍 Explore Higher Studies</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🇮🇳</div>
+            <h3>Studies in India</h3>
+            <p>Explore M.Tech, MBA, ME, MS and PhD opportunities
+            at Indian universities and institutions.</p>
+            <a href="#india" class="btn">Explore India</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌎</div>
+            <h3>Studies Abroad</h3>
+            <p>Explore international postgraduate opportunities,
+            universities and admission requirements.</p>
+            <a href="#abroad" class="btn">Explore Abroad</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Entrance Exams</h3>
+            <p>Understand GATE, GRE, GMAT, IELTS and TOEFL
+            examination requirements.</p>
+            <a href="#exams" class="btn">View Exams</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">💰</div>
+            <h3>Scholarships</h3>
+            <p>Explore scholarship and funding information
+            for eligible higher education applicants.</p>
+            <a href="#scholarships" class="btn">Explore Funding</a>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="india">
+    <h2 class="section-title">🇮🇳 Higher Studies in India</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🏛️</div>
+            <h3>M.Tech / M.E.</h3>
+            <p>Postgraduate engineering programmes in
+            different specialisations.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://gate2026.iisc.ac.in/">GATE Website</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">💼</div>
+            <h3>MBA</h3>
+            <p>Management education, business administration
+            and leadership programmes.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://iimcat.ac.in/">CAT Website</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔬</div>
+            <h3>PhD / Research</h3>
+            <p>Explore research degrees and doctoral
+            programmes in engineering and science.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.education.gov.in/">Education Portal</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>University Search</h3>
+            <p>Explore recognised Indian universities and
+            higher education information.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.ugc.gov.in/">UGC Website</a>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="abroad">
+    <h2 class="section-title">🌎 Higher Studies Abroad</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🇺🇸</div>
+            <h3>United States</h3>
+            <p>Explore MS, MBA and research programmes.
+            Check each university's admission requirements.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://educationusa.state.gov/">Official Guide</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🇬🇧</div>
+            <h3>United Kingdom</h3>
+            <p>Explore postgraduate programmes and
+            international student guidance.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.study-uk.britishcouncil.org/">Study UK</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🇨🇦</div>
+            <h3>Canada</h3>
+            <p>Find information about Canadian universities
+            and study permit requirements.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.educanada.ca/">EduCanada</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🇩🇪</div>
+            <h3>Germany</h3>
+            <p>Explore German universities, courses
+            and international student information.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.daad.de/en/">DAAD Website</a>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="exams">
+    <h2 class="section-title">📝 Important Entrance Exams</h2>
+
+    <div id="examList"></div>
+</section>
+
+<section class="container" id="scholarships">
+    <h2 class="section-title">💰 Scholarships & Funding</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🇮🇳</div>
+            <h3>National Scholarship Portal</h3>
+            <p>Check government scholarship schemes,
+            eligibility and application information.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://scholarships.gov.in/">Visit Portal</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Commonwealth Scholarships</h3>
+            <p>Explore scholarship opportunities for
+            eligible international applicants.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://cscuk.fcdo.gov.uk/">Visit Website</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>DAAD Scholarships</h3>
+            <p>Explore funding opportunities for
+            eligible study and research programmes in Germany.</p>
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.daad.de/en/study-and-research-in-germany/scholarships/">Explore</a>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="ai-box">
+        <h2>🤖 NextStep AI – Higher Studies Assistant</h2>
+        <p>
+            Ask questions about courses, entrance exams,
+            university selection, preparation and study plans.
+        </p>
+
+        <textarea id="question"
+        placeholder="Example: I am a CSE student. Explain my options for MS abroad..."></textarea>
+
+        <button class="btn" onclick="askAI()">Ask NextStep AI</button>
+
+        <div id="aiReply">
+            Your AI answer will appear here.
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 NextStep Engineer | Learn • Explore • Grow
+</footer>
+
+<script>
+const exams = [
+    {
+        name: "GATE",
+        desc: "For postgraduate engineering admissions and certain recruitment opportunities in India.",
+        url: "https://gate2026.iisc.ac.in/"
+    },
+    {
+        name: "GRE",
+        desc: "A standardised test accepted by many graduate programmes. Requirements vary by university.",
+        url: "https://www.ets.org/gre.html"
+    },
+    {
+        name: "GMAT",
+        desc: "A standardised test used by many business and management schools.",
+        url: "https://www.mba.com/exams/gmat-exam"
+    },
+    {
+        name: "IELTS",
+        desc: "An English language proficiency test accepted by many institutions.",
+        url: "https://ielts.org/"
+    },
+    {
+        name: "TOEFL",
+        desc: "An English language proficiency test used by universities worldwide.",
+        url: "https://www.ets.org/toefl.html"
+    }
+];
+
+const examList = document.getElementById("examList");
+
+exams.forEach(exam => {
+    const div = document.createElement("div");
+    div.className = "resource";
+
+    const heading = document.createElement("h3");
+    heading.textContent = exam.name;
+
+    const description = document.createElement("p");
+    description.textContent = exam.desc;
+
+    const link = document.createElement("a");
+    link.className = "btn";
+    link.href = exam.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Official Website";
+
+    div.append(heading, description, link);
+    examList.appendChild(div);
+});
+
+async function askAI() {
+    const question = document.getElementById("question").value.trim();
+    const output = document.getElementById("aiReply");
+
+    if (!question) {
+        output.textContent = "Please enter your question first.";
+        return;
+    }
+
+    output.textContent = "NextStep AI is thinking...";
+
+    try {
+        const response = await fetch("/api/ai-chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message:
+                "You are NextStep Engineer Higher Studies Assistant. " +
+                "Give simple, practical and accurate guidance to engineering students. " +
+                "Explain eligibility, exams, courses, scholarships and study options. " +
+                "Do not invent admission deadlines, fees, scholarships or eligibility. " +
+                "Tell students to verify current details on official websites. " +
+                "Student question: " + question
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
+        }
+
+        output.textContent = data.reply || "No response received.";
+
+    } catch (error) {
+        output.textContent =
+            "AI connection failed. Please check whether Ollama and your NextStep server are running.\n\n" +
+            error.message;
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Roadmap | NextStep Engineer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#132447;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#132447;
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.dashboard-btn{
+    background:white;
+    color:#132447;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.dashboard-btn:hover{
+    background:#e8edf7;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:35px 20px 20px;
+}
+
+.hero h1{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#667085;
+    font-size:16px;
+}
+
+/* SELECTION */
+.selection-card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d0d5dd;
+    border-radius:8px;
+    background:white;
+    font-size:14px;
+}
+
+.generate-btn{
+    display:block;
+    margin:25px auto 0;
+    background:#132447;
+    color:white;
+    border:none;
+    padding:13px 28px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.generate-btn:hover{
+    background:#1d3566;
+}
+
+/* ROADMAP */
+#roadmapSection{
+    display:none;
+    width:90%;
+    max-width:1100px;
+    margin:30px auto;
+}
+
+.roadmap-header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.roadmap-header h2{
+    margin-bottom:8px;
+}
+
+.focus{
+    color:#667085;
+}
+
+/* STEPS */
+.steps{
+    display:grid;
+    gap:18px;
+}
+
+.step-card{
+    background:white;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.07);
+    border-left:5px solid #132447;
+}
+
+.step-number{
+    font-size:14px;
+    font-weight:bold;
+    color:#667085;
+    margin-bottom:7px;
+}
+
+.step-card h3{
+    margin-bottom:12px;
+}
+
+.skill-list{
+    list-style:none;
+}
+
+.skill-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid #edf0f5;
+}
+
+.skill-item:last-child{
+    border-bottom:none;
+}
+
+.learn-btn{
+    background:#132447;
+    color:white;
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.learn-btn:hover{
+    background:#1d3566;
+}
+
+/* CAREER OPPORTUNITIES */
+.career-box{
+    background:white;
+    margin-top:20px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.career-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.career-tag{
+    background:#eef2f8;
+    padding:9px 14px;
+    border-radius:20px;
+    font-size:14px;
+}
+
+/* YEAR GOALS */
+.year-goals{
+    background:white;
+    margin-top:20px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.year-goals ul{
+    margin-top:12px;
+    padding-left:20px;
+}
+
+.year-goals li{
+    margin-bottom:8px;
+}
+
+/* PROGRESS */
+.progress-box{
+    background:white;
+    margin-top:20px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.progress-item{
+    margin:12px 0;
+}
+
+.progress-item label{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.progress-bar{
+    height:10px;
+    background:#e5e7eb;
+    border-radius:10px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:#132447;
+    transition:0.3s;
+}
+
+/* LEARNING MODAL */
+.learning-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.learning-box{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:25px;
+    border-radius:15px;
+}
+
+.learning-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close-learning{
+    border:none;
+    background:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.resource-card{
+    border:1px solid #e2e6ed;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+
+.resource-card h4{
+    margin-bottom:8px;
+}
+
+.resource-btn{
+    display:inline-block;
+    background:#132447;
+    color:white;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13px;
+}
+
+.completed-box{
+    margin-top:15px;
+    padding:12px;
+    background:#f3f5f8;
+    border-radius:8px;
+}
+
+@media(max-width:800px){
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">NextStep Engineer</div>
+
+    <button class="dashboard-btn" onclick="goDashboard()">
+        ← Dashboard
+    </button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>🎯 Career Roadmap</h1>
+    <p>Create a personalized roadmap based on your engineering year, branch and career goal.</p>
+</div>
+
+<!-- SELECTION -->
+<div class="selection-card">
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label>Engineering Year</label>
+
+            <select id="engineeringYear">
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Engineering Branch</label>
+
+            <select id="engineeringBranch">
+                <option value="CSE">Computer Science & Engineering</option>
+                <option value="ISE">Information Science & Engineering</option>
+                <option value="AI">Artificial Intelligence</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="EEE">Electrical & Electronics</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="CE">Civil Engineering</option>
+                <option value="CHEM">Chemical Engineering</option>
+                <option value="AERO">Aeronautical Engineering</option>
+                <option value="BIO">Biotechnology</option>
+                <option value="BIOMED">Biomedical Engineering</option>
+                <option value="AUTO">Automobile Engineering</option>
+                <option value="EI">Electronics & Instrumentation</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Career Goal</label>
+
+            <select id="careerGoal">
+
+                <optgroup label="Software & Technology">
+
+                    <option value="software">
+                        Software Developer
+                    </option>
+
+                    <option value="data-analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="data-scientist">
+                        Data Scientist
+                    </option>
+
+                    <option value="ai-ml">
+                        AI / ML Engineer
+                    </option>
+
+                    <option value="web">
+                        Web Developer
+                    </option>
+
+                    <option value="fullstack">
+                        Full Stack Developer
+                    </option>
+
+                    <option value="cybersecurity">
+                        Cybersecurity Engineer
+                    </option>
+
+                    <option value="cloud">
+                        Cloud Engineer
+                    </option>
+
+                    <option value="devops">
+                        DevOps Engineer
+                    </option>
+
+                </optgroup>
+
+
+                <optgroup label="Core & Electronics">
+
+                    <option value="core">
+                        Core Engineer
+                    </option>
+
+                    <option value="embedded">
+                        Embedded Systems Engineer
+                    </option>
+
+                    <option value="vlsi">
+                        VLSI Engineer
+                    </option>
+
+                </optgroup>
+
+
+                <optgroup label="Exams & Higher Education">
+
+                    <option value="gate">
+                        GATE Preparation
+                    </option>
+
+                    <option value="govt">
+                        Government Jobs
+                    </option>
+
+                    <option value="higher">
+                        Higher Studies
+                    </option>
+
+                </optgroup>
+
+
+                <optgroup label="Innovation & Research">
+
+                    <option value="entrepreneur">
+                        Entrepreneurship
+                    </option>
+
+                    <option value="research">
+                        Research & Development
+                    </option>
+
+                </optgroup>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <button class="generate-btn" onclick="showRoadmap()">
+        🚀 Generate My Roadmap
+    </button>
+
+</div>
+
+
+<!-- ROADMAP -->
+<div id="roadmapSection">
+
+    <div class="roadmap-header">
+
+        <h2 id="roadmapTitle"></h2>
+
+        <p id="roadmapFocus" class="focus"></p>
+
+    </div>
+
+
+    <div id="stepsContainer" class="steps"></div>
+
+
+    <div class="career-box">
+
+        <h2>💼 Career Opportunities</h2>
+
+        <div id="careerList" class="career-list"></div>
+
+    </div>
+
+
+    <div class="year-goals">
+
+        <h2>🎯 Your Current Year Goals</h2>
+
+        <ul id="yearGoals"></ul>
+
+    </div>
+
+
+    <div class="progress-box">
+
+        <h2>📊 Roadmap Progress</h2>
+
+        <div id="progressContainer"></div>
+
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LEARNING MODAL -->
+<div id="learningModal" class="learning-modal">
+
+    <div class="learning-box">
+
+        <div class="learning-header">
+
+            <h2 id="learningTitle"></h2>
+
+            <button class="close-learning" onclick="closeLearning()">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <h4>🎥 Video Lessons</h4>
+
+            <p>Learn the topic through video lessons.</p>
+
+            <br>
+
+            <a id="videoLink"
+               class="resource-btn"
+               target="_blank">
+                Watch Videos
+            </a>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <h4>📚 Full Course</h4>
+
+            <p>Explore complete courses for this topic.</p>
+
+            <br>
+
+            <a id="courseLink"
+               class="resource-btn"
+               target="_blank">
+                Find Course
+            </a>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <h4>📝 Practice</h4>
+
+            <p>Practice questions and examples.</p>
+
+            <br>
+
+            <a id="practiceLink"
+               class="resource-btn"
+               target="_blank">
+                Practice Now
+            </a>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <h4>🚀 Mini Project</h4>
+
+            <p>Try a small project using this skill.</p>
+
+            <br>
+
+            <a id="projectLink"
+               class="resource-btn"
+               target="_blank">
+                Project Ideas
+            </a>
+
+        </div>
+
+
+        <div class="completed-box">
+
+            <label>
+                <input type="checkbox" id="learningCompleted">
+                I completed learning this skill
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   BRANCH DATA
+========================================================= */
+
+const roadmapData = {
+
+    CSE:{
+        title:"Computer Science & Engineering",
+        focus:"Build strong programming, software development and problem-solving skills.",
+        skills:[
+            "C Programming",
+            "Python",
+            "Java",
+            "Data Structures & Algorithms",
+            "DBMS",
+            "Operating Systems",
+            "Computer Networks"
+        ],
+        careers:[
+            "Software Developer",
+            "Full Stack Developer",
+            "Data Analyst",
+            "AI / ML Engineer",
+            "Cloud Engineer"
+        ]
+    },
+
+
+    ISE:{
+        title:"Information Science & Engineering",
+        focus:"Focus on software development, information systems and data technologies.",
+        skills:[
+            "Programming",
+            "Data Structures",
+            "DBMS",
+            "Web Development",
+            "Cloud Basics",
+            "Data Analytics"
+        ],
+        careers:[
+            "Software Developer",
+            "Data Analyst",
+            "Web Developer",
+            "Cloud Engineer",
+            "Business Analyst"
+        ]
+    },
+
+
+    AI:{
+        title:"Artificial Intelligence",
+        focus:"Develop programming, mathematics, machine learning and AI skills.",
+        skills:[
+            "Python",
+            "Statistics",
+            "Linear Algebra",
+            "Machine Learning",
+            "Deep Learning",
+            "NLP",
+            "Computer Vision"
+        ],
+        careers:[
+            "AI Engineer",
+            "ML Engineer",
+            "Data Scientist",
+            "AI Researcher",
+            "Data Analyst"
+        ]
+    },
+
+
+    ECE:{
+        title:"Electronics & Communication Engineering",
+        focus:"Build electronics, communication, embedded and programming skills.",
+        skills:[
+            "C Programming",
+            "Digital Electronics",
+            "Analog Electronics",
+            "Microcontrollers",
+            "Communication Systems",
+            "Embedded Systems"
+        ],
+        careers:[
+            "Embedded Engineer",
+            "VLSI Engineer",
+            "Electronics Engineer",
+            "IoT Engineer",
+            "Communication Engineer"
+        ]
+    },
+
+
+    EEE:{
+        title:"Electrical & Electronics Engineering",
+        focus:"Develop electrical systems, electronics and control engineering skills.",
+        skills:[
+            "Circuit Theory",
+            "Electrical Machines",
+            "Power Systems",
+            "Power Electronics",
+            "Control Systems",
+            "MATLAB Basics"
+        ],
+        careers:[
+            "Electrical Engineer",
+            "Power Systems Engineer",
+            "Control Engineer",
+            "Electrical Design Engineer",
+            "Government Engineer"
+        ]
+    },
+
+
+    ME:{
+        title:"Mechanical Engineering",
+        focus:"Develop mechanical design, manufacturing and engineering analysis skills.",
+        skills:[
+            "Engineering Mechanics",
+            "Thermodynamics",
+            "CAD",
+            "Manufacturing",
+            "Machine Design",
+            "Material Science"
+        ],
+        careers:[
+            "Mechanical Engineer",
+            "Design Engineer",
+            "Production Engineer",
+            "Automobile Engineer",
+            "Manufacturing Engineer"
+        ]
+    },
+
+
+    CE:{
+        title:"Civil Engineering",
+        focus:"Build skills in construction, structural design and civil engineering.",
+        skills:[
+            "Engineering Drawing",
+            "Surveying",
+            "Structural Analysis",
+            "Concrete Technology",
+            "AutoCAD",
+            "Construction Management"
+        ],
+        careers:[
+            "Civil Engineer",
+            "Structural Engineer",
+            "Site Engineer",
+            "Design Engineer",
+            "Construction Engineer"
+        ]
+    },
+
+
+    CHEM:{
+        title:"Chemical Engineering",
+        focus:"Develop process engineering, chemistry and industrial skills.",
+        skills:[
+            "Chemical Process",
+            "Thermodynamics",
+            "Fluid Mechanics",
+            "Heat Transfer",
+            "Mass Transfer",
+            "Process Control"
+        ],
+        careers:[
+            "Chemical Engineer",
+            "Process Engineer",
+            "Production Engineer",
+            "Quality Engineer",
+            "Research Engineer"
+        ]
+    },
+
+
+    AERO:{
+        title:"Aeronautical Engineering",
+        focus:"Build knowledge in aircraft design, aerodynamics and propulsion.",
+        skills:[
+            "Aerodynamics",
+            "Aircraft Structures",
+            "Propulsion",
+            "Flight Mechanics",
+            "CAD",
+            "Materials"
+        ],
+        careers:[
+            "Aeronautical Engineer",
+            "Aircraft Design Engineer",
+            "Aerospace Engineer",
+            "Maintenance Engineer",
+            "Research Engineer"
+        ]
+    },
+
+
+    BIO:{
+        title:"Biotechnology",
+        focus:"Develop biological science, laboratory and computational skills.",
+        skills:[
+            "Cell Biology",
+            "Genetics",
+            "Biochemistry",
+            "Microbiology",
+            "Bioinformatics",
+            "Laboratory Skills"
+        ],
+        careers:[
+            "Biotechnologist",
+            "Research Assistant",
+            "Bioinformatics Analyst",
+            "Quality Analyst",
+            "Research Scientist"
+        ]
+    },
+
+
+    BIOMED:{
+        title:"Biomedical Engineering",
+        focus:"Combine engineering, biology and healthcare technology.",
+        skills:[
+            "Human Anatomy",
+            "Biomedical Instrumentation",
+            "Medical Imaging",
+            "Signal Processing",
+            "Biomaterials",
+            "Healthcare Technology"
+        ],
+        careers:[
+            "Biomedical Engineer",
+            "Medical Equipment Engineer",
+            "Clinical Engineer",
+            "Research Engineer",
+            "Healthcare Technology Specialist"
+        ]
+    },
+
+
+    AUTO:{
+        title:"Automobile Engineering",
+        focus:"Build automotive design, manufacturing and vehicle technology skills.",
+        skills:[
+            "Automobile Basics",
+            "Vehicle Dynamics",
+            "Automotive Design",
+            "Engine Systems",
+            "Electric Vehicles",
+            "CAD"
+        ],
+        careers:[
+            "Automobile Engineer",
+            "Automotive Design Engineer",
+            "EV Engineer",
+            "Production Engineer",
+            "Service Engineer"
+        ]
+    },
+
+
+    EI:{
+        title:"Electronics & Instrumentation",
+        focus:"Develop instrumentation, sensors, control and electronics skills.",
+        skills:[
+            "Sensors",
+            "Instrumentation",
+            "Control Systems",
+            "Microcontrollers",
+            "Industrial Automation",
+            "PLC Basics"
+        ],
+        careers:[
+            "Instrumentation Engineer",
+            "Control Engineer",
+            "Automation Engineer",
+            "Embedded Engineer",
+            "Electronics Engineer"
+        ]
+    }
+
+};
+
+
+/* =========================================================
+   CAREER GOALS
+========================================================= */
+
+const careerGoals = {
+
+    software:{
+        title:"Software Developer",
+        description:"Build programming, software development and problem-solving skills."
+    },
+
+    "data-analyst":{
+        title:"Data Analyst",
+        description:"Learn how to collect, clean, analyze and visualize data."
+    },
+
+    "data-scientist":{
+        title:"Data Scientist",
+        description:"Build skills in statistics, Python, machine learning and data science."
+    },
+
+    "ai-ml":{
+        title:"AI / ML Engineer",
+        description:"Learn artificial intelligence, machine learning and model development."
+    },
+
+    web:{
+        title:"Web Developer",
+        description:"Build modern websites using frontend development technologies."
+    },
+
+    fullstack:{
+        title:"Full Stack Developer",
+        description:"Learn frontend, backend, databases and complete web application development."
+    },
+
+    cybersecurity:{
+        title:"Cybersecurity Engineer",
+        description:"Develop knowledge of networking, security concepts and secure systems."
+    },
+
+    cloud:{
+        title:"Cloud Engineer",
+        description:"Learn cloud computing, deployment, networking and cloud services."
+    },
+
+    devops:{
+        title:"DevOps Engineer",
+        description:"Learn development operations, automation, deployment and monitoring."
+    },
+
+    core:{
+        title:"Core Engineer",
+        description:"Build strong branch-specific engineering knowledge and practical skills."
+    },
+
+    embedded:{
+        title:"Embedded Systems Engineer",
+        description:"Learn programming, microcontrollers, electronics and embedded systems."
+    },
+
+    vlsi:{
+        title:"VLSI Engineer",
+        description:"Develop digital design, Verilog and VLSI design skills."
+    },
+
+    gate:{
+        title:"GATE Preparation",
+        description:"Prepare engineering subjects, aptitude, previous papers and mock tests."
+    },
+
+    govt:{
+        title:"Government Jobs",
+        description:"Prepare aptitude, reasoning, general awareness and exam-specific subjects."
+    },
+
+    higher:{
+        title:"Higher Studies",
+        description:"Prepare for postgraduate education, entrance exams and research opportunities."
+    },
+
+    entrepreneur:{
+        title:"Entrepreneurship",
+        description:"Learn problem discovery, product development and startup fundamentals."
+    },
+
+    research:{
+        title:"Research & Development",
+        description:"Develop research, technical analysis and project development skills."
+    }
+
+};
+
+
+/* =========================================================
+   GOAL ROADMAPS
+========================================================= */
+
+const goalRoadmaps = {
+
+    software:{
+        focus:"Build strong programming and software development skills.",
+        careers:[
+            "Software Developer",
+            "Backend Developer",
+            "Application Developer"
+        ],
+        steps:[
+            {
+                title:"Programming Foundation",
+                skills:["C Programming","Python","Java","Problem Solving"]
+            },
+            {
+                title:"Development Skills",
+                skills:["Data Structures","DBMS","Git & GitHub","APIs"]
+            },
+            {
+                title:"Projects & Portfolio",
+                skills:["Mini Projects","Major Project","GitHub Portfolio","Resume"]
+            },
+            {
+                title:"Career Preparation",
+                skills:["Aptitude","Coding Practice","Technical Interview","Mock Interview"]
+            }
+        ]
+    },
+
+
+    "data-analyst":{
+        focus:"Learn how to work with data and convert data into useful insights.",
+        careers:[
+            "Data Analyst",
+            "Business Intelligence Analyst",
+            "Reporting Analyst"
+        ],
+        steps:[
+            {
+                title:"Data Fundamentals",
+                skills:["Excel","Data Types","Basic Statistics","Data Cleaning"]
+            },
+            {
+                title:"Data Analysis",
+                skills:["SQL","Python","Pandas","NumPy"]
+            },
+            {
+                title:"Data Visualization",
+                skills:["Power BI","Tableau Basics","Charts","Dashboard Creation"]
+            },
+            {
+                title:"Portfolio & Career",
+                skills:["Data Analysis Projects","Dashboard Project","Resume","Interview Preparation"]
+            }
+        ]
+    },
+
+
+    "data-scientist":{
+        focus:"Build strong skills in statistics, Python, machine learning and data science.",
+        careers:[
+            "Data Scientist",
+            "Data Science Associate",
+            "Applied Scientist"
+        ],
+        steps:[
+            {
+                title:"Mathematics & Statistics",
+                skills:["Statistics","Probability","Linear Algebra","Data Interpretation"]
+            },
+            {
+                title:"Python for Data Science",
+                skills:["Python","NumPy","Pandas","Matplotlib"]
+            },
+            {
+                title:"Machine Learning",
+                skills:["Regression","Classification","Clustering","Model Evaluation"]
+            },
+            {
+                title:"Projects & Career",
+                skills:["ML Project","Data Science Portfolio","Resume","Interview Preparation"]
+            }
+        ]
+    },
+
+
+    "ai-ml":{
+        focus:"Develop artificial intelligence and machine learning skills.",
+        careers:[
+            "AI Engineer",
+            "ML Engineer",
+            "Applied ML Engineer"
+        ],
+        steps:[
+            {
+                title:"AI Foundation",
+                skills:["Python","Statistics","Linear Algebra","Data Handling"]
+            },
+            {
+                title:"Machine Learning",
+                skills:["Supervised Learning","Unsupervised Learning","Model Evaluation","Scikit-learn"]
+            },
+            {
+                title:"AI Technologies",
+                skills:["Deep Learning Basics","NLP Basics","Computer Vision Basics","Model Deployment"]
+            },
+            {
+                title:"AI Projects & Career",
+                skills:["AI Project","ML Portfolio","Resume","Technical Interview"]
+            }
+        ]
+    },
+
+
+    web:{
+        focus:"Learn frontend technologies and build responsive websites.",
+        careers:[
+            "Web Developer",
+            "Frontend Developer",
+            "UI Developer"
+        ],
+        steps:[
+            {
+                title:"Web Fundamentals",
+                skills:["HTML","CSS","Web Basics","Responsive Design"]
+            },
+            {
+                title:"JavaScript Development",
+                skills:["JavaScript","DOM","Events","APIs"]
+            },
+            {
+                title:"Website Projects",
+                skills:["Portfolio Website","Responsive Website","Frontend Project","GitHub"]
+            },
+            {
+                title:"Career Preparation",
+                skills:["Web Interview Questions","Resume","Portfolio","Project Presentation"]
+            }
+        ]
+    },
+
+
+    fullstack:{
+        focus:"Learn frontend, backend, database and complete application development.",
+        careers:[
+            "Full Stack Developer",
+            "Backend Developer",
+            "Web Application Developer"
+        ],
+        steps:[
+            {
+                title:"Frontend Foundation",
+                skills:["HTML","CSS","JavaScript","Responsive Design"]
+            },
+            {
+                title:"Frontend Development",
+                skills:["React Basics","Components","APIs","State Management"]
+            },
+            {
+                title:"Backend & Database",
+                skills:["Node.js","Express","MongoDB","REST APIs"]
+            },
+            {
+                title:"Full Stack Project",
+                skills:["Complete Web App","GitHub","Deployment Basics","Resume"]
+            }
+        ]
+    },
+
+
+    cybersecurity:{
+        focus:"Develop knowledge of networks, systems and cybersecurity fundamentals.",
+        careers:[
+            "Security Analyst",
+            "SOC Analyst",
+            "Cybersecurity Engineer"
+        ],
+        steps:[
+            {
+                title:"Security Foundation",
+                skills:["Cybersecurity Basics","Computer Networks","Linux Basics","Security Concepts"]
+            },
+            {
+                title:"System Security",
+                skills:["Authentication","Access Control","Secure Coding","Security Monitoring"]
+            },
+            {
+                title:"Practical Learning",
+                skills:["Security Labs","Log Analysis","Security Tools","Case Studies"]
+            },
+            {
+                title:"Career Preparation",
+                skills:["Security Projects","Portfolio","Resume","Interview Preparation"]
+            }
+        ]
+    },
+
+
+    cloud:{
+        focus:"Learn cloud computing and how applications are deployed and managed.",
+        careers:[
+            "Cloud Engineer",
+            "Cloud Administrator",
+            "Cloud Operations Engineer"
+        ],
+        steps:[
+            {
+                title:"Cloud Fundamentals",
+                skills:["Cloud Computing","Virtualization","Networking Basics","Linux"]
+            },
+            {
+                title:"Cloud Services",
+                skills:["Compute","Storage","Databases","Identity & Access"]
+            },
+            {
+                title:"Deployment Skills",
+                skills:["Application Deployment","Cloud Networking","Monitoring","Backup Basics"]
+            },
+            {
+                title:"Cloud Projects",
+                skills:["Cloud Project","Documentation","Portfolio","Interview Preparation"]
+            }
+        ]
+    },
+
+
+    devops:{
+        focus:"Learn software automation, deployment, CI/CD and system operations.",
+        careers:[
+            "DevOps Engineer",
+            "Platform Engineer",
+            "Site Reliability Engineer"
+        ],
+        steps:[
+            {
+                title:"Development Foundation",
+                skills:["Linux","Git","Programming Basics","Networking"]
+            },
+            {
+                title:"Automation",
+                skills:["Shell Scripting","CI/CD Concepts","Build Automation","Version Control"]
+            },
+            {
+                title:"Containers & Deployment",
+                skills:["Docker Basics","Deployment","Monitoring","Cloud Basics"]
+            },
+            {
+                title:"DevOps Project",
+                skills:["CI/CD Project","Documentation","GitHub","Interview Preparation"]
+            }
+        ]
+    },
+
+
+    core:{
+        focus:"Build strong branch-specific engineering knowledge and practical experience.",
+        careers:[],
+        steps:[
+            {
+                title:"Engineering Foundation",
+                skills:["Engineering Mathematics","Basic Engineering Concepts","Technical Fundamentals"]
+            },
+            {
+                title:"Branch Technical Skills",
+                skills:[]
+            },
+            {
+                title:"Practical Project",
+                skills:["Mini Project","Laboratory Skills","CAD / Simulation Basics","Problem Solving"]
+            },
+            {
+                title:"Industry Preparation",
+                skills:["Technical Interview","Aptitude","Resume","Project Presentation"]
+            }
+        ]
+    },
+
+
+    embedded:{
+        focus:"Learn programming, microcontrollers and embedded system development.",
+        careers:[
+            "Embedded Engineer",
+            "Firmware Engineer",
+            "IoT Engineer"
+        ],
+        steps:[
+            {
+                title:"Programming Foundation",
+                skills:["C Programming","C++ Basics","Data Structures","Bitwise Operations"]
+            },
+            {
+                title:"Embedded Fundamentals",
+                skills:["Microcontrollers","Digital Electronics","Sensors","Communication Protocols"]
+            },
+            {
+                title:"Embedded Projects",
+                skills:["Arduino Basics","Embedded Project","Debugging","Hardware Integration"]
+            },
+            {
+                title:"Career Preparation",
+                skills:["Embedded Interview","Project Portfolio","Resume","Technical Practice"]
+            }
+        ]
+    },
+
+
+    vlsi:{
+        focus:"Build digital electronics, HDL and VLSI design fundamentals.",
+        careers:[
+            "VLSI Engineer",
+            "RTL Design Engineer",
+            "Verification Engineer"
+        ],
+        steps:[
+            {
+                title:"Digital Design",
+                skills:["Digital Electronics","Logic Gates","Combinational Circuits","Sequential Circuits"]
+            },
+            {
+                title:"HDL Programming",
+                skills:["Verilog","SystemVerilog Basics","RTL Design","Simulation"]
+            },
+            {
+                title:"VLSI Concepts",
+                skills:["CMOS Basics","Verification Basics","FPGA Basics","Timing Concepts"]
+            },
+            {
+                title:"VLSI Project & Career",
+                skills:["RTL Project","Simulation Project","Resume","Technical Interview"]
+            }
+        ]
+    },
+
+
+    gate:{
+        focus:"Prepare systematically for GATE with concepts, PYQs and mock tests.",
+        careers:[
+            "M.Tech / M.E. Opportunities",
+            "Research Opportunities",
+            "Government / PSU Opportunities depending on exam and eligibility"
+        ],
+        steps:[
+            {
+                title:"GATE Foundation",
+                skills:["Engineering Mathematics","General Aptitude","Basic Concepts"]
+            },
+            {
+                title:"Core Subject Preparation",
+                skills:[]
+            },
+            {
+                title:"PYQs & Practice",
+                skills:["Previous Year Questions","Topic Tests","Numerical Practice","Revision"]
+            },
+            {
+                title:"Revision & Mock Tests",
+                skills:["Full-Length Tests","Time Management","Weak Topic Revision","Exam Strategy"]
+            }
+        ]
+    },
+
+
+    govt:{
+        focus:"Build preparation for government and competitive examinations.",
+        careers:[
+            "Government Exam Roles",
+            "Technical Government Roles",
+            "Administrative / Competitive Exam Roles"
+        ],
+        steps:[
+            {
+                title:"Government Exam Foundation",
+                skills:["Exam Awareness","Aptitude","Reasoning","English"]
+            },
+            {
+                title:"General Preparation",
+                skills:["General Knowledge","Current Affairs","Quantitative Aptitude","Logical Reasoning"]
+            },
+            {
+                title:"Exam-Specific Preparation",
+                skills:["Technical Subjects","Previous Papers","Topic Tests","Time Management"]
+            },
+            {
+                title:"Mock Tests & Revision",
+                skills:["Mock Tests","Revision","Weak Topics","Exam Practice"]
+            }
+        ]
+    },
+
+
+    higher:{
+        focus:"Prepare for postgraduate education and specialized academic opportunities.",
+        careers:[
+            "Postgraduate Study",
+            "Research",
+            "Specialized Engineering Careers"
+        ],
+        steps:[
+            {
+                title:"Academic Foundation",
+                skills:["Strong Engineering Subjects","CGPA Improvement","Technical Fundamentals"]
+            },
+            {
+                title:"Entrance Preparation",
+                skills:["GATE / Entrance Exams","Aptitude","Subject Preparation","Previous Papers"]
+            },
+            {
+                title:"Project & Research Profile",
+                skills:["Major Project","Research Reading","Technical Writing","Presentation"]
+            },
+            {
+                title:"Higher Study Planning",
+                skills:["College Research","Application Planning","Statement Preparation","Career Planning"]
+            }
+        ]
+    },
+
+
+    entrepreneur:{
+        focus:"Learn how to identify problems, build solutions and understand startup fundamentals.",
+        careers:[
+            "Founder",
+            "Startup Builder",
+            "Product Builder",
+            "Innovation Roles"
+        ],
+        steps:[
+            {
+                title:"Problem & Idea Discovery",
+                skills:["Problem Identification","User Research","Idea Generation","Market Research"]
+            },
+            {
+                title:"Technical & Product Skills",
+                skills:["Product Design","Technology Selection","Prototype Development","Communication"]
+            },
+            {
+                title:"Build an MVP",
+                skills:["MVP Development","Testing","User Feedback","Product Improvement"]
+            },
+            {
+                title:"Business & Pitch Preparation",
+                skills:["Business Model","Presentation","Pitch Basics","Team Building"]
+            }
+        ]
+    },
+
+
+    research:{
+        focus:"Develop research, technical analysis and project development skills.",
+        careers:[
+            "Research Assistant",
+            "R&D Engineer",
+            "Research Scientist",
+            "Academic Research"
+        ],
+        steps:[
+            {
+                title:"Research Foundation",
+                skills:["Research Methods","Problem Identification","Literature Search","Technical Reading"]
+            },
+            {
+                title:"Technical Analysis",
+                skills:["Data Collection","Data Analysis","Experiment Design","Technical Tools"]
+            },
+            {
+                title:"Research Project",
+                skills:["Project Development","Results Analysis","Documentation","Presentation"]
+            },
+            {
+                title:"Research Career",
+                skills:["Technical Writing","Paper / Report Preparation","Research Portfolio","Higher Study Planning"]
+            }
+        ]
+    }
+
+};
+
+
+/* =========================================================
+   YEAR GOALS
+========================================================= */
+
+const yearGoals = {
+
+    1:[
+        "Build strong engineering fundamentals.",
+        "Learn one programming language.",
+        "Explore different career options."
+    ],
+
+    2:[
+        "Improve technical skills.",
+        "Start mini projects.",
+        "Learn tools related to your career goal."
+    ],
+
+    3:[
+        "Build strong projects.",
+        "Prepare for internships and placements.",
+        "Develop a good resume and portfolio."
+    ],
+
+    4:[
+        "Complete major project.",
+        "Prepare for interviews or higher studies.",
+        "Apply for jobs, internships or exams."
+    ]
+
+};
+
+
+/* =========================================================
+   SHOW ROADMAP
+========================================================= */
+
+function showRoadmap(){
+
+    const year = document.getElementById("engineeringYear").value;
+
+    const branch = document.getElementById("engineeringBranch").value;
+
+    const goal = document.getElementById("careerGoal").value;
+
+
+    const branchData = roadmapData[branch];
+
+    const goalData = careerGoals[goal];
+
+    const goalRoadmap = goalRoadmaps[goal];
+
+
+    document.getElementById("roadmapSection").style.display = "block";
+
+
+    document.getElementById("roadmapTitle").innerText =
+        goalData.title + " Roadmap";
+
+
+    document.getElementById("roadmapFocus").innerText =
+        goalData.description +
+        " | Branch: " +
+        branchData.title;
+
+
+    let steps = goalRoadmap.steps;
+
+
+    /* Branch-specific Core Skills */
+
+    if(goal === "core"){
+
+        steps = goalRoadmap.steps.map((step,index)=>{
+
+            if(index === 1){
+
+                return {
+                    ...step,
+                    skills:branchData.skills
+                };
+
+            }
+
+            return step;
+
+        });
+
+    }
+
+
+    /* Branch-specific GATE Skills */
+
+    if(goal === "gate"){
+
+        steps = goalRoadmap.steps.map((step,index)=>{
+
+            if(index === 1){
+
+                return {
+                    ...step,
+                    skills:[
+                        ...branchData.skills
+                    ]
+                };
+
+            }
+
+            return step;
+
+        });
+
+    }
+
+
+    const stepsContainer =
+        document.getElementById("stepsContainer");
+
+
+    stepsContainer.innerHTML = "";
+
+
+    steps.forEach((step,index)=>{
+
+        const card = document.createElement("div");
+
+        card.className = "step-card";
+
+
+        let skillHTML = "";
+
+
+        step.skills.forEach(skill=>{
+
+            skillHTML += `
+
+                <li class="skill-item">
+
+                    <span>${skill}</span>
+
+                    <button
+                        class="learn-btn"
+                        onclick='openLearning(${JSON.stringify(skill)})'>
+                        📺 Learn
+                    </button>
+
+                </li>
+
+            `;
+
+        });
+
+
+        card.innerHTML = `
+
+            <div class="step-number">
+                STEP ${index + 1}
+            </div>
+
+            <h3>${step.title}</h3>
+
+            <ul class="skill-list">
+                ${skillHTML}
+            </ul>
+
+        `;
+
+
+        stepsContainer.appendChild(card);
+
+    });
+
+
+    /* CAREER OPPORTUNITIES */
+
+    let careers = goalRoadmap.careers;
+
+
+    if(goal === "core"){
+
+        careers = branchData.careers;
+
+    }
+
+
+    document.getElementById("careerList").innerHTML =
+        careers.map(career =>
+            `<span class="career-tag">${career}</span>`
+        ).join("");
+
+
+    /* YEAR GOALS */
+
+    document.getElementById("yearGoals").innerHTML =
+        yearGoals[year]
+        .map(goal => `<li>${goal}</li>`)
+        .join("");
+
+
+    /* PROGRESS */
+
+    const progressContainer =
+        document.getElementById("progressContainer");
+
+
+    progressContainer.innerHTML = "";
+
+
+    steps.forEach((step,index)=>{
+
+        progressContainer.innerHTML += `
+
+            <div class="progress-item">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        class="step-check"
+                        onchange="updateProgress()">
+
+                    Step ${index + 1}:
+                    ${step.title}
+
+                </label>
+
+            </div>
+
+        `;
+
+    });
+
+
+    document.getElementById("progressFill").style.width = "0%";
+
+
+    window.scrollTo({
+        top:document.getElementById("roadmapSection").offsetTop - 20,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   LEARNING MODAL
+========================================================= */
+
+function openLearning(skill){
+
+    document.getElementById("learningModal").style.display =
+        "flex";
+
+
+    document.getElementById("learningTitle").innerText =
+        skill;
+
+
+    const encoded =
+        encodeURIComponent(skill);
+
+
+    document.getElementById("videoLink").href =
+        "https://www.youtube.com/results?search_query=" +
+        encoded +
+        "+tutorial";
+
+
+    document.getElementById("courseLink").href =
+        "https://www.youtube.com/results?search_query=" +
+        encoded +
+        "+full+course";
+
+
+    document.getElementById("practiceLink").href =
+        "https://www.youtube.com/results?search_query=" +
+        encoded +
+        "+practice";
+
+
+    document.getElementById("projectLink").href =
+        "https://www.youtube.com/results?search_query=" +
+        encoded +
+        "+project";
+
+
+    document.getElementById("learningCompleted").checked =
+        false;
+
+}
+
+
+function closeLearning(){
+
+    document.getElementById("learningModal").style.display =
+        "none";
+
+}
+
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+window.onclick = function(event){
+
+    const modal =
+        document.getElementById("learningModal");
+
+    if(event.target === modal){
+
+        closeLearning();
+
+    }
+
+};
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+function updateProgress(){
+
+    const checks =
+        document.querySelectorAll(".step-check");
+
+
+    let completed = 0;
+
+
+    checks.forEach(check=>{
+
+        if(check.checked){
+
+            completed++;
+
+        }
+
+    });
+
+
+    const percentage =
+        checks.length === 0
+        ? 0
+        : (completed / checks.length) * 100;
+
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function goDashboard(){
+
+    window.location.href = "dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>
