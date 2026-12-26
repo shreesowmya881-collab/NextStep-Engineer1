@@ -16,9 +16,13 @@ const formidable = require("formidable");
 // CONFIGURATION
 // ==========================================
 
-const PORT = 3000;
-const MONGO_URL = "mongodb://127.0.0.1:27017";
-const DB_NAME = "NEXTSTEP_ENGINEER";
+const PORT = process.env.PORT || 3000;
+const MONGO_URL = process.env.MONGO_URL;
+const DB_NAME = process.env.DB_NAME || "NEXTSTEP_ENGINEER";
+
+if (!MONGO_URL) {
+    throw new Error("MONGO_URL environment variable is missing");
+}
 const COLLECTION_NAME = "COLLEGES";
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
 
