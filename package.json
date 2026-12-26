@@ -13,6 +13,7 @@
   "type": "commonjs",
   "dependencies": {
     "busboy": "^1.6.0",
+    "dotenv": "^18.0.10",
     "formidable": "^3.5.4",
     "mammoth": "^1.13.0",
     "mongodb": "^7.8.0",
